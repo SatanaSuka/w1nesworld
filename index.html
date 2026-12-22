@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W1NESWORLD — уютный сервер Minecraft, где тебе рады</title>
+<meta name="description" content="W1nesWorld: дружелюбный сервер Minecraft Java 1.21.11 — строй, рыбачь, собирай клан, торгуй на торговом ряду. Без читеров. Адрес: W1nesWorld.aternos.me:53389.">
+<meta name="theme-color" content="#1d1f27">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23633d1e'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%238c5a2b'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23ffd34d'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%232a1a0a'/%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:"Rubik";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url("fonts/rubik-lat.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Rubik";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url("fonts/rubik-cyr.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:"Press Start 2P";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("fonts/press-lat.woff2") format("woff2");
+  unicode-range:U+0000-00FF;
+}
+@font-face{
+  font-family:"Press Start 2P";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("fonts/press-cyr.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:"Pixelify Sans";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url("fonts/pixelify-lat.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F;
+}
+@font-face{
+  font-family:"Pixelify Sans";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url("fonts/pixelify-cyr.woff2") format("woff2");
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+:root{
+  --bg:#14161c;
+  --panel:#23262d;
+  --panel-2:#1a1c22;
+  --line:#000;
+  --text:#f4f4f4;
+  --muted:#c6cad1;
+  --gold:#ffd34d;
+  --green:#67e067;
+  --red:#ff6f61;
+  --aqua:#5ae0e0;
+  --font:"Rubik","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pixel:"Press Start 2P","Rubik",monospace;
+  --deco:"Pixelify Sans","Rubik",sans-serif;
+  --mono:"Cascadia Mono","Consolas","SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  background-color:#14161c;
+  background-image:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    repeating-linear-gradient(0deg,transparent 0 15px,rgba(255,255,255,.05) 15px 16px),
+    repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,255,255,.05) 15px 16px),
+    linear-gradient(180deg,#1c2647 0%,#14161c 55%,#1d1512 100%);
+  background-size:auto,16px 16px,16px 16px,auto;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:97px 89px,53px 61px;background-position:12px 24px,31px 7px;
+}
+a{color:var(--aqua);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.9em}
+code.mono{background:#111;border:2px solid #000;padding:1px 7px;color:#fff;white-space:nowrap}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+
+/* кнопки как в Minecraft */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  font:700 15px/1.15 var(--font);letter-spacing:.01em;text-decoration:none;color:#fff;text-shadow:1px 1px 0 #000;
+  padding:12px 18px;min-height:46px;
+  background:var(--panel);
+  border:3px solid #000;
+  box-shadow:inset 2px 2px 0 rgba(255,255,255,.32),inset -2px -2px 0 rgba(0,0,0,.5),0 4px 0 #000;
+}
+.btn:hover{filter:brightness(1.15);text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:inset 2px 2px 0 rgba(255,255,255,.2),inset -2px -2px 0 rgba(0,0,0,.5),0 1px 0 #000}
+.btn--primary{background:linear-gradient(180deg,#5fb84a,#3f8a2c)}
+.btn--gold{background:linear-gradient(180deg,#e9b93a,#b8860b);color:#2a1a00;text-shadow:1px 1px 0 rgba(255,255,255,.45)}
+.btn--sm{padding:9px 14px;min-height:38px;font-size:14px}
+
+/* шапка */
+.site-header{position:sticky;top:0;z-index:50;background:#23262d;border-bottom:4px solid #000;box-shadow:inset 0 -2px 0 #555}
+.site-header__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;min-height:64px;padding:8px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.brand:hover{text-decoration:none}
+.brand__mark{width:36px;height:36px;display:grid;place-items:center;background:#6b4f2a;border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.25),inset -2px -2px 0 rgba(0,0,0,.45)}
+.brand__name{font-family:var(--pixel);font-size:15px;color:#ffd34d;text-shadow:2px 2px 0 #3f2a00;letter-spacing:.04em}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{font:600 15px/1.2 var(--font);color:#e3e6ea;padding:9px 11px;white-space:nowrap;border:2px solid transparent}
+.nav a:hover{color:#fff;background:#34383f;border-color:#000;text-decoration:none}
+.nav a.nav__rules{color:var(--gold)}
+.nav a.nav__rules:hover{background:#3a3115}
+@media (max-width:1080px){
+  .site-header__in{gap:8px 12px}
+  .nav{order:4;flex:1 0 100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 4px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto}
+}
+
+/* секции */
+.section{padding:64px 0;border-top:4px solid #000;box-shadow:inset 0 4px 0 rgba(255,255,255,.04)}
+.section--warm{background:linear-gradient(180deg,rgba(110,160,70,.13),rgba(110,160,70,0) 240px)}
+.section--rules{background:linear-gradient(180deg,rgba(160,45,30,.2),rgba(160,45,30,0) 300px)}
+.section__head{max-width:800px;margin-bottom:28px}
+.section__eyebrow{margin:0 0 12px;display:inline-block;font:400 12px/1.3 var(--deco);letter-spacing:.12em;text-transform:uppercase;color:#ffd34d;text-shadow:1px 1px 0 #000;background:#23262d;border:2px solid #000;box-shadow:inset 2px 2px 0 #4a4f58,inset -2px -2px 0 #111;padding:8px 11px}
+h2{margin:0 0 12px;font:400 clamp(1.25rem,2.5vw,1.9rem)/1.3 var(--pixel);color:#fff;text-shadow:3px 3px 0 #000}
+h3{font-family:var(--font);font-weight:700;color:#fff;margin:0 0 8px}
+.section__sub{margin:0;color:#e2e5ea;font-size:1.06rem}
+
+/* общие «снимки в рамке» */
+.shot{position:relative;margin:0;background:#000;border:4px solid #000;box-shadow:inset 0 0 0 3px rgba(255,255,255,.14),0 6px 0 rgba(0,0,0,.55);overflow:hidden;aspect-ratio:16/9}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font:600 13px/1.25 var(--font);color:#fff;background:rgba(15,16,20,.85);border:2px solid #000;padding:7px 10px;text-shadow:1px 1px 0 #000}
+.shot__badge{position:absolute;top:10px;left:10px;font:700 13px/1.2 var(--deco);letter-spacing:.02em;color:#2a1a00;background:var(--gold);border:2px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -2px 0 rgba(0,0,0,.2);padding:7px 10px}
+
+/* hero */
+.hero{padding:44px 0 36px}
+.hero__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+@media (max-width:980px){.hero__grid{grid-template-columns:1fr;gap:28px}.hero{padding:30px 0 24px}}
+.eyebrow{margin:0 0 16px;display:inline-block;font:700 14px/1.3 var(--font);color:#ffd34d;background:#23262d;border:2px solid #000;box-shadow:inset 2px 2px 0 #4a4f58,inset -2px -2px 0 #111;padding:8px 12px}
+h1{margin:0 0 14px;font-family:var(--pixel);font-weight:400;color:#fff;font-size:clamp(2rem,5.6vw,4.1rem);line-height:1.12;letter-spacing:.02em;text-shadow:4px 4px 0 #3a3a3a,6px 6px 0 #000}
+.hero__tagline{margin:0 0 14px;font:700 clamp(1.2rem,2.2vw,1.55rem)/1.3 var(--font);color:#ffd34d;text-shadow:2px 2px 0 #000}
+.lead{margin:0 0 24px;color:#eceef2;font-size:1.07rem;max-width:56ch}
+.connect{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+.addr{display:inline-flex;align-items:center;gap:10px;font:700 16px/1.2 var(--mono);color:#fff;background:#111;border:3px solid #000;box-shadow:inset 2px 2px 0 #333,inset -2px -2px 0 #000;padding:11px 14px}
+.addr__dot{width:10px;height:10px;background:var(--green);box-shadow:0 0 0 2px #0a3a0a;flex:0 0 auto}
+.copy-note{min-height:22px;margin:6px 0 14px;font-size:.9rem;font-weight:600;color:var(--gold)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0;padding:0}
+.stats li{background:#34383f;border:3px solid #000;box-shadow:inset 2px 2px 0 #59606b,inset -2px -2px 0 #1a1c20;padding:12px 10px 10px;text-align:center}
+.stats strong{display:block;font:400 22px/1 var(--pixel);color:#fff;text-shadow:2px 2px 0 #000}
+.stats span{display:block;margin-top:9px;font:600 12px/1.25 var(--font);color:#d6dae1}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr}}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.collage .shot--main{grid-column:1 / span 2}
+.collage .shot--main{aspect-ratio:16/9}
+.collage .shot:not(.shot--main){aspect-ratio:16/10}
+@media (max-width:560px){
+  .collage{grid-template-columns:1fr}
+  .collage .shot--main{grid-column:auto}
+}
+
+/* дружелюбие */
+.friendly{display:grid;grid-template-columns:1.04fr .96fr;gap:30px;align-items:center;margin-bottom:34px}
+@media (max-width:900px){.friendly{grid-template-columns:1fr}}
+.friendly__text h2{margin-bottom:14px}
+.friendly__text p{color:#e6e9ee;font-size:1.04rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.chips li{font:600 14px/1.2 var(--font);color:#eaf6e6;background:#25351f;border:2px solid #000;box-shadow:inset 2px 2px 0 #3f6a33,inset -2px -2px 0 #0f1a0b;padding:8px 12px}
+.gallery-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0 0 14px}
+.gallery-head h3{margin:0;font-size:1.25rem}
+.gallery-head p{margin:0;color:#cfd4db;font-size:.98rem}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gallery .shot{aspect-ratio:4/3}
+@media (max-width:960px){.gallery{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}}
+
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:rgba(35,38,45,.96);border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 6px 0 rgba(0,0,0,.55);padding:20px}
+.step__num{display:inline-block;font:700 13px/1 var(--deco);letter-spacing:.06em;color:#7dff7d;margin-bottom:12px}
+.step h3{margin:0 0 8px;font-size:1.16rem}
+.step p{margin:0;color:#dde1e7;font-size:.99rem}
+.callout{margin:18px 0 0;display:flex;gap:12px;align-items:flex-start;background:#2a2415;border:3px solid #000;box-shadow:inset 2px 2px 0 #6b5a26,inset -2px -2px 0 #151006;padding:14px 16px;color:#f3e8c4;font-size:.98rem}
+.callout::before{content:"!";flex:0 0 auto;font:400 14px/1 var(--pixel);color:#000;background:#ffd34d;border:2px solid #000;padding:6px 10px}
+.callout--danger{background:#2c1612;box-shadow:inset 2px 2px 0 #6b2a20,inset -2px -2px 0 #150806;color:#ffd9d3}
+.callout--danger::before{content:"✕";background:#ff6f61;color:#2a0000;padding:6px 8px}
+
+/* карточки «о сервере» */
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.features{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.features{grid-template-columns:1fr}}
+.feature{background:rgba(35,38,45,.96);border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 5px 0 rgba(0,0,0,.5);padding:18px}
+.feature__ico{width:46px;height:46px;border:2px solid #000;display:grid;place-items:center;margin-bottom:12px;background:#6b4f2a;box-shadow:inset 3px 3px 0 rgba(255,255,255,.25),inset -3px -3px 0 rgba(0,0,0,.35);color:#ffd34d}
+.feature h3{margin:0 0 6px;font-size:1.08rem}
+.feature p{margin:0;color:#dde1e7;font-size:.97rem}
+
+/* «чем круче» */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none;counter-reset:why}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+.why li{display:flex;gap:14px;align-items:flex-start;background:rgba(35,38,45,.96);border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111;padding:15px 16px}
+.why li::before{counter-increment:why;content:counter(why);flex:0 0 auto;font:400 14px/1 var(--pixel);color:#2a1a00;background:#ffd34d;border:2px solid #000;padding:8px 9px}
+.why b{display:block;color:#fff;font-size:1.06rem;margin-bottom:2px}
+.why span{color:#dde1e7;font-size:.98rem}
+
+/* правила */
+.rules__banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#1e1310;border:4px solid #000;box-shadow:inset 0 0 0 3px #6b241a,0 6px 0 rgba(0,0,0,.55);overflow:hidden;margin-bottom:18px}
+@media (max-width:820px){.rules__banner{grid-template-columns:1fr}}
+.rules__banner-media{position:relative;min-height:280px;background:#000;overflow:hidden}
+.rules__banner-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:820px){.rules__banner-media{min-height:0;aspect-ratio:16/9}}
+.rules__banner-copy{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.rules__banner-copy h3{margin:0;font:400 clamp(1rem,2vw,1.4rem)/1.35 var(--pixel);color:#ff9c8f;text-shadow:2px 2px 0 #000}
+.rules__banner-copy p{margin:0;color:#f0e3df;font-size:1.02rem}
+.rules__banner-copy small{color:#c9b8b4;font-size:.9rem}
+.rules__grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.rules__grid{grid-template-columns:1fr}}
+.rules-card{padding:20px 22px;background:rgba(35,38,45,.96);border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 6px 0 rgba(0,0,0,.55)}
+.rules-card--ok{border-top:8px solid #4fbf3f}
+.rules-card--no{border-top:8px solid #d9483b}
+.rules-card h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.22rem}
+.rules-card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rules-card li{position:relative;padding-left:36px;color:#e8ebef;font-size:1rem}
+.rules-card li::before{position:absolute;left:0;top:2px;width:24px;height:24px;display:grid;place-items:center;font:700 14px/1 var(--font);border:2px solid #000}
+.rules-card--ok li::before{content:"✓";background:#2f7a25;color:#eaffea}
+.rules-card--no li::before{content:"✕";background:#8a241c;color:#ffeceb}
+
+/* торговый ряд */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 14px}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;min-height:44px;
+  background:#3c4048;border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.25),inset -2px -2px 0 rgba(0,0,0,.5),0 3px 0 #000;
+  color:#e8ebef;font:600 15px/1.2 var(--font);cursor:pointer}
+.tab:hover{background:#4a4f58;color:#fff}
+.tab:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 rgba(255,255,255,.2),inset -2px -2px 0 rgba(0,0,0,.5),0 1px 0 #000}
+.tab[aria-selected="true"]{background:#6b4f2a;box-shadow:inset 2px 2px 0 #c49a63,inset -2px -2px 0 #3e2a14,0 3px 0 #000;color:#fff}
+.tab .ico{display:inline-grid;place-items:center;width:20px;height:20px;color:#ffd34d;flex:0 0 auto}
+.panel{background:rgba(30,32,38,.96);border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 6px 0 rgba(0,0,0,.55);padding:22px}
+.shop{margin-top:4px}
+@media (max-width:560px){.panel{padding:16px 12px}}
+.shop__head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px;border-bottom:2px dashed #5a5f68;padding-bottom:14px}
+.shop__title{margin:0;font:400 clamp(1.05rem,2vw,1.4rem)/1.3 var(--pixel)}
+.shop__lore{margin:10px 0 0;color:#ffd34d;font-size:1rem}
+.shop__badge{font:600 13px/1.2 var(--font);color:#8dff8d;background:#15300f;border:2px solid #000;box-shadow:inset 2px 2px 0 #2c6a1e,inset -2px -2px 0 #0a1f06;padding:8px 11px;white-space:nowrap}
+.shop__cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.shop__cols{grid-template-columns:1fr}}
+.shop__colhead{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:700 1.02rem/1.2 var(--font)}
+.shop__colhead::before{content:"";width:12px;height:12px;border:2px solid #000;background:var(--green);box-shadow:inset 2px 2px 0 rgba(255,255,255,.45);flex:0 0 auto}
+.shop__col--sell .shop__colhead::before{background:var(--gold)}
+.offers{list-style:none;margin:0;padding:4px;display:grid;gap:4px;background:#111;border:3px solid #000;box-shadow:inset 2px 2px 0 #333}
+.offers li{display:flex;align-items:center;gap:10px;background:#34383f;box-shadow:inset 2px 2px 0 #5c626d,inset -2px -2px 0 #1a1c20;padding:8px 10px}
+.offers li::before{content:"";flex:0 0 auto;width:22px;height:22px;border:2px solid #000;background:#5d4037;box-shadow:inset 3px 3px 0 rgba(255,255,255,.25),inset -3px -3px 0 rgba(0,0,0,.3)}
+.shop__col--sell .offers li::before{background:#c99a2e}
+.offer__name{flex:1;min-width:0;font-weight:600;font-size:1rem}
+.offer__name em{font-style:normal;color:#c6cad1;font-family:var(--mono);font-size:.82em;margin-left:6px}
+.offer__price{font:700 1rem/1 var(--mono);white-space:nowrap}
+.shop__col--buy .offer__price{color:var(--green)}
+.shop__col--sell .offer__price{color:var(--gold)}
+.shop__hint{margin:16px 0 0;color:#c6cad1;font-size:.92rem}
+
+/* обо мне */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.card{background:rgba(35,38,45,.96);border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 6px 0 rgba(0,0,0,.55);padding:22px}
+.ava{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.ava__face{width:96px;height:96px;flex:0 0 auto;border:3px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,.2),inset -3px -3px 0 rgba(0,0,0,.4);background:#7a4a2a;display:grid;place-items:center}
+.ava h3{margin:0;font:400 1.05rem/1.35 var(--pixel);word-break:break-word}
+.ava .role{margin:8px 0 0;color:#ffd34d;font:700 .96rem/1.3 var(--font)}
+.facts{list-style:none;margin:0;padding:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#111;border:3px solid #000;box-shadow:inset 2px 2px 0 #333}
+@media (max-width:520px){.facts{grid-template-columns:1fr}}
+.facts li{background:#34383f;box-shadow:inset 2px 2px 0 #5c626d,inset -2px -2px 0 #1a1c20;padding:11px 12px}
+.facts b{display:block;font:400 1.2rem/1 var(--pixel);color:#7dff7d;text-shadow:2px 2px 0 #003300}
+.facts span{display:block;margin-top:8px;font-weight:600;font-size:.86rem;color:#d6dae1}
+.quote{margin:16px 0 0;padding:14px 16px;background:#2a2415;border:3px solid #000;box-shadow:inset 2px 2px 0 #6b5a26,inset -2px -2px 0 #151006;color:#f3e8c4;font-size:1rem}
+.about__sub{display:grid;gap:10px}
+.about__sub .feature{padding:16px 18px}
+
+/* варпы */
+.warps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.warps{grid-template-columns:1fr}}
+.warp{display:flex;flex-direction:column;gap:10px}
+.warp code.cmd{align-self:flex-start;font:700 14px/1 var(--mono);color:#2a1a00;background:linear-gradient(180deg,#ffd34d,#e0a92a);padding:9px 12px;border:2px solid #000;white-space:nowrap}
+.warp h3{margin:4px 0 0;font-size:1.14rem}
+.warp p{margin:0;color:#dde1e7;font-size:.98rem}
+.warp__coords{font:600 12px/1 var(--mono);letter-spacing:.05em;color:#c6cad1}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:900px}
+details{background:rgba(35,38,45,.96);border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 16px;font-weight:600;font-size:1.02rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 16px/1 var(--pixel);color:#ffd34d;flex:0 0 auto}
+details[open] summary{background:#34383f}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 16px 16px;color:#dde1e7;font-size:.99rem}
+
+/* футер */
+.site-footer{border-top:4px solid #000;background:#23262d;padding:28px 0 40px;color:#c6cad1;font-size:.94rem;box-shadow:inset 0 2px 0 #555}
+.footer__in{display:flex;justify-content:space-between;align-items:center;gap:16px 18px;flex-wrap:wrap}
+.footer__brand{font:400 11px/1.7 var(--pixel);color:#ffd34d;text-shadow:2px 2px 0 #000}
+.site-footer a{color:var(--aqua);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="#top" aria-label="W1NESWORLD — наверх">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#3e2723"/><rect x="3" y="3" width="10" height="10" fill="#6b4f2a"/><rect x="5" y="5" width="6" height="6" fill="#ffd34d"/><rect x="7" y="7" width="2" height="2" fill="#2a1a0a"/></svg>
+      </span>
+      <span class="brand__name">W1NESWORLD</span>
+    </a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#server">О сервере</a>
+      <a href="#rules" class="nav__rules">Правила</a>
+      <a href="#connect">Как зайти</a>
+      <a href="#market">Торговый ряд</a>
+      <a href="#about">Обо мне</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="#connect">Подключиться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Java 1.21.11 · выживание · друзья · без читеров</p>
+        <h1>W1NESWORLD</h1>
+        <p class="hero__tagline">Заходи — тут тебе рады!</p>
+        <p class="lead">Привет! W1nesWorld — уютный сервер для своих, где всё по-доброму: строй, исследуй, рыбачь, собирай клан и просто отдыхай. Никаких читеров и токсичности — только тёплая компания. Заходи, даже если ты новичок: подскажем, поможем, приютим.</p>
+
+        <div class="connect">
+          <span class="addr"><span class="addr__dot" aria-hidden="true"></span>W1nesWorld.aternos.me:53389</span>
+          <button class="btn btn--gold" id="copy-address" type="button" data-address="W1nesWorld.aternos.me:53389">Скопировать адрес</button>
+        </div>
+        <p class="copy-note" id="copy-note" aria-live="polite"></p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#connect">Как зайти на сервер</a>
+          <a class="btn" href="#rules">Правила сервера</a>
+          <a class="btn" href="#server">Что за сервер</a>
+        </div>
+
+        <ul class="stats" aria-label="Сервер в цифрах">
+          <li><strong>20</strong><span>слотов</span></li>
+          <li><strong>2</strong><span>варпа</span></li>
+          <li><strong>8</strong><span>лавок</span></li>
+          <li><strong>0</strong><span>читеров</span></li>
+        </ul>
+      </div>
+
+      <div class="collage" aria-label="Атмосфера сервера">
+        <figure class="shot shot--main">
+          <img src="img/spawn.jpg" width="1100" height="621" alt="Площадь спавна W1nesWorld: фонтан, дома и цветы в пиксельном стиле Minecraft">
+          <span class="shot__badge">Тут тебе рады!</span>
+          <figcaption>Спавн — сердце сервера</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/welcome.jpg" width="1100" height="621" alt="Уютная деревня на закате в стиле Minecraft">
+          <figcaption>Уютные вечера</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/friends.jpg" width="1100" height="621" alt="Два игрока машут друг другу на деревенской тропинке">
+          <figcaption>Знакомься и дружи</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--warm" id="friendly">
+    <div class="wrap">
+      <div class="friendly">
+        <div class="friendly__text">
+          <p class="section__eyebrow">добро пожаловать домой</p>
+          <h2>У нас дружелюбно</h2>
+          <p>W1nesWorld задуман как место, куда хочется возвращаться после школы, работы или учёбы. Никаких обязательных «онлайнов», донат-поборов и криков в чате. Хочешь строить — строй, хочешь рыбачить — рыбачь, хочешь просто поболтать — заходи в голосовой чат.</p>
+          <p>Я как админ рад каждому, кто заходит: и старожилу, и тому, кто первый раз на сервере. Если что-то непонятно — спрашивай в чате или пиши мне, не оставлю новичка один на один с пустым спавном. Тут не «выживает сильнейший», а «выживаем вместе».</p>
+          <ul class="chips" aria-label="Наши принципы">
+            <li>Новичкам — рады</li>
+            <li>Поможем разобраться</li>
+            <li>Без токсичности</li>
+            <li>Честная игра</li>
+          </ul>
+        </div>
+        <figure class="shot" style="aspect-ratio:16/10">
+          <img src="img/fishing.jpg" width="1100" height="476" alt="Игроки ловят рыбу на закате у озера в стиле Minecraft">
+          <figcaption>Закат, удочка, тишина — идеальный вечер</figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-head">
+        <h3>Атмосфера сервера</h3>
+        <p>Как у нас выглядит и чем можно заняться:</p>
+      </div>
+      <div class="gallery" aria-label="Галерея">
+        <figure class="shot">
+          <img src="img/mine.jpg" width="1100" height="621" alt="Подземная шахта с рудой и факелами в стиле Minecraft">
+          <figcaption>Шахты, руда и приключения</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/base.jpg" width="1100" height="733" alt="Уютный деревянный дом с фермой и водопадом в стиле Minecraft">
+          <figcaption>Домашняя база и фермы</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/clan.jpg" width="1100" height="621" alt="Отряд игроков с баннером клана на фоне замка">
+          <figcaption>Кланы и общие цели</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/market.jpg" width="1100" height="733" alt="Ночная торговая улица с лавками и фонарями">
+          <figcaption>Торговый ряд с NPC-лавками</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="server">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">что это за место</p>
+        <h2>Что за сервер W1nesWorld</h2>
+        <p class="section__sub">Небольшой выживачевый сервер Minecraft Java Edition с акцентом на уют, общение и честную игру. Сейчас идёт открытое тестирование (ЗБТ): мир живой, плагины крутятся, админ всё время что-то достраивает и чинит.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></div>
+          <h3>Ядро и версия</h3>
+          <p>Ядро <b>Paper 1.21.11</b> — та же Java Edition, только с оптимизацией и плагинами. Через ViaVersion и ViaBackwards сюда можно зайти и с других версий.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+          <h3>Режим и сложность</h3>
+          <p>Классическое <b>выживание</b> на сложности <b>Hard</b>: голод, мобы и ночи настоящие. Но на спавне безопасно — PvP, ТНТ и поджоги там отключены.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4 4"/></svg></div>
+          <h3>Для друзей и кланов</h3>
+          <p>Слот на <b>20 игроков</b>, кланы ClansLite до <b>8 человек</b>, союзники, враги и общий тег. Собирай банду, сейте хаос… ну или стройте город.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Защита построек</h3>
+          <p>GriefPrevention: застолби участок под дом, и чужие ничего не тронут. У спавна WorldGuard, а логи блоков ведёт CoreProtect — вандалов видно.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5"/></svg></div>
+          <h3>Своя экономика</h3>
+          <p>EssentialsX: доллары на балансе, <code class="mono">/balance</code>, скупщики торгового ряда и 8 лавок с NPC. Деньги — за ресурсы, а не за донат.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 5-7 13L5 8z"/><path d="M5 8h14M12 3v18"/></svg></div>
+          <h3>Варпы и сервисы</h3>
+          <p><code class="mono">/warp</code> в одну команду, <code class="mono">/sit</code> — посидеть где угодно, скин от SkinsRestorer, сайдбар с балансом и статой. Вход — даже без лицензии.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">почему сюда стоит зайти</p>
+        <h2>Чем W1nesWorld круче</h2>
+        <p class="section__sub">Короткий список того, что здесь реально работает, — без «у нас будет классно когда-нибудь».</p>
+      </div>
+      <ol class="why">
+        <li><span><b>Дружелюбное комьюнити</b>Тут тебе рады в любое время: новичку подскажут, с проблемой помогут, а токсиков мы не держим.</span></li>
+        <li><span><b>Читерам здесь не место</b>X-ray, макросы, автокликеры и багоюзы — сразу бан. Играем честно, поэтому победы и постройки чего-то стоят.</span></li>
+        <li><span><b>8 живых NPC-лавок</b>На настоящей торговой улице, со скинами и меню на ПКМ. Не табличка «в разработке», а готовый рынок: 112 позиций на покупку и скупку.</span></li>
+        <li><span><b>Скупка чего угодно</b>Брёвна, руда, урожай, стройматериалы, дроп мобов — всё куда-то продаётся. Заработок честный: накопил ресурсов — получил деньги.</span></li>
+        <li><span><b>Кланы до 8 человек</b>Свой тег, союзники и враги. Плюс приваты GriefPrevention, чтобы общий дом не разнесли.</span></li>
+        <li><span><b>Заходи без лицензии</b>online-mode выключен: подключайся любым клиентом Java Edition 1.21.11, а с других версий — через ViaVersion.</span></li>
+        <li><span><b>Безопасно у спавна</b>PvP, ТНТ, огонь и криперы у спавна отключены — торговый ряд и центр города никто не снесёт.</span></li>
+        <li><span><b>Админ — сам игрок</b>LilImGoneSweg не сидит «для галочки»: 22 часа игры, ноль смертей, 205 пойманных рыб и 3495 поставленных блоков травы. Он строит мир руками.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--rules" id="rules">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">отдельное меню · прочитать до входа</p>
+        <h2 id="rules-title">Правила сервера</h2>
+        <p class="section__sub">Правила короткие и без канцелярита: уважай других, играй честно — и всё будет отлично. Незнание правил не освобождает от бана.</p>
+      </div>
+
+      <div class="rules__banner">
+        <div class="rules__banner-media">
+          <img src="img/nocheat.jpg" width="1100" height="1100" alt="Тёмный вход в шахту, перекрытый решёткой, в стиле Minecraft">
+        </div>
+        <div class="rules__banner-copy">
+          <h3>Читерам здесь не место</h3>
+          <p>Никаких читов, X-ray, макросов, автокликеров, запрещённых модов и багоюзов. Это не «попросим выключить» — это <b>бан</b>. Навсегда и без разговоров: мы здесь ради честной игры, а не ради тех, кто ломает её другим.</p>
+          <small>Следы видны: на сервере работает CoreProtect, а подозрительное поведение замечает и админ.</small>
+        </div>
+      </div>
+
+      <div class="rules__grid">
+        <article class="rules-card rules-card--ok">
+          <h3>Можно</h3>
+          <ul>
+            <li>Играть, строить, исследовать и получать удовольствие</li>
+            <li>Строить дома, города, фермы и арты — на здоровье</li>
+            <li>Торговать на торговом ряду, продавать и покупать ресурсы</li>
+            <li>Собирать клан и звать друзей (до 8 человек)</li>
+            <li>Приватить участок под постройки (GriefPrevention)</li>
+            <li>Задавать вопросы и просить помощи у админа</li>
+            <li>Заходить без лицензии — online-mode выключен</li>
+          </ul>
+        </article>
+        <article class="rules-card rules-card--no">
+          <h3>Нельзя</h3>
+          <ul>
+            <li>Читы, X-ray, макросы, автокликеры и запрещённые моды — бан навсегда</li>
+            <li>Гриферить: ломать чужие постройки, воровать из сундуков</li>
+            <li>Оскорблять и травить других, спамить и флудить</li>
+            <li>Дюпать предметы и пользоваться багами — нашёл баг, напиши админу</li>
+            <li>Рекламировать другие серверы</li>
+            <li>Обманывать в сделках и кидать на ресурсы</li>
+            <li>Обходить бан с других аккаунтов</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="callout callout--danger">Нарушил правило — получишь предупреждение, а если не понял — бан. В спорных ситуациях последнее слово за админом. Правила могут обновляться: актуальная версия всегда на этой странице.</p>
+    </div>
+  </section>
+
+  <section class="section" id="connect">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">старт за минуту</p>
+        <h2>Как зайти на сервер</h2>
+        <p class="section__sub">Три шага — и ты уже на спавне. Нужен Minecraft Java Edition; лицензия не обязательна.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step__num">ШАГ 01</span>
+          <h3>Скопируй адрес</h3>
+          <p>Адрес сервера: <code class="mono">W1nesWorld.aternos.me:53389</code> — нажми «Скопировать адрес» выше, чтобы не перепечатывать.</p>
+        </article>
+        <article class="step">
+          <span class="step__num">ШАГ 02</span>
+          <h3>Добавь сервер в Minecraft</h3>
+          <p>Java Edition 1.21.11 → «Сетевая игра» → «Добавить сервер» → вставь адрес → «Готово». Заходи. Вход без лицензии — online-mode на сервере выключен.</p>
+        </article>
+        <article class="step">
+          <span class="step__num">ШАГ 03</span>
+          <h3>Осмотрись и зарабатывай</h3>
+          <p><code class="mono">/spawn</code> — центр, <code class="mono">/warp tradeholls</code> — торговый ряд, <code class="mono">/warp stonefarming</code> — ещё один варп. Стройся, торгуй, собирай клан.</p>
+        </article>
+      </div>
+      <p class="callout">Сервер живёт на бесплатном хостинге Aternos: если он офлайн — значит, просто никто не играет. Попроси админа запустить его в панели, и через пару минут можно заходить.</p>
+    </div>
+  </section>
+
+  <section class="section" id="market">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">для тех, кто хочет заработать</p>
+        <h2>Торговый ряд: 8 лавок, 112 позиций</h2>
+        <p class="section__sub">А это уже бонус для любителей экономики. На <code class="mono">/warp tradeholls</code> вдоль улицы стоят 8 NPC-торговцев. ПКМ по боту открывает меню: в верхнем ряду — что купить, в нижнем — что скупает лавка. Валюта — доллары, баланс покажет <code class="mono">/balance</code>.</p>
+      </div>
+
+      <div class="tabs" id="shop-tabs" role="tablist" aria-label="Лавки торгового ряда"></div>
+
+      <article class="shop panel" id="shop-panel" role="tabpanel" tabindex="-1" aria-labelledby="tab-forest">
+        <div class="shop__head">
+          <div>
+            <h3 class="shop__title" id="shop-title">Лесной склад</h3>
+            <p class="shop__lore" id="shop-lore">Доски, брёвна и дары леса</p>
+          </div>
+          <span class="shop__badge">7 на покупку · 7 на скупку</span>
+        </div>
+        <div class="shop__cols">
+          <div class="shop__col shop__col--buy">
+            <h4 class="shop__colhead">Купить у лавки</h4>
+            <ul class="offers" id="shop-buy"></ul>
+          </div>
+          <div class="shop__col shop__col--sell">
+            <h4 class="shop__colhead">Скупаем у тебя</h4>
+            <ul class="offers" id="shop-sell"></ul>
+          </div>
+        </div>
+        <p class="shop__hint">ЛКМ по зелёному слоту — купить, по золотому — продать. Закрыть меню — барьер в нижнем ряду.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">кто тут главный</p>
+        <h2>Обо мне</h2>
+        <p class="section__sub">Админ и основатель W1nesWorld — обычный игрок, который однажды решил, что пора сделать свой сервер, где всем будет хорошо.</p>
+      </div>
+      <div class="about">
+        <article class="card">
+          <div class="ava">
+            <div class="ava__face" aria-hidden="true">
+              <svg width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect width="16" height="16" fill="#3e2723"/>
+                <rect x="1" y="1" width="14" height="14" fill="#8c5a2b"/>
+                <rect x="3" y="3" width="10" height="4" fill="#5d4037"/>
+                <rect x="4" y="8" width="2" height="2" fill="#1b1b1b"/>
+                <rect x="10" y="8" width="2" height="2" fill="#1b1b1b"/>
+                <rect x="6" y="12" width="4" height="1" fill="#3e2723"/>
+                <rect x="3" y="7" width="1" height="1" fill="#5d4037"/>
+                <rect x="12" y="7" width="1" height="1" fill="#5d4037"/>
+              </svg>
+            </div>
+            <div>
+              <h3>LilImGoneSweg</h3>
+              <p class="role">Админ · основатель · клан ADMINS</p>
+            </div>
+          </div>
+          <ul class="facts">
+            <li><b>22 ч</b><span>время в игре</span></li>
+            <li><b>0</b><span>смертей</span></li>
+            <li><b>205</b><span>поймано рыб</span></li>
+            <li><b>3 495</b><span>поставлено травы</span></li>
+          </ul>
+          <p class="quote">Сервер — это не сервис, а мой мир, который я строю и показываю. Спавн перестроен по блокам, торговый ряд собран руками, а новые игроки не остаются одни. Заходи, смотри, общайся — и если что-то не так, пиши, поправлю.</p>
+        </article>
+        <article class="card">
+          <h3 style="margin:0 0 12px">Что я делаю на сервере</h3>
+          <div class="about__sub">
+            <article class="feature">
+              <h3>Строю и обустраиваю</h3>
+              <p>Спавн, торговый ряд, лавки и мелкие детали: песчаник, кварц, фонари и много травы. По статистике — 3495 блоков травы и больше 4000 прыжков: строю с размахом.</p>
+            </article>
+            <article class="feature">
+              <h3>Держу экономику живой</h3>
+              <p>Цены, скупка, баланс — всё настроено так, чтобы ресурсы всегда были нужны, а деньги не лежали мёртвым грузом. Рыбалка — отдельный спорт: 205 рыб уже в закромах.</p>
+            </article>
+            <article class="feature">
+              <h3>Слежу за порядком</h3>
+              <p>Права через LuckPerms, регионы WorldGuard и приваты GriefPrevention, логи блоков CoreProtect. Стараюсь, чтобы вандалы и читеры долго не задерживались.</p>
+            </article>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="warps">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">телепорты</p>
+        <h2>Куда ведут варпы</h2>
+        <p class="section__sub">Две готовые точки — введи команду в чат и окажешься на месте.</p>
+      </div>
+      <div class="warps">
+        <article class="warp card">
+          <code class="cmd">/warp tradeholls</code>
+          <h3>Торговый ряд</h3>
+          <p>Восемь лавок с NPC-торговцами: покупка и скупка ресурсов, а рядом — спавн и улица.</p>
+          <span class="warp__coords">x 322 · y 84 · z 268</span>
+        </article>
+        <article class="warp card">
+          <code class="cmd">/warp stonefarming</code>
+          <h3>Вторая точка</h3>
+          <p>Ещё один варп сервера, поставленный игроками. Свою точку легко сделать командой <code class="mono">/setwarp &lt;название&gt;</code>.</p>
+          <span class="warp__coords">x 384 · y 84 · z 269</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">вопросы и ответы</p>
+        <h2>Что спрашивают чаще всего</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Какие у вас правила?</summary>
+          <p>Коротко: играй честно, уважай других и не мешай им. Нельзя читерить, гриферить, токсичничать и рекламировать другие серверы. Полный список — в разделе <a href="#rules">«Правила»</a>.</p>
+        </details>
+        <details>
+          <summary>Что будет за читы?</summary>
+          <p>Бан навсегда: читы, X-ray, макросы, автокликеры, запрещённые моды и багоюзы у нас под запретом. Подробнее — в <a href="#rules">правилах</a>.</p>
+        </details>
+        <details>
+          <summary>Как зайти на сервер?</summary>
+          <p>Скопируй адрес <code class="mono">W1nesWorld.aternos.me:53389</code>, открой Minecraft Java Edition 1.21.11 → «Сетевая игра» → «Добавить сервер», вставь адрес и подключайся. Лицензия не обязательна.</p>
+        </details>
+        <details>
+          <summary>Почему сервер иногда офлайн?</summary>
+          <p>W1nesWorld работает на бесплатном хостинге Aternos. Если никто не играет, сервер может «уснуть» — его запускает админ в панели, и через пару минут можно заходить.</p>
+        </details>
+        <details>
+          <summary>Какая версия Minecraft нужна?</summary>
+          <p>Основная — Java 1.21.11. На сервере стоят ViaVersion и ViaBackwards, так что зайти можно и с других версий, но на 1.21.11 всё работает именно так, как задумано.</p>
+        </details>
+        <details>
+          <summary>Как заработать деньги?</summary>
+          <p>Продавай ресурсы скупщикам на торговом ряду (<code class="mono">/warp tradeholls</code>): руду, брёвна, урожай, строительные блоки. Деньги падают на баланс, <code class="mono">/balance</code> покажет сумму.</p>
+        </details>
+        <details>
+          <summary>Можно ли приватизировать участок?</summary>
+          <p>Да, на сервере стоит GriefPrevention: застолби территорию под дом, чтобы чужие не ломали постройки.</p>
+        </details>
+        <details>
+          <summary>Что с PvP?</summary>
+          <p>На территории спавна PvP выключен — это безопасная зона: можно спокойно торговать, строиться и ходить по гостям.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__in">
+    <span class="footer__brand">W1NESWORLD · ЗАХОДИ, ТУТ ТЕБЕ РАДЫ</span>
+    <span class="mono">W1nesWorld.aternos.me:53389</span>
+    <span><a href="#rules">Правила</a> · <a href="#top">Наверх ↑</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var SHOPS = [
+    {
+      key: 'forest', title: 'Лесной склад', lore: 'Доски, брёвна и дары леса',
+      buy: [
+        { n: 'Дубовые доски', a: 24, p: 8 }, { n: 'Берёзовые доски', a: 24, p: 8 }, { n: 'Еловые доски', a: 24, p: 8 },
+        { n: 'Палки', a: 16, p: 4 }, { n: 'Дубовые саженцы', a: 4, p: 4 }, { n: 'Медовые бутылки', a: 2, p: 6 }, { n: 'Таблички', a: 3, p: 4 }
+      ],
+      sell: [
+        { n: 'Дубовые брёвна', a: 8, p: 5 }, { n: 'Еловые брёвна', a: 8, p: 5 }, { n: 'Берёзовые брёвна', a: 8, p: 5 },
+        { n: 'Пчелиные соты', a: 4, p: 4 }, { n: 'Палки', a: 32, p: 3 }, { n: 'Саженцы дуба', a: 8, p: 3 }, { n: 'Дубовые листья', a: 16, p: 3 }
+      ]
+    },
+    {
+      key: 'books', title: 'Книжная лавка', lore: 'Книги, бумага и чернила',
+      buy: [
+        { n: 'Книги', a: 3, p: 4 }, { n: 'Книжные полки', a: 2, p: 8 }, { n: 'Бумага', a: 16, p: 4 },
+        { n: 'Книга с пером', a: 1, p: 6 }, { n: 'Рамки', a: 2, p: 6 }, { n: 'Перья', a: 4, p: 3 }, { n: 'Бирка', a: 1, p: 25 }
+      ],
+      sell: [
+        { n: 'Бумага', a: 16, p: 4 }, { n: 'Кожа', a: 8, p: 4 }, { n: 'Чернильные мешки', a: 8, p: 3 },
+        { n: 'Перья', a: 8, p: 3 }, { n: 'Светящиеся чернила', a: 2, p: 3 }, { n: 'Книги', a: 4, p: 5 }, { n: 'Сахарный тростник', a: 16, p: 3 }
+      ]
+    },
+    {
+      key: 'mine', title: 'Рудная лавка', lore: 'Руда, слитки и металлы',
+      buy: [
+        { n: 'Железные слитки', a: 4, p: 8 }, { n: 'Медные слитки', a: 8, p: 6 }, { n: 'Золотой слиток', a: 1, p: 10 },
+        { n: 'Уголь', a: 8, p: 4 }, { n: 'Факелы', a: 16, p: 3 }, { n: 'Фонари', a: 2, p: 10 }, { n: 'Ножницы', a: 1, p: 10 }
+      ],
+      sell: [
+        { n: 'Железная руда', a: 8, p: 4 }, { n: 'Медная руда', a: 12, p: 3 }, { n: 'Золотая руда', a: 8, p: 6 },
+        { n: 'Уголь', a: 16, p: 4 }, { n: 'Кремень', a: 8, p: 4 }, { n: 'Осколки аметиста', a: 8, p: 4 }, { n: 'Кварц', a: 16, p: 5 }
+      ]
+    },
+    {
+      key: 'herbs', title: 'Травы и ягоды', lore: 'Ягоды, травы и дары леса',
+      buy: [
+        { n: 'Сахарный тростник', a: 8, p: 4 }, { n: 'Яблоки', a: 4, p: 5 }, { n: 'Тыквы', a: 2, p: 4 },
+        { n: 'Ломтики арбуза', a: 6, p: 4 }, { n: 'Светящиеся ягоды', a: 4, p: 4 }, { n: 'Какао-бобы', a: 8, p: 4 }, { n: 'Коричневые грибы', a: 4, p: 4 }
+      ],
+      sell: [
+        { n: 'Сладкие ягоды', a: 8, p: 3 }, { n: 'Светящиеся ягоды', a: 8, p: 4 }, { n: 'Паучьи глаза', a: 8, p: 5 },
+        { n: 'Яблоки', a: 8, p: 4 }, { n: 'Тыквы', a: 8, p: 4 }, { n: 'Сахарный тростник', a: 16, p: 4 }, { n: 'Листья кувшинок', a: 8, p: 4 }
+      ]
+    },
+    {
+      key: 'redstone', title: 'Механизмы', lore: 'Редстоун и механизмы',
+      buy: [
+        { n: 'Редстоун', a: 6, p: 4 }, { n: 'Поршни', a: 2, p: 10 }, { n: 'Наблюдатели', a: 2, p: 16 },
+        { n: 'Повторители', a: 2, p: 8 }, { n: 'Компараторы', a: 2, p: 8 }, { n: 'Раздатчики', a: 2, p: 12 }, { n: 'Воронки', a: 1, p: 12 }
+      ],
+      sell: [
+        { n: 'Редстоун', a: 16, p: 4 }, { n: 'Слизь', a: 8, p: 5 }, { n: 'Кварц', a: 16, p: 5 },
+        { n: 'Порох', a: 8, p: 4 }, { n: 'Светящаяся пыль', a: 8, p: 4 }, { n: 'Жемчуг Края', a: 1, p: 8 }, { n: 'Медные слитки', a: 8, p: 4 }
+      ]
+    },
+    {
+      key: 'jewel', title: 'Ювелирная', lore: 'Алмазы, золото и самоцветы',
+      buy: [
+        { n: 'Алмаз', a: 1, p: 50 }, { n: 'Золотые слитки', a: 4, p: 10 }, { n: 'Лазурит', a: 4, p: 4 },
+        { n: 'Кварц', a: 6, p: 5 }, { n: 'Осколки аметиста', a: 4, p: 4 }, { n: 'Часы', a: 1, p: 12 }, { n: 'Золотые яблоки', a: 1, p: 15 }
+      ],
+      sell: [
+        { n: 'Алмаз', a: 1, p: 25 }, { n: 'Золотые слитки', a: 4, p: 10 }, { n: 'Золотые самородки', a: 16, p: 3 },
+        { n: 'Лазурит', a: 16, p: 4 }, { n: 'Кварц', a: 16, p: 5 }, { n: 'Осколки аметиста', a: 8, p: 4 }, { n: 'Изумруды', a: 2, p: 10 }
+      ]
+    },
+    {
+      key: 'build', title: 'Стройматериалы', lore: 'Блоки и стройматериалы',
+      buy: [
+        { n: 'Камень', a: 16, p: 5 }, { n: 'Каменный кирпич', a: 8, p: 6 }, { n: 'Стекло', a: 8, p: 6 },
+        { n: 'Кирпичи', a: 8, p: 6 }, { n: 'Терракота', a: 8, p: 4 }, { n: 'Дубовые заборы', a: 8, p: 4 }, { n: 'Строительные леса', a: 6, p: 4 }
+      ],
+      sell: [
+        { n: 'Булыжник', a: 32, p: 4 }, { n: 'Песок', a: 32, p: 4 }, { n: 'Глиняные шарики', a: 16, p: 4 },
+        { n: 'Гравий', a: 16, p: 4 }, { n: 'Глубинносланец', a: 32, p: 4 }, { n: 'Туф', a: 16, p: 4 }, { n: 'Диорит', a: 16, p: 4 }
+      ]
+    },
+    {
+      key: 'farm', title: 'Ферма', lore: 'Урожай и продукты',
+      buy: [
+        { n: 'Хлеб', a: 6, p: 5 }, { n: 'Печёная картошка', a: 8, p: 5 }, { n: 'Морковь', a: 8, p: 4 },
+        { n: 'Свёкла', a: 8, p: 4 }, { n: 'Яйца', a: 4, p: 4 }, { n: 'Сырая говядина', a: 4, p: 6 }, { n: 'Тюки сена', a: 2, p: 8 }
+      ],
+      sell: [
+        { n: 'Пшеница', a: 20, p: 4 }, { n: 'Картофель', a: 20, p: 4 }, { n: 'Морковь', a: 20, p: 4 },
+        { n: 'Свёкла', a: 20, p: 4 }, { n: 'Яйца', a: 8, p: 4 }, { n: 'Говядина', a: 8, p: 4 }, { n: 'Курица', a: 8, p: 4 }
+      ]
+    }
+  ];
+
+  var ICONS = {
+    forest: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 5h-2.5l3.5 5h-3l3 5H7l3-5H7l3.5-5H8z"/><path d="M12 18v3"/></svg>',
+    books: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13h-2"/></svg>',
+    mine: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l9-9"/><path d="M9 7c3-2 8-2 11 1-3-1-5 0-7 2"/><path d="M11 11l4 4"/></svg>',
+    herbs: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="3"/><circle cx="16" cy="8" r="3"/><path d="M10 14l5-5"/></svg>',
+    redstone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
+    jewel: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5"/></svg>',
+    build: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="6" rx="1"/><rect x="3" y="13" width="18" height="6" rx="1"/><path d="M9 5v6M15 13v6"/></svg>',
+    farm: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 8c-2-2-4-2-6-1 1 2 3 3 6 3M12 8c2-2 4-2 6-1-1 2-3 3-6 3M12 13c-2-2-4-2-6-1 1 2 3 3 6 3M12 13c2-2 4-2 6-1 1 2-3 3-6 3"/></svg>'
+  };
+
+  /* ---------- copy address ---------- */
+  var copyBtn = document.getElementById('copy-address');
+  var note = document.getElementById('copy-note');
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  function onCopied(ok) {
+    if (ok) {
+      copyBtn.textContent = 'Скопировано ✓';
+      note.textContent = 'Адрес в буфере обмена — вставляй в Minecraft.';
+    } else {
+      copyBtn.textContent = 'Не вышло :(';
+      note.textContent = 'Не удалось скопировать — выдели адрес вручную: W1nesWorld.aternos.me:53389';
+    }
+    window.setTimeout(function () {
+      copyBtn.textContent = 'Скопировать адрес';
+      note.textContent = '';
+    }, 2600);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = copyBtn.getAttribute('data-address');
+      var p = null;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { p = navigator.clipboard.writeText(text); } catch (e) { p = null; }
+      }
+      if (p && typeof p.then === 'function') {
+        p.then(function () { onCopied(true); }, function () { onCopied(fallbackCopy(text)); });
+      } else {
+        onCopied(fallbackCopy(text));
+      }
+    });
+  }
+
+  /* ---------- market tabs ---------- */
+  var tabsBox = document.getElementById('shop-tabs');
+  var panel = document.getElementById('shop-panel');
+  var titleEl = document.getElementById('shop-title');
+  var loreEl = document.getElementById('shop-lore');
+  var buyEl = document.getElementById('shop-buy');
+  var sellEl = document.getElementById('shop-sell');
+  var tabs = [];
+
+  function offerRow(o) {
+    var li = document.createElement('li');
+    var name = document.createElement('span');
+    name.className = 'offer__name';
+    name.textContent = o.n;
+    var amt = document.createElement('em');
+    amt.textContent = '×' + o.a;
+    name.appendChild(amt);
+    var price = document.createElement('span');
+    price.className = 'offer__price';
+    price.textContent = '$' + o.p;
+    li.appendChild(name);
+    li.appendChild(price);
+    return li;
+  }
+
+  function renderOffers(list, items) {
+    list.textContent = '';
+    items.forEach(function (o) { list.appendChild(offerRow(o)); });
+  }
+
+  function activateTab(key, doFocus) {
+    var shop = null;
+    for (var i = 0; i < SHOPS.length; i++) { if (SHOPS[i].key === key) shop = SHOPS[i]; }
+    if (!shop) return;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-key') === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      if (on && doFocus) t.focus();
+    });
+    panel.setAttribute('aria-labelledby', 'tab-' + key);
+    titleEl.textContent = shop.title;
+    loreEl.textContent = shop.lore;
+    renderOffers(buyEl, shop.buy);
+    renderOffers(sellEl, shop.sell);
+  }
+
+  if (tabsBox) {
+    SHOPS.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab';
+      b.id = 'tab-' + s.key;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-key', s.key);
+      b.setAttribute('aria-selected', 'false');
+      b.setAttribute('aria-controls', 'shop-panel');
+      b.setAttribute('tabindex', '-1');
+      var ico = document.createElement('span');
+      ico.className = 'ico';
+      ico.setAttribute('aria-hidden', 'true');
+      ico.innerHTML = ICONS[s.key] || '';
+      var label = document.createElement('span');
+      label.textContent = s.title;
+      b.appendChild(ico);
+      b.appendChild(label);
+      tabsBox.appendChild(b);
+      tabs.push(b);
+    });
+
+    function selectedIndex() {
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute('aria-selected') === 'true') return i;
+      }
+      return -1;
+    }
+
+    function navBaseIndex(e) {
+      var tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
+      if (tab) return tabs.indexOf(tab);
+      var active = document.activeElement;
+      if (active && active.getAttribute && active.getAttribute('role') === 'tab') return tabs.indexOf(active);
+      var sel = selectedIndex();
+      return sel < 0 ? 0 : sel;
+    }
+
+    function moveTab(base, absolute) {
+      var next = typeof absolute === 'number' ? absolute : (base + 1 + tabs.length) % tabs.length;
+      next = (next + tabs.length) % tabs.length;
+      activateTab(SHOPS[next].key, false);
+    }
+
+    /* Клик и стрелки обрабатываются на уровне документа: вкладки могут
+       переключаться и без фокуса на кнопке (программный клик, хоткеи). */
+    document.addEventListener('click', function (e) {
+      var target = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
+      if (!target || !tabsBox.contains(target)) return;
+      var key = target.getAttribute('data-key');
+      if (key) activateTab(key, false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
+      var active = document.activeElement;
+      var inTabs = tab || (active && active.getAttribute && active.getAttribute('role') === 'tab');
+      var isPageLevel = (e.target === document || e.target === document.body || e.target === document.documentElement);
+      if (!inTabs && !isPageLevel) return;
+      var base = navBaseIndex(e);
+      if (e.key === 'ArrowRight') { e.preventDefault(); moveTab(base); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); moveTab(base, base - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); moveTab(base, 0); }
+      else if (e.key === 'End') { e.preventDefault(); moveTab(base, tabs.length - 1); }
+    });
+
+    activateTab(SHOPS[0].key, false);
+  }
+})();
+</script>
+</body>
+</html>
