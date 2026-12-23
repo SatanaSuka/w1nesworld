@@ -134,6 +134,10 @@ code{font-family:var(--mono);font-size:.88em;background:#0c0f18;border:1px solid
 .card__list li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:2px;background:var(--rc);transform:rotate(45deg)}
 .card__more{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#fff;font:600 .86rem/1 var(--font);padding:10px 13px;cursor:pointer;transition:.15s}
 .card__more:hover{background:var(--rc);color:#0d1017;border-color:transparent}
+.card__actions{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card__actions .card__more{margin-top:0}
+.modal__pay{margin-top:14px;width:100%}
+.how-cta{text-align:center;margin:26px 0 0}
 
 /* services */
 .section--services .sec-head{padding-top:6px}
@@ -228,6 +232,7 @@ code{font-family:var(--mono);font-size:.88em;background:#0c0f18;border:1px solid
       <p class="hero__sub">10 привилегий и услуги разбана и размута — всё в одном месте. Каждый следующий ранг включает всё, что есть у младших: команды, наборы <code>/kit</code>, лимит домов и приятные бонусы.</p>
       <div class="hero__cta">
         <a class="btn btn--gold btn--lg" href="#ranks">Выбрать привилегию</a>
+        <a class="btn btn--ghost btn--lg" href="https://new.donatepay.ru/donate/1549678" target="_blank" rel="noopener">Оплатить через DonatePay</a>
         <a class="btn btn--ghost btn--lg" href="#services">Услуги</a>
       </div>
       <ul class="hero__stats">
@@ -450,7 +455,7 @@ code{font-family:var(--mono);font-size:.88em;background:#0c0f18;border:1px solid
       <div class="sec-head">
         <p class="eyebrow">услуги · без ранга</p>
         <h2>Услуги: разбан и размут</h2>
-        <p>Не только привилегии: можно снять бан или мут, выданные модерацией. Услуги оформляются так же, как и ранги — через админа.</p>
+        <p>Не только привилегии: можно снять бан или мут, выданные модерацией. Оплата — через DonatePay, как у рангов; админ снимает наказание сразу после проверки платежа.</p>
       </div>
       <div class="svc-grid">
         <article class="svc" id="service-unban" data-id="unban" style="--rc:#ff6f61">
@@ -484,7 +489,7 @@ code{font-family:var(--mono);font-size:.88em;background:#0c0f18;border:1px solid
       <div class="sec-head">
         <p class="eyebrow">как купить</p>
         <h2>Три шага до привилегии</h2>
-        <p>Покупка оформляется через админа — это быстро и без лишних формальностей.</p>
+        <p>Оплата проходит через DonatePay — картой или СБП. Ранг выдаёт админ сразу после проверки платежа.</p>
       </div>
       <ol class="steps">
         <li class="step">
@@ -494,16 +499,17 @@ code{font-family:var(--mono);font-size:.88em;background:#0c0f18;border:1px solid
         </li>
         <li class="step">
           <span class="step__n">02</span>
-          <h3>Напиши админу</h3>
-          <p>Найди в игре или в чате <b>LilImGoneSweg</b> — он подскажет, как оплатить, и всё оформит.</p>
+          <h3>Оплати через DonatePay</h3>
+          <p>Нажми «Оплатить» на карточке ранга — откроется DonatePay. Впиши сумму ранга, а в поле сообщения вставь скопированный шаблон заказа, заменив <b>(мой ник)</b> на свой ник.</p>
         </li>
         <li class="step">
           <span class="step__n">03</span>
           <h3>Играй с новыми возможностями</h3>
-          <p>После оплаты админ сразу выдаёт ранг. В игре всё меню открывается командой <code>/donate</code>.</p>
+          <p>Админ <b>LilImGoneSweg</b> видит донат в DonatePay и выдаёт ранг. В игре всё меню открывается командой <code>/donate</code>. Если что-то не пришло — напиши ему.</p>
         </li>
       </ol>
-      <p class="note">Услуги не являются физическим товаром: это снятие наказания или доступ к возможностям внутри игры. Привилегии и услуги выдаёт админ после оплаты. Цены указаны в рублях.</p>
+      <p class="how-cta"><a class="btn btn--gold btn--lg" href="https://new.donatepay.ru/donate/1549678" target="_blank" rel="noopener">Перейти к оплате — DonatePay</a></p>
+      <p class="note">Услуги не являются физическим товаром: это снятие наказания или доступ к возможностям внутри игры. Оплата — через DonatePay; привилегии и услуги выдаёт админ после проверки платежа. Цены указаны в рублях.</p>
     </div>
   </section>
 
@@ -520,7 +526,7 @@ code{font-family:var(--mono);font-size:.88em;background:#0c0f18;border:1px solid
         </details>
         <details>
           <summary>Как купить ранг?</summary>
-          <p>Напиши админу <b>LilImGoneSweg</b> в игре или в чате: он подскажет, как оплатить, и выдаст ранг сразу после оплаты.</p>
+          <p>Нажми «Оплатить» на карточке ранга — откроется DonatePay (карта или СБП). Впиши сумму ранга и в поле сообщения вставь шаблон заказа со своим ником. После проверки платежа админ выдаст ранг.</p>
         </details>
         <details>
           <summary>Где посмотреть команды и наборы рангов?</summary>
@@ -561,7 +567,8 @@ code{font-family:var(--mono);font-size:.88em;background:#0c0f18;border:1px solid
     <p class="modal__lead" id="modalFrom"></p>
     <ul class="modal__items" id="modalItems"></ul>
     <p class="modal__kit" id="modalKit"></p>
-    <p class="modal__hint">Хочешь этот ранг? Напиши админу <b>LilImGoneSweg</b> в игре или в чате — он подскажет, как оплатить, и выдаст ранг.</p>
+    <p class="modal__hint">Хочешь этот ранг? Оплати через DonatePay — кнопка ниже скопирует шаблон заказа. Впиши сумму ранга и вставь шаблон в поле сообщения, заменив <b>(мой ник)</b> на свой ник. После проверки платежа админ выдаст ранг.</p>
+    <a class="btn btn--gold modal__pay" id="modalPay" href="https://new.donatepay.ru/donate/1549678" target="_blank" rel="noopener" data-pay="">Оплатить через DonatePay</a>
   </div>
 </dialog>
 
@@ -580,6 +587,7 @@ const RANKS = {"vip":{"name":"VIP","color":"#67e067","price":49,"homes":5,"kit":
     document.getElementById('modalFrom').textContent = r.from ? ('Включает всё из ранга ' + r.from + ' и ниже. Новое в этом ранге:') : 'Стартовый донат-ранг. Вот что он даёт:';
     document.getElementById('modalItems').innerHTML = r.items.map(it => '<li><b>' + escH(it.n) + '</b>' + (it.l.length ? '<span>' + it.l.map(escH).join('<br>') + '</span>' : '') + '</li>').join('');
     document.getElementById('modalKit').innerHTML = '<b>Набор /kit ' + escH(r.kit) + '</b> (' + escH(r.delayText) + '): ' + escH(r.kitSummary) + '.';
+    document.getElementById('modalPay').dataset.pay = r.name + ' · ' + r.price + ' ₽';
     if (typeof modal.showModal === 'function') modal.showModal();
   }
   document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openRank(b.dataset.open)));
@@ -597,6 +605,32 @@ const RANKS = {"vip":{"name":"VIP","color":"#67e067","price":49,"homes":5,"kit":
       card.classList.toggle('is-hidden', !show);
     });
   }));
+
+  const PAY_URL = 'https://new.donatepay.ru/donate/1549678';
+  cards.forEach(card => {
+    const r = RANKS[card.dataset.id];
+    const more = card.querySelector('.card__more');
+    if (!r || !more) return;
+    const pay = document.createElement('a');
+    pay.className = 'btn btn--gold btn--sm';
+    pay.href = PAY_URL;
+    pay.target = '_blank';
+    pay.rel = 'noopener';
+    pay.dataset.pay = r.name + ' · ' + r.price + ' ₽';
+    pay.textContent = 'Оплатить';
+    const wrap = document.createElement('div');
+    wrap.className = 'card__actions';
+    more.parentNode.insertBefore(wrap, more);
+    wrap.appendChild(more);
+    wrap.appendChild(pay);
+  });
+
+  function copyOrder(text) {
+    try { const pr = navigator.clipboard.writeText(text); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+    const note = document.getElementById('copy-note');
+    if (note) note.textContent = 'Шаблон заказа скопирован: на DonatePay впиши сумму ранга, вставь шаблон в поле «Сообщение» и замени «(мой ник)» на свой ник.';
+  }
+  document.querySelectorAll('[data-pay]').forEach(a => a.addEventListener('click', () => copyOrder('Ник: (мой ник) | ' + a.dataset.pay)));
 
   const copyBtn = document.getElementById('copy-ip');
   copyBtn.addEventListener('click', () => {
