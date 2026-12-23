@@ -344,6 +344,20 @@ details p.rank-full__lead{margin:0 0 10px;padding:0;color:#ffd34d;font-size:.96r
 details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
 .rank-full__kit b{color:#fff}
 
+
+/* услуги */
+.section--services{background:linear-gradient(180deg,rgba(120,90,200,.16),rgba(120,90,200,0) 340px)}
+.nav a.nav__svc{color:#c9b6ff}
+.nav a.nav__svc:hover{background:#2a2340}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
+@media (max-width:640px){.svc-grid{grid-template-columns:1fr}}
+.svc{display:flex;flex-direction:column;gap:10px;background:rgba(35,38,45,.96);border:3px solid #000;border-top:8px solid var(--sc,#ffd34d);box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 5px 0 rgba(0,0,0,.5);padding:16px 16px 14px;scroll-margin-top:90px}
+.svc__name{margin:0;font:400 14px/1.25 var(--pixel);color:#fff;text-shadow:2px 2px 0 #000;letter-spacing:.03em}
+.svc__price{margin:0;font:700 1.5rem/1 var(--font);color:var(--gold);text-shadow:1px 1px 0 #000}
+.svc__list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.svc__list li{position:relative;padding-left:15px;font-size:.92rem;line-height:1.4;color:#e6e9ee}
+.svc__list li::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;background:var(--sc,#ffd34d);border:2px solid #000}
+
 /* футер */
 .site-footer{border-top:4px solid #000;background:#23262d;padding:28px 0 40px;color:#c6cad1;font-size:.94rem;box-shadow:inset 0 2px 0 #555}
 .footer__in{display:flex;justify-content:space-between;align-items:center;gap:16px 18px;flex-wrap:wrap}
@@ -372,6 +386,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
       <a href="#connect">Как зайти</a>
       <a href="#market">Торговый ряд</a>
       <a href="#donate" class="nav__donate">Донат</a>
+      <a href="#services" class="nav__svc">Услуги</a>
       <a href="#about">Обо мне</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -666,8 +681,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <p class="rank__meta">Домов: <b>5</b> · кит <code>/kit vip</code> раз в 6 часов</p>
           <ul class="rank__list">
           <li>/hat, /enderchest, /workbench</li>
-          <li>/repair и /repair armor, /tpahere</li>
-          <li>Цветной ник, чат и ЛС</li>
+          <li>/repair и /repair armor, /tpahere, /nick</li>
+          <li>/clear, /ext, /ignore, /realname</li>
           <li>Кит /kit vip, 5 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-vip">Подробнее о ранге ↓</a></p>
@@ -683,7 +698,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <p class="rank__meta">Домов: <b>10</b> · кит <code>/kit premium</code> раз в 12 часов</p>
           <ul class="rank__list">
           <li>/fly, /heal, /feed без задержки</li>
-          <li>/repair all</li>
+          <li>/repair all, /tptoggle, /book, /depth</li>
           <li>Кит /kit premium, 10 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-premium">Подробнее о ранге ↓</a></p>
@@ -700,7 +715,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <ul class="rank__list">
           <li>/anvil, /condense, /disposal</li>
           <li>/near, /whois, /seen, /ptime</li>
-          <li>Форматирование чата, ЛС, ника и табличек</li>
+          <li>/invsee, /recipe, /getpos</li>
+          <li>Форматирование чата, ЛС, ников и табличек</li>
           <li>Кит /kit deluxe, 12 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-deluxe">Подробнее о ранге ↓</a></p>
@@ -717,6 +733,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <ul class="rank__list">
           <li>/speed, /jump, /top, /bottom</li>
           <li>/back (и к месту смерти), /pweather</li>
+          <li>/day, /night, /sun, /rain, /grindstone</li>
           <li>/editsign и hex-цвета на табличках</li>
           <li>Кит /kit elite, 15 домов</li>
           </ul>
@@ -733,7 +750,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <p class="rank__meta">Домов: <b>20</b> · кит <code>/kit legend</code> раз в 18 часов</p>
           <ul class="rank__list">
           <li>/skull &lt;ник&gt;, /kittycannon, /beezooka</li>
-          <li>/firework — фейерверки</li>
+          <li>/firework — фейерверки, /tpr — телепорт</li>
+          <li>/broadcast, /stonecutter, /kit plus</li>
           <li>Опыт сохраняется при смерти</li>
           <li>Кит /kit legend, 20 домов</li>
           </ul>
@@ -751,6 +769,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <ul class="rank__list">
           <li>/lightning — молния</li>
           <li>Hex-цвета в чате, ЛС, нике и табличках</li>
+          <li>Заход на заполненный сервер</li>
+          <li>/smithingtable, /loom</li>
           <li>Кит /kit titan, 25 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-titan">Подробнее о ранге ↓</a></p>
@@ -767,6 +787,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <ul class="rank__list">
           <li>Инвентарь сохраняется при смерти</li>
           <li>/tree и /bigtree — деревья</li>
+          <li>/tpauto, /cartographytable, /itemname</li>
           <li>Кит /kit immortal, 30 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-immortal">Подробнее о ранге ↓</a></p>
@@ -783,6 +804,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <ul class="rank__list">
           <li>/fireball — 13 видов снарядов</li>
           <li>Магический (мерцающий) текст везде</li>
+          <li>/potion, /itemlore, магическое имя предмета</li>
           <li>Кит /kit mythic, 40 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-mythic">Подробнее о ранге ↓</a></p>
@@ -799,6 +821,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <ul class="rank__list">
           <li>/god — режим бога</li>
           <li>/heal &lt;ник&gt; и /feed &lt;ник&gt; другим игрокам</li>
+          <li>/kit pluspro — мега-набор</li>
+          <li>/enderchest &lt;ник&gt;, /speed &lt;ник&gt;</li>
           <li>Кит /kit celestial, 50 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-celestial">Подробнее о ранге ↓</a></p>
@@ -816,7 +840,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
           <li>/tpaall — позвать всех к себе</li>
           <li>/spawner &lt;моб&gt; — перепрошить спавнер</li>
           <li>/fireball ... ride — полёт на фаерболе</li>
-          <li>/speed до 10, кит /kit w1ner, 75 домов</li>
+          <li>/tp и /tphere, /speed до 10</li>
+          <li>Кит /kit w1ner, 75 домов</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-w1ner">Подробнее о ранге ↓</a></p>
         </article>
@@ -838,6 +863,10 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/tpahere</b><small>Позвать игрока телепортироваться к тебе</small></li>
             <li><b>/nick</b><small>Сменить себе ник: /nick &lt;ник&gt;<br>Ник можно красить цветами</small></li>
             <li><b>Цветной чат и ЛС</b><small>Цветные сообщения в общем чате<br>и в личных сообщениях (/msg)</small></li>
+            <li><b>/clear</b><small>Очистить инвентарь: /clear</small></li>
+            <li><b>/ext</b><small>Потушить себя: /ext</small></li>
+            <li><b>/ignore &lt;ник&gt;</b><small>Игнорировать игрока: /ignore &lt;ник&gt;</small></li>
+            <li><b>/realname</b><small>Узнать настоящий ник по префиксу:<br>/realname &lt;ник&gt;</small></li>
             <li><b>5 домов</b><small>Лимит личных домов: 5<br>/sethome &lt;название&gt; и /home &lt;название&gt;</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit vip</b> (раз в 6 часов): Алмазный меч и кирка (Острота II, Эфф. II, Удача I); Полный алмазный сет (Защита II, Прочность II); 8 золотых яблок, 32 стейка.</p>
@@ -853,6 +882,9 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/heal</b><small>Мгновенно вылечиться: /heal<br>Без 60-секундной задержки</small></li>
             <li><b>/feed</b><small>Утолить голод: /feed<br>Без 60-секундной задержки</small></li>
             <li><b>/repair all</b><small>Починить все предметы в инвентаре</small></li>
+            <li><b>/tptoggle</b><small>Запретить телепортации к себе: /tptoggle</small></li>
+            <li><b>/book</b><small>Редактировать книги: /book</small></li>
+            <li><b>/depth</b><small>Узнать глубину под ногами: /depth</small></li>
             <li><b>10 домов</b><small>Лимит личных домов: 10</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit premium</b> (раз в 12 часов): Незеритовый меч (Острота IV, Прочность III); Незеритовая кирка (Эфф. III, Удача II, Прочность III); Полный незеритовый сет (Защита III, Прочность III); Элитры, 32 ракеты, 16 золотых яблок, тотем.</p>
@@ -873,6 +905,9 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/ptime</b><small>Личное время суток (только для тебя):<br>/ptime day или /ptime night</small></li>
             <li><b>Форматирование текста</b><small>Жирный, курсив, подчёркивание<br>в чате, ЛС и нике</small></li>
             <li><b>Цветные таблички</b><small>Цветной и форматированный текст<br>на табличках, которые ты ставишь</small></li>
+            <li><b>/invsee &lt;ник&gt;</b><small>Посмотреть инвентарь игрока: /invsee &lt;ник&gt;</small></li>
+            <li><b>/recipe &lt;предмет&gt;</b><small>Узнать рецепт крафта: /recipe &lt;предмет&gt;</small></li>
+            <li><b>/getpos</b><small>Узнать свои координаты: /getpos</small></li>
             <li><b>12 домов</b><small>Лимит личных домов: 12</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit deluxe</b> (раз в 12 часов): Меч (Острота IV, Прочность III, Добыча II); Кирка и топор (Прочность III); Полный сет (Защита IV, Прочность III); Элитры, 48 ракет, 24 золотых яблока; 2 тотема, 16 бутылочек опыта.</p>
@@ -891,6 +926,9 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/back</b><small>Вернуться туда, где был до телепорта<br>Работает и после смерти: /back</small></li>
             <li><b>/pweather</b><small>Личная погода (солнце или гроза)<br>только для тебя: /pweather sun или storm</small></li>
             <li><b>/editsign + hex-цвета</b><small>Редактировать таблички: /editsign<br>Поддержка hex-цветов на табличках</small></li>
+            <li><b>/day и /night</b><small>Сменить время суток: /day и /night</small></li>
+            <li><b>/sun и /rain</b><small>Сменить погоду: /sun и /rain</small></li>
+            <li><b>/grindstone</b><small>Точильный камень в любом месте: /grindstone</small></li>
             <li><b>15 домов</b><small>Лимит личных домов: 15</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit elite</b> (раз в 18 часов): Меч (Острота V, Добыча III, Огненный аспект II); Кирка (Эфф. V, Удача III), топор и лопата; Сет с Защитой IV, Дыханием III, Перьями IV; Элитры, 64 ракеты, 32 золотых яблока; 2 тотема, 32 бутылочки опыта.</p>
@@ -907,6 +945,10 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/beezooka</b><small>Выстрелить взрывной пчелой</small></li>
             <li><b>/firework</b><small>Запуск и настройка фейерверков:<br>/firework fire 3<br>/firework power 3</small></li>
             <li><b>Опыт при смерти</b><small>Уровни и опыт не теряются после смерти</small></li>
+            <li><b>/tpr</b><small>Случайный телепорт в дикие земли: /tpr</small></li>
+            <li><b>/broadcast &lt;текст&gt;</b><small>Объявление всему серверу: /broadcast &lt;текст&gt;</small></li>
+            <li><b>/kit plus</b><small>Дополнительный набор • раз в 6 часов:<br>• 32 стейка, 8 золотых яблок, 32 ракеты, 8 опыта</small></li>
+            <li><b>/stonecutter</b><small>Камнерез в любом месте: /stonecutter</small></li>
             <li><b>20 домов</b><small>Лимит личных домов: 20</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit legend</b> (раз в 18 часов): Меч (Острота V, Добыча III, Починка); Лук (Сила V, Удар II, Пламя, Бесконечность); Кирка, топор, лопата (Шелковое касание); Сет и элитры с Починкой, 64 ракеты; 48 золотых яблок, 4 зачарованных, 3 тотема; 48 бутылочек опыта.</p>
@@ -920,6 +962,9 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/kit titan</b><small>Набор TITAN-ранга • раз в сутки<br>• Меч, лук, арбалет и трезубец с максимумом чар<br>• Кирка, топор, лопата — всё с Починкой<br>• Полный сет и элитры с Починкой<br>• 64 ракеты, 48 золотых яблок, 6 зачарованных<br>• 3 тотема, 64 бутылочки опыта</small></li>
             <li><b>/lightning</b><small>Молния бьёт туда, куда ты смотришь<br>(до 600 блоков): /lightning</small></li>
             <li><b>Hex-цвета везде</b><small>Любые цвета в чате, ЛС, нике<br>и на табличках</small></li>
+            <li><b>Заход на заполненный сервер</b><small>Можно зайти, даже если сервер заполнен</small></li>
+            <li><b>/smithingtable</b><small>Стол кузнеца в любом месте: /smithingtable</small></li>
+            <li><b>/loom</b><small>Ткацкий станок в любом месте: /loom</small></li>
             <li><b>25 домов</b><small>Лимит личных домов: 25</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit titan</b> (раз в сутки): Меч, лук, арбалет и трезубец с максимумом чар; Кирка, топор, лопата — всё с Починкой; Полный сет и элитры с Починкой; 64 ракеты, 48 золотых яблок, 6 зачарованных; 3 тотема, 64 бутылочки опыта.</p>
@@ -933,6 +978,9 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/kit immortal</b><small>Набор IMMORTAL-ранга • раз в сутки<br>• Всё оружие и инструменты Титана с Починкой<br>• Броня и элитры с Починкой<br>• 64 ракеты, 64 золотых яблока, 8 зачарованных<br>• 4 тотема, 64 опыта, 16 алмазов</small></li>
             <li><b>Инвентарь при смерти</b><small>Все вещи остаются с тобой после смерти</small></li>
             <li><b>/tree и /bigtree</b><small>Вырастить дерево там, куда смотришь:<br>/tree birch, /tree redwood, /tree jungle<br>/bigtree tree, /bigtree darkoak</small></li>
+            <li><b>/tpauto</b><small>Автоматически принимать телепорты к себе:<br>/tpauto</small></li>
+            <li><b>/cartographytable</b><small>Стол картографа в любом месте: /cartographytable</small></li>
+            <li><b>/itemname &lt;название&gt;</b><small>Переименовать предмет в руке:<br>/itemname &lt;название&gt;<br>Имя можно красить цветами</small></li>
             <li><b>30 домов</b><small>Лимит личных домов: 30</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit immortal</b> (раз в сутки): Всё оружие и инструменты Титана с Починкой; Броня и элитры с Починкой; 64 ракеты, 64 золотых яблока, 8 зачарованных; 4 тотема, 64 опыта, 16 алмазов.</p>
@@ -946,6 +994,9 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/kit mythic</b><small>Набор MYTHIC-ранга • раз в сутки<br>• Легендарный сет оружия и инструментов<br>• Броня и элитры с Починкой<br>• 64 ракеты, 64 золотых яблока, 10 зачарованных<br>• 4 тотема, 64 опыта, 24 алмаза, 2 незеритовых слитка</small></li>
             <li><b>/fireball</b><small>Снаряды из рук: фаербол, малый, большой,<br>стрела, череп, яйцо, снежок, зелья,<br>трезубец, дракон, винд-заряд и др.:<br>/fireball &lt;тип&gt;</small></li>
             <li><b>Магический текст</b><small>Мерцающий (обфусцированный) текст<br>в чате, ЛС, нике и на табличках</small></li>
+            <li><b>/potion</b><small>Наложить на себя зелье-эффект:<br>/potion effect:speed power:1 duration:60</small></li>
+            <li><b>/itemlore</b><small>Добавить описание предмету в руке:<br>/itemlore add &lt;текст&gt;<br>/itemlore set &lt;строка&gt; &lt;текст&gt;<br>/itemlore clear</small></li>
+            <li><b>Магическое имя предмета</b><small>Переименовать предмет мерцающим<br>(обфусцированным) текстом: /itemname &lt;название&gt;</small></li>
             <li><b>40 домов</b><small>Лимит личных домов: 40</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit mythic</b> (раз в сутки): Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 64 ракеты, 64 золотых яблока, 10 зачарованных; 4 тотема, 64 опыта, 24 алмаза, 2 незеритовых слитка.</p>
@@ -960,6 +1011,9 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/god</b><small>Режим бога: /god<br>Ты неуязвим, пока режим включён</small></li>
             <li><b>/heal &lt;ник&gt;</b><small>Вылечить другого игрока: /heal &lt;ник&gt;</small></li>
             <li><b>/feed &lt;ник&gt;</b><small>Накормить другого игрока: /feed &lt;ник&gt;</small></li>
+            <li><b>/kit pluspro</b><small>Мега-набор • раз в 12 часов:<br>• 16 золотых яблок, 2 зачарованных, 64 ракеты<br>• 16 опыта, тотем, 8 алмазов</small></li>
+            <li><b>/enderchest &lt;ник&gt;</b><small>Заглянуть в эндер-сундук игрока: /enderchest &lt;ник&gt;</small></li>
+            <li><b>/speed &lt;ник&gt; &lt;1-5&gt;</b><small>Разогнать другого игрока: /speed &lt;ник&gt; 3</small></li>
             <li><b>50 домов</b><small>Лимит личных домов: 50</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit celestial</b> (раз в сутки): Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 128 ракет, 64 золотых яблока, 12 зачарованных; 5 тотемов, 64 опыта, 32 алмаза, 3 слитка; 1 звезда Нижнего мира.</p>
@@ -975,12 +1029,46 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
             <li><b>/spawner &lt;моб&gt;</b><small>Посмотри на спавнер и смени моба:<br>/spawner zombie, /spawner blaze...</small></li>
             <li><b>/fireball ... ride</b><small>Кататься на своём фаерболе:<br>/fireball fireball 1 ride</small></li>
             <li><b>/speed до 10</b><small>Скорость без серверных ограничений:<br>/speed 10</small></li>
+            <li><b>/tp и /tphere</b><small>Телепорт к игроку и игрока к себе:<br>/tp &lt;ник&gt; и /tphere &lt;ник&gt;</small></li>
             <li><b>75 домов</b><small>Лимит личных домов: 75</small></li>
             </ul>
             <p class="rank-full__kit"><b>Набор /kit w1ner</b> (раз в сутки): Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 128 ракет, 64 золотых яблока, 16 зачарованных; 5 тотемов, 64 опыта, 48 алмазов; 5 незеритовых слитков и 2 звезды Нижнего мира.</p>
           </div>
         </details>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--services" id="services">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">услуги · без ранга</p>
+        <h2>Услуги: разбан и размут</h2>
+        <p class="section__sub">Не только привилегии: можно снять бан или мут, выданные модерацией. Как и ранги, услуги оформляются через админа <b>LilImGoneSweg</b> — напиши ему в игре или в чате, он подскажет, как оплатить.</p>
+      </div>
+
+      <div class="svc-grid" aria-label="Услуги">
+        <article class="svc" id="service-unban" style="--sc:#ff6f61">
+          <h3 class="svc__name">РАЗБАН</h3>
+          <p class="svc__price">349 ₽</p>
+          <ul class="svc__list">
+            <li>Снимает блокировку входа на сервер, выданную модерацией за нарушение правил.</li>
+            <li>Действует для текущего активного бана вашего аккаунта.</li>
+            <li>Выдаётся после оплаты админом — можно сразу возвращаться в игру.</li>
+          </ul>
+        </article>
+        <article class="svc" id="service-unmute" style="--sc:#ffd34d">
+          <h3 class="svc__name">РАЗМУТ</h3>
+          <p class="svc__price">119 ₽</p>
+          <ul class="svc__list">
+            <li>Снимает запрет на использование чата, выданный модерацией за нарушение правил.</li>
+            <li>Действует для текущего активного мута вашего аккаунта.</li>
+            <li>Выдаётся после оплаты админом — можно сразу писать в чат.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="callout"><span>Услуги — это не физический товар, а снятие наказания внутри игры. Наказание снимает админ <b>LilImGoneSweg</b> после оплаты. Цены указаны в рублях. Те же услуги есть в игре: команда <code class="mono">/donate</code> → кнопка «Услуги».</span></p>
     </div>
   </section>
 
@@ -1106,6 +1194,11 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
         <details>
           <summary>Есть ли на сервере донат?</summary>
           <p>Да: 10 донат-рангов — от VIP за 49 ₽ до W1NER за 3999 ₽. Они дают команды вроде <code class="mono">/fly</code>, <code class="mono">/back</code>, <code class="mono">/skull</code>, <code class="mono">/god</code>, наборы <code class="mono">/kit</code> и больший лимит домов. Полный список возможностей и команд — в разделе <a href="#donate">«Донат-ранги»</a>, а в игре меню открывается командой <code class="mono">/donate</code>.</p>
+        </details>
+
+        <details>
+          <summary>Можно ли снять бан или мут?</summary>
+          <p>Да, это отдельные услуги: <b>разбан</b> — 349 ₽ и <b>размут</b> — 119 ₽. Они снимают текущее наказание, выданное модерацией. Напиши админу <b>LilImGoneSweg</b> в игре или в чате — подробности и цены в разделе <a href="#services">«Услуги»</a>.</p>
         </details>
       </div>
     </div>
