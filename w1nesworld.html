@@ -126,7 +126,7 @@ p:last-child{margin-bottom:0}
 .nav a:hover{color:#fff;background:#34383f;border-color:#000;text-decoration:none}
 .nav a.nav__rules{color:var(--gold)}
 .nav a.nav__rules:hover{background:#3a3115}
-@media (max-width:1080px){
+@media (max-width:1200px){
   .site-header__in{gap:8px 12px}
   .nav{order:4;flex:1 0 100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 4px;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
@@ -349,6 +349,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
 .section--services{background:linear-gradient(180deg,rgba(120,90,200,.16),rgba(120,90,200,0) 340px)}
 .nav a.nav__svc{color:#c9b6ff}
 .nav a.nav__svc:hover{background:#2a2340}
+.nav a.nav__buy{color:#2a1a00;background:linear-gradient(180deg,#e9b93a,#b8860b);border-color:#000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.2);text-shadow:1px 1px 0 rgba(255,255,255,.45)}
+.nav a.nav__buy:hover{color:#2a1a00;background:linear-gradient(180deg,#f7cd4f,#c8960f);border-color:#000;text-decoration:none}
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
 @media (max-width:640px){.svc-grid{grid-template-columns:1fr}}
 .svc{display:flex;flex-direction:column;gap:10px;background:rgba(35,38,45,.96);border:3px solid #000;border-top:8px solid var(--sc,#ffd34d);box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 5px 0 rgba(0,0,0,.5);padding:16px 16px 14px;scroll-margin-top:90px}
@@ -386,6 +388,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
       <a href="#connect">Как зайти</a>
       <a href="#market">Торговый ряд</a>
       <a href="#donate" class="nav__donate">Донат</a>
+      <a href="donate.html" class="nav__buy">Покупки</a>
       <a href="#services" class="nav__svc">Услуги</a>
       <a href="#faq">Вопросы</a>
     </nav>
@@ -665,8 +668,8 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
       <div class="section__head">
         <p class="section__eyebrow">поддержи сервер · 10 рангов</p>
         <h2>Донат-ранги: от VIP до W1NER</h2>
-        <p class="section__sub">Десять рангов — чем выше, тем больше возможностей: команды, наборы <code class="mono">/kit</code>, лимит домов и приятные мелочи. Привилегии суммируются: высокий ранг включает всё, что есть у младших. Посмотреть то же самое можно прямо в игре — команда <code class="mono">/donate</code>: там меню с описанием каждого ранга и его команд.</p>
-        <p class="section__cta"><a class="btn btn--gold" href="donate.html">Открыть донат-магазин →</a></p>
+        <p class="section__sub">Десять рангов — чем выше, тем больше возможностей: команды, наборы <code class="mono">/kit</code>, лимит домов и приятные мелочи. Привилегии суммируются: высокий ранг включает всё, что есть у младших. Купить ранг или услугу можно в отдельном меню <a href="donate.html">«Покупки»</a> — оплата через DonatePay. Посмотреть то же самое можно и в игре — команда <code class="mono">/donate</code>: там меню с описанием каждого ранга и его команд.</p>
+        <p class="section__cta"><a class="btn btn--gold" href="donate.html">Открыть меню «Покупки» →</a></p>
       </div>
 
       <div class="ranks" aria-label="Донат-ранги">
@@ -847,7 +850,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
         </article>
       </div>
 
-      <p class="callout"><span>Хочешь ранг — напиши админу <b>LilImGoneSweg</b> в игре или в чате: он подскажет, как оплатить, и выдаст ранг. Цены указаны в рублях. Ниже — подробный список возможностей и команд каждого ранга.</span></p>
+      <p class="callout"><span>Хочешь ранг — открой меню <a href="donate.html">«Покупки»</a>, выбери ранг и оплати через DonatePay. В поле «Сообщение» напиши свой ник и что покупаешь — например: «Ник: Steve | VIP · 49 ₽». После оплаты админ <b>LilImGoneSweg</b> выдаст ранг. Цены указаны в рублях. Ниже — подробный список возможностей и команд каждого ранга.</span></p>
 
       <div class="faq rank-details" aria-label="Подробно о каждом ранге">
         <details id="rank-details-vip">
@@ -1044,7 +1047,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
       <div class="section__head">
         <p class="section__eyebrow">услуги · без ранга</p>
         <h2>Услуги: разбан и размут</h2>
-        <p class="section__sub">Не только привилегии: можно снять бан или мут, выданные модерацией. Как и ранги, услуги оформляются через админа <b>LilImGoneSweg</b> — напиши ему в игре или в чате, он подскажет, как оплатить.</p>
+        <p class="section__sub">Не только привилегии: можно снять бан или мут, выданные модерацией. Как и ранги, услуги покупаются в меню <a href="donate.html">«Покупки»</a>: выбери услугу, оплати через DonatePay и напиши в сообщении свой ник и услугу. Наказание снимает админ <b>LilImGoneSweg</b> после оплаты.</p>
       </div>
 
       <div class="svc-grid" aria-label="Услуги">
@@ -1068,7 +1071,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
         </article>
       </div>
 
-      <p class="callout"><span>Услуги — это не физический товар, а снятие наказания внутри игры. Наказание снимает админ <b>LilImGoneSweg</b> после оплаты. Цены указаны в рублях. Те же услуги есть в игре: команда <code class="mono">/donate</code> → кнопка «Услуги».</span></p>
+      <p class="callout"><span>Услуги — это не физический товар, а снятие наказания внутри игры. Оплата — через DonatePay в меню <a href="donate.html">«Покупки»</a>, наказание снимает админ <b>LilImGoneSweg</b> после оплаты. Цены указаны в рублях. Те же услуги есть в игре: команда <code class="mono">/donate</code> → кнопка «Услуги».</span></p>
     </div>
   </section>
 
@@ -1137,12 +1140,12 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
         </details>
         <details>
           <summary>Есть ли на сервере донат?</summary>
-          <p>Да: 10 донат-рангов — от VIP за 49 ₽ до W1NER за 3999 ₽. Они дают команды вроде <code class="mono">/fly</code>, <code class="mono">/back</code>, <code class="mono">/skull</code>, <code class="mono">/god</code>, наборы <code class="mono">/kit</code> и больший лимит домов. Полный список возможностей и команд — в разделе <a href="#donate">«Донат-ранги»</a>, а в игре меню открывается командой <code class="mono">/donate</code>.</p>
+          <p>Да: 10 донат-рангов — от VIP за 49 ₽ до W1NER за 3999 ₽. Они дают команды вроде <code class="mono">/fly</code>, <code class="mono">/back</code>, <code class="mono">/skull</code>, <code class="mono">/god</code>, наборы <code class="mono">/kit</code> и больший лимит домов. Полный список возможностей и команд — в разделе <a href="#donate">«Донат-ранги»</a>. Купить ранг или услугу можно в отдельном меню <a href="donate.html">«Покупки»</a> — это донат-магазин с оплатой через DonatePay. А в игре меню открывается командой <code class="mono">/donate</code>.</p>
         </details>
 
         <details>
           <summary>Можно ли снять бан или мут?</summary>
-          <p>Да, это отдельные услуги: <b>разбан</b> — 349 ₽ и <b>размут</b> — 119 ₽. Они снимают текущее наказание, выданное модерацией. Напиши админу <b>LilImGoneSweg</b> в игре или в чате — подробности и цены в разделе <a href="#services">«Услуги»</a>.</p>
+          <p>Да, это отдельные услуги: <b>разбан</b> — 349 ₽ и <b>размут</b> — 119 ₽. Они снимают текущее наказание, выданное модерацией. Оформить можно в меню <a href="donate.html">«Покупки»</a> — оплата через DonatePay, после чего админ <b>LilImGoneSweg</b> снимет наказание. Подробности и цены — в разделе <a href="#services">«Услуги»</a>.</p>
         </details>
       </div>
     </div>
@@ -1153,7 +1156,7 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
   <div class="wrap footer__in">
     <span class="footer__brand">W1NESWORLD · ЗАХОДИ, ТУТ ТЕБЕ РАДЫ</span>
     <span class="mono">W1nesWorld.aternos.me:53389</span>
-    <span><a href="#rules">Правила</a> · <a href="#top">Наверх ↑</a></span>
+    <span><a href="#rules">Правила</a> · <a href="donate.html">Покупки</a> · <a href="#top">Наверх ↑</a></span>
   </div>
 </footer>
 
