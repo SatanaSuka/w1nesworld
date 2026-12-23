@@ -370,9 +370,55 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
+/* ==== визуальные улучшения ==== */
+::selection{background:#ffd34d;color:#2a1a00}
+html{scrollbar-color:#6b5a26 #14161c}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#14161c}
+::-webkit-scrollbar-thumb{background:#4a4f58;border:2px solid #000}
+::-webkit-scrollbar-thumb:hover{background:#8a6d1f}
+
+.scroll-progress{position:fixed;left:0;top:0;width:100%;height:4px;z-index:120;pointer-events:none;background:linear-gradient(90deg,var(--gold),#ffb347 55%,var(--aqua));transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 12px rgba(255,211,77,.65)}
+
+.site-header{transition:box-shadow .25s ease}
+.site-header.is-stuck{box-shadow:inset 0 -2px 0 #555,0 10px 26px rgba(0,0,0,.55)}
+.nav a.is-active{color:#fff;background:#34383f;border-color:#000}
+.nav a.nav__rules.is-active{color:var(--gold);background:#3a3115}
+.nav a.nav__donate.is-active{color:var(--gold);background:#3a3115}
+.nav a.nav__svc.is-active{color:#c9b6ff;background:#2a2340}
+.nav a.nav__buy.is-active{color:#2a1a00;background:linear-gradient(180deg,#f7cd4f,#c8960f)}
+
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-30px 0 0;z-index:-1;pointer-events:none;background:
+  radial-gradient(520px 300px at 10% 6%,rgba(255,211,77,.16),transparent 65%),
+  radial-gradient(480px 300px at 92% 10%,rgba(90,224,224,.14),transparent 65%),
+  radial-gradient(420px 260px at 70% 100%,rgba(160,124,255,.10),transparent 65%)}
+.hero h1{text-shadow:4px 4px 0 #3a3a3a,6px 6px 0 #000,0 0 34px rgba(255,211,77,.28)}
+.section h2{text-shadow:3px 3px 0 #000,0 0 26px rgba(255,211,77,.22)}
+
+.rank,.svc,.feature,.step,.why li,.rules-card,.warp,.shot,.tab,.btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,filter .18s ease}
+.rank:hover{transform:translateY(-4px);box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 9px 0 rgba(0,0,0,.5),0 0 0 2px var(--rc,#ffd34d),0 16px 30px -10px var(--rc,#ffd34d)}
+.svc:hover{transform:translateY(-4px);box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 9px 0 rgba(0,0,0,.5),0 0 0 2px var(--sc,#ffd34d),0 16px 30px -10px var(--sc,#ffd34d)}
+.feature:hover,.step:hover,.rules-card:hover,.warp:hover{transform:translateY(-3px);box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 9px 0 rgba(0,0,0,.5)}
+.why li:hover{background:rgba(45,49,57,.98)}
+.shot:hover{box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),0 6px 0 rgba(0,0,0,.55),0 0 0 3px var(--gold)}
+details:hover{box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #111,0 0 0 2px rgba(255,211,77,.45)}
+
+.to-top{position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;font:400 16px/1 var(--pixel);color:#2a1a00;background:linear-gradient(180deg,#e9b93a,#b8860b);border:3px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.2),0 4px 0 #000;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{filter:brightness(1.12)}
+.to-top:active{transform:translateY(2px)}
+
+.rv{opacity:0}
+.rv.in{animation:rvIn .55s ease forwards}
+@keyframes rvIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1}}
 </style>
 </head>
 <body>
+
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap site-header__in">
@@ -1430,6 +1476,63 @@ details p.rank-full__kit{margin:0;padding:0;color:#dde1e7;font-size:.92rem}
     });
 
     activateTab(SHOPS[0].key, false);
+  }
+})();
+</script>
+
+<button class="to-top" type="button" aria-label="Наверх">↑</button>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var header = document.querySelector('.site-header');
+  var bar = document.querySelector('.scroll-progress');
+  var top = document.querySelector('.to-top');
+  var root = document.documentElement;
+
+  function onScroll() {
+    var y = window.pageYOffset || root.scrollTop || 0;
+    var max = Math.max(1, root.scrollHeight - window.innerHeight);
+    if (bar) bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
+    if (header) header.classList.toggle('is-stuck', y > 8);
+    if (top) top.classList.toggle('show', y > 520);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  if (top) top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var map = [];
+  links.forEach(function (a) {
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) map.push({ a: a, el: el });
+  });
+  if ('IntersectionObserver' in window && map.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        map.forEach(function (m) { m.a.classList.toggle('is-active', m.el === en.target); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    map.forEach(function (m) { spy.observe(m.el); });
+  }
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    var sel = '.section .section__head, .rank, .svc, .feature, .step, .why li, .rules-card, .rules__banner, .warp, .shop, .tabs, .gallery .shot, .callout';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    els.forEach(function (el) { el.classList.add('rv'); });
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    window.setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 2500);
   }
 })();
 </script>
