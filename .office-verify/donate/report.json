@@ -1,0 +1,71 @@
+{
+  "file": "C:\\Users\\danil\\OneDrive\\Документы\\MultiTool\\HomeChats\\Chat-93\\sites\\w1nesworld\\donate.html",
+  "overflow": [],
+  "unchangedChecks": 0,
+  "status": "OK",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "actions": 22,
+      "diagnostics": [
+        {
+          "selector": "button[data-open='w1ner']",
+          "x": 510,
+          "y": 492,
+          "rect": {
+            "x": 448,
+            "y": 474.796875,
+            "width": 125.34375,
+            "height": 35.765625,
+            "top": 474.796875,
+            "right": 573.34375,
+            "bottom": 510.5625,
+            "left": 448
+          },
+          "hit": "button card__more",
+          "reachable": true,
+          "crop": "1440-probe-4.png",
+          "cropOrigin": {
+            "x": 414,
+            "y": 396
+          }
+        }
+      ],
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "actions": 22,
+      "diagnostics": [
+        {
+          "selector": "button[data-open='w1ner']",
+          "x": 99,
+          "y": 464,
+          "rect": {
+            "x": 37,
+            "y": 446.703125,
+            "width": 125.34375,
+            "height": 35.765625,
+            "top": 446.703125,
+            "right": 162.34375,
+            "bottom": 482.46875,
+            "left": 37
+          },
+          "hit": "button card__more",
+          "reachable": true,
+          "crop": "390-probe-4.png",
+          "cropOrigin": {
+            "x": 3,
+            "y": 368
+          }
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "issues": [],
+  "network": "blocked",
+  "interactions": "scripted assertions only"
+}
