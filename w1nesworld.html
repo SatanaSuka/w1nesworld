@@ -358,9 +358,35 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   *{transition:none!important;animation:none!important}
   .rv{opacity:1}
 }
+/* фоновая сцена сайта */
+.bg-scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(1100px 680px at 50% -12%,#172445 0%,rgba(23,36,69,0) 62%),
+    linear-gradient(180deg,#0e1428 0%,#0a0c13 48%,#06080e 100%)}
+.bg-scene__aurora{position:absolute;inset:-25%}
+.bg-scene__aurora i{position:absolute;display:block;border-radius:50%;will-change:transform}
+.bg-scene__aurora i:nth-child(1){width:54vw;height:54vw;left:-10vw;top:-14vw;background:radial-gradient(circle at 45% 45%,rgba(90,224,224,.42),rgba(90,224,224,0) 64%);animation:bgSceneFloat1 26s ease-in-out infinite alternate}
+.bg-scene__aurora i:nth-child(2){width:48vw;height:48vw;right:-8vw;top:10vh;background:radial-gradient(circle at 50% 50%,rgba(160,124,255,.40),rgba(160,124,255,0) 64%);animation:bgSceneFloat2 32s ease-in-out infinite alternate}
+.bg-scene__aurora i:nth-child(3){width:44vw;height:44vw;left:18vw;bottom:-18vw;background:radial-gradient(circle at 50% 50%,rgba(255,211,77,.26),rgba(255,211,77,0) 64%);animation:bgSceneFloat3 38s ease-in-out infinite alternate}
+.bg-scene__grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse 88% 78% at 50% 38%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.35) 55%,transparent 85%);mask-image:radial-gradient(ellipse 88% 78% at 50% 38%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.35) 55%,transparent 85%)}
+.bg-scene__canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bg-scene__vignette{position:absolute;inset:0;background:radial-gradient(ellipse 100% 85% at 50% 45%,transparent 55%,rgba(4,5,10,.72) 100%)}
+@keyframes bgSceneFloat1{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(7vw,6vh,0) scale(1.14)}}
+@keyframes bgSceneFloat2{0%{transform:translate3d(0,0,0) scale(1.08)}100%{transform:translate3d(-6vw,9vh,0) scale(.94)}}
+@keyframes bgSceneFloat3{0%{transform:translate3d(0,0,0) scale(.96)}100%{transform:translate3d(5vw,-6vh,0) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.bg-scene__aurora i{animation:none}}
+
 </style>
 </head>
 <body>
+
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-scene__aurora"><i></i><i></i><i></i></div>
+  <div class="bg-scene__grid"></div>
+  <canvas class="bg-scene__canvas" id="bg-scene-canvas"></canvas>
+  <div class="bg-scene__vignette"></div>
+</div>
+
 
 <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -2024,5 +2050,117 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   }
 })();
 </script>
+
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('bg-scene-canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var W = 0, H = 0, DPR = 1;
+  var stars = [], gems = [], shot = null, nextShot = 0;
+  var GEM_COLORS = ['#5ae0e0', '#ffd34d', '#b07cff', '#67e067', '#ffb347'];
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function seed() {
+    stars = [];
+    var n = Math.max(40, Math.min(130, Math.round(W * H / 15000)));
+    for (var i = 0; i < n; i++) {
+      stars.push({ x: rand(0, W), y: rand(0, H), s: Math.random() < 0.86 ? 1 : 2, a: rand(0.25, 0.8), tw: rand(0.5, 2.0), ph: rand(0, 6.283) });
+    }
+    gems = [];
+    var g = Math.max(4, Math.min(11, Math.round(W / 160)));
+    for (var j = 0; j < g; j++) {
+      gems.push({ x: rand(0, W), y: rand(0, H), sz: rand(7, 16), vy: rand(3, 9), sway: rand(8, 20), sw: rand(0.3, 0.8), ph: rand(0, 6.283), rot: rand(-0.35, 0.35), c: GEM_COLORS[j % GEM_COLORS.length], a: rand(0.10, 0.22) });
+    }
+    shot = null;
+    nextShot = performance.now() + rand(6000, 14000);
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+
+  function draw(ts) {
+    ctx.clearRect(0, 0, W, H);
+    var t = ts * 0.001;
+
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      var a = st.a * (0.55 + 0.45 * Math.sin(t * st.tw + st.ph));
+      if (a <= 0.02) continue;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = '#eaf2ff';
+      ctx.fillRect(st.x, st.y, st.s, st.s);
+    }
+
+    for (var j = 0; j < gems.length; j++) {
+      var gm = gems[j];
+      var y = gm.y - (t * gm.vy) % (H + 60);
+      if (y < -60) y += H + 60;
+      var x = gm.x + Math.sin(t * gm.sw + gm.ph) * gm.sway;
+      var ang = Math.PI / 4 + gm.rot + Math.sin(t * 0.35 + gm.ph) * 0.18;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      ctx.globalAlpha = gm.a;
+      ctx.fillStyle = gm.c;
+      ctx.fillRect(-gm.sz / 2, -gm.sz / 2, gm.sz, gm.sz);
+      ctx.globalAlpha = gm.a * 0.8;
+      ctx.strokeStyle = gm.c;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-gm.sz / 2 - 2, -gm.sz / 2 - 2, gm.sz + 4, gm.sz + 4);
+      ctx.restore();
+    }
+
+    if (!shot && ts > nextShot) {
+      shot = { x: rand(W * 0.1, W * 0.85), y: rand(-40, H * 0.2), vx: rand(260, 420) * (Math.random() < 0.5 ? -1 : 1), vy: rand(140, 220), life: 0, max: rand(0.7, 1.1) };
+      nextShot = ts + rand(9000, 22000);
+    }
+    if (shot) {
+      var s = shot;
+      s.life += 1 / 60;
+      s.x += s.vx / 60;
+      s.y += s.vy / 60;
+      var k = Math.max(0, 1 - s.life / s.max);
+      var g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 0.12, s.y - s.vy * 0.12);
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.85 * k) + ')');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.vx * 0.12, s.y - s.vy * 0.12);
+      ctx.stroke();
+      if (s.life >= s.max) shot = null;
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(ts) {
+    if (!document.hidden) draw(ts);
+    window.requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (reduce) {
+    draw(performance.now());
+  } else {
+    window.requestAnimationFrame(frame);
+  }
+})();
+</script>
+
 </body>
 </html>
