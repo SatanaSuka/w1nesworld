@@ -385,6 +385,74 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 /* блюр у текстовых плашек */
 .step,.feature,.why li,.rules-card,.warp,.panel,.rank,.svc{background:linear-gradient(165deg,rgba(26,33,53,.80) 0%,rgba(17,22,34,.84) 60%,rgba(13,17,27,.90) 100%);-webkit-backdrop-filter:blur(7px) saturate(1.12);backdrop-filter:blur(7px) saturate(1.12)}
 .addr,.stats li,.callout,.tab,.faq details,.chips li{-webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1)}
+/* интерактив: правила-квиз, поиск по рынку и FAQ */
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.market-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.market-search{position:relative;flex:1 1 260px;min-width:0}
+.market-search input,.faq-search input{width:100%;padding:12px 44px 12px 40px;border-radius:999px;border:1px solid var(--line);background:rgba(10,13,22,.72);color:var(--ink);font:500 .96rem/1.2 var(--font);outline:none;transition:border-color .18s,box-shadow .18s}
+.market-search input::placeholder,.faq-search input::placeholder{color:#8c98ad}
+.market-search input:focus,.faq-search input:focus{border-color:rgba(255,211,77,.65);box-shadow:0 0 0 3px rgba(255,211,77,.14)}
+.market-search::before,.faq-search::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-54%) scaleX(-1);font-size:1.35rem;line-height:1;color:var(--gold);pointer-events:none}
+.market-search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font:600 11px/1 var(--mono);pointer-events:none}
+.market-filters,.faq-chips{display:flex;flex-wrap:wrap;gap:7px}
+.market-chip,.faq-chip{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd7e6;border-radius:999px;padding:8px 12px;font:600 .82rem/1 var(--font);cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.market-chip:hover,.faq-chip:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateY(-1px)}
+.market-chip[aria-pressed="true"],.faq-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;border-color:transparent}
+.market-count,.faq-count{font:600 .8rem/1.2 var(--font);color:var(--muted);margin-left:auto;white-space:nowrap}
+.shop__head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.shop__copy{appearance:none;border:1px solid rgba(255,211,77,.38);background:rgba(255,211,77,.08);color:var(--gold);border-radius:999px;padding:8px 12px;font:700 .78rem/1 var(--font);cursor:pointer;transition:background .18s,transform .18s}
+.shop__copy:hover{background:rgba(255,211,77,.16);transform:translateY(-1px)}
+.offers .offer{cursor:copy;border-radius:10px;transition:background .15s,transform .15s}
+.offers .offer:hover{background:rgba(255,255,255,.06);transform:translateX(2px)}
+.offers .offer:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.offer__shop{display:inline-block;margin-left:6px;color:var(--muted);font-size:.73rem;font-weight:600}
+.shop__empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:.94rem;border:1px dashed var(--line);border-radius:14px}
+.shop__results-note{margin:0 0 12px;color:var(--muted);font-size:.86rem}
+
+.rules-quiz{margin:26px 0 0;padding:22px;border-radius:18px;border:1px solid rgba(255,211,77,.28);background:linear-gradient(155deg,rgba(28,35,57,.94),rgba(13,17,29,.96));box-shadow:0 18px 44px rgba(0,0,0,.22)}
+.rq__top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.rq__top h3{margin:3px 0 6px;font-size:1.35rem}
+.rq__top p{margin:0;color:var(--muted);max-width:68ch;font-size:.93rem}
+.rq__score{display:flex;align-items:baseline;gap:4px;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);font:800 1.05rem/1 var(--font);color:var(--gold)}
+.rq__score small{font:600 .78rem/1 var(--font);color:var(--muted)}
+.rq__bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:16px 0 18px}
+.rq__bar span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s ease}
+.rq__question{margin:0 0 12px;font-size:1.06rem;font-weight:700}
+.rq__options{display:grid;gap:9px}
+.rq__option{appearance:none;text-align:left;display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:500 .96rem/1.35 var(--font);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.rq__option:hover{background:rgba(255,255,255,.09);border-color:rgba(255,211,77,.38);transform:translateY(-1px)}
+.rq__option b{flex:0 0 auto;display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:rgba(255,255,255,.08);color:var(--gold);font:700 .78rem/1 var(--font)}
+.rq__option.is-correct{border-color:rgba(103,224,103,.75);background:rgba(103,224,103,.12)}
+.rq__option.is-wrong{border-color:rgba(255,111,97,.75);background:rgba(255,111,97,.12)}
+.rq__option[disabled]{cursor:default;transform:none;opacity:.82}
+.rq__feedback{min-height:1.4em;margin:12px 0 0;color:var(--muted);font-size:.9rem}
+.rq__feedback.is-ok{color:#9df59d}
+.rq__feedback.is-bad{color:#ffb0a7}
+.rq__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rq__btn{appearance:none;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;font:800 .84rem/1 var(--font);cursor:pointer;transition:transform .18s,filter .18s}
+.rq__btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.rq__btn--ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.rq__result{padding:6px 0 2px}
+.rq__result h4{margin:0 0 8px;font-size:1.25rem}
+.rq__result p{margin:0 0 14px;color:var(--muted)}
+.rq__result.is-win h4{color:var(--green)}
+.rq__result.is-fail h4{color:var(--red)}
+
+.faq-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.faq-search{position:relative;flex:1 1 240px;min-width:0}
+.faq-search::before{content:"?";transform:translateY(-52%);font-weight:800;font-family:var(--font);font-size:1rem}
+.faq details[hidden]{display:none}
+.faq-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;margin-top:4px}
+
+.site-toast{position:fixed;right:18px;bottom:20px;z-index:80;max-width:min(360px,calc(100vw - 36px));padding:12px 15px;border-radius:14px;border:1px solid rgba(255,211,77,.38);background:rgba(13,17,29,.96);color:var(--ink);font:600 .88rem/1.35 var(--font);box-shadow:0 16px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.site-toast.is-show{opacity:1;transform:none}
+@media (max-width:640px){
+  .market-tools,.faq-tools{align-items:stretch}
+  .market-count,.faq-count{margin-left:0;width:100%}
+  .shop__head-actions{justify-content:flex-start}
+  .rules-quiz{padding:17px 14px}
+  .rq__top h3{font-size:1.18rem}
+}
 </style>
 </head>
 <body>
@@ -625,6 +693,19 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       </div>
 
       <p class="callout callout--danger">Нарушил правило — получишь предупреждение, а если не понял — бан. В спорных ситуациях последнее слово за админом. Правила могут обновляться: актуальная версия всегда на этой странице.</p>
+
+      <div class="rules-quiz" id="rules-quiz" aria-labelledby="rq-title">
+        <div class="rq__top">
+          <div>
+            <p class="section__eyebrow">интерактив · проверь себя</p>
+            <h3 id="rq-title">Пройдёшь проверку правил?</h3>
+            <p>Пять коротких ситуаций из жизни сервера. Отвечай честно — внизу покажем, можно ли тебе в бой или лучше перечитать правила.</p>
+          </div>
+          <div class="rq__score" aria-live="polite"><span id="rq-score">0</span><small>/ 5</small></div>
+        </div>
+        <div class="rq__bar" aria-hidden="true"><span id="rq-progress"></span></div>
+        <div id="rq-body"></div>
+      </div>
     </div>
   </section>
 
@@ -664,6 +745,16 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
         <p class="section__sub">А это уже бонус для любителей экономики. На <code class="mono">/warp tradeholls</code> вдоль улицы стоят 8 NPC-торговцев. ПКМ по боту открывает меню: на странице 18 зелёных слотов на покупку и 18 золотых на скупку, листать — стрелками «◀ Назад» и «Вперёд ▶» в шапке. Всего в каждой лавке 36 позиций на покупку и 36 на скупку. Валюта — доллары, баланс покажет <code class="mono">/balance</code>. А у автошахты (<code class="mono">/warp farmstone</code>) стоит Скупщик руды — ПКМ по нему открывает ту же Рудную лавку.</p>
       </div>
 
+      <div class="market-tools" id="market-tools">
+        <label class="market-search">
+          <span class="visually-hidden">Поиск по товарам торгового ряда</span>
+          <input id="shop-search" type="search" placeholder="Найти предмет… например, алмаз или доски" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="market-filters" id="shop-filters" role="group" aria-label="Фильтр товаров"></div>
+        <span class="market-count" id="market-count" aria-live="polite"></span>
+      </div>
+
       <div class="tabs" id="shop-tabs" role="tablist" aria-label="Лавки торгового ряда"></div>
 
       <article class="shop panel" id="shop-panel" role="tabpanel" tabindex="-1" aria-labelledby="tab-forest">
@@ -672,7 +763,10 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <h3 class="shop__title" id="shop-title">Лесной склад</h3>
             <p class="shop__lore" id="shop-lore">Доски, брёвна и дары леса</p>
           </div>
-          <span class="shop__badge">36 на покупку · 36 на скупку · 2 страницы</span>
+          <div class="shop__head-actions">
+            <span class="shop__badge" id="shop-badge">36 на покупку · 36 на скупку · 2 страницы</span>
+            <button class="shop__copy" id="shop-copy" type="button" title="Скопировать текущий прайс в буфер">Скопировать прайс</button>
+          </div>
         </div>
         <div class="shop__cols">
           <div class="shop__col shop__col--buy">
@@ -1221,6 +1315,15 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
         <p class="section__eyebrow">вопросы и ответы</p>
         <h2>Что спрашивают чаще всего</h2>
       </div>
+      <div class="faq-tools" id="faq-tools">
+        <label class="faq-search">
+          <span class="visually-hidden">Поиск по частым вопросам</span>
+          <input id="faq-search" type="search" placeholder="Поиск по вопросам…" autocomplete="off">
+        </label>
+        <div class="faq-chips" id="faq-chips" role="group" aria-label="Категории вопросов"></div>
+        <span class="faq-count" id="faq-count" aria-live="polite"></span>
+      </div>
+      <div class="faq-empty" id="faq-empty" hidden>Ничего не нашлось. Попробуй другой запрос или сбрось фильтр.</div>
       <div class="faq">
         <details>
           <summary>Какие у вас правила?</summary>
@@ -1279,6 +1382,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     <span><a href="#rules">Правила</a> · <a href="donate.html">Покупки</a> · <a href="#top">Наверх ↑</a></span>
   </div>
 </footer>
+
+<div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -1986,42 +2091,171 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   var sellEl = document.getElementById('shop-sell');
   var tabs = [];
 
-  function offerRow(o) {
+  var badgeEl = document.getElementById('shop-badge');
+  var searchEl = document.getElementById('shop-search');
+  var filtersEl = document.getElementById('shop-filters');
+  var countEl = document.getElementById('market-count');
+  var shopCopyBtn = document.getElementById('shop-copy');
+  var toastEl = document.getElementById('site-toast');
+  var toastTimer = null;
+  var activeShopKey = '';
+  var marketMode = 'all';
+  var marketQuery = '';
+  var currentView = { title: '', buy: [], sell: [] };
+  var MARKET_MODES = [
+    { key: 'all', label: 'Все товары' },
+    { key: 'buy', label: 'Купить у лавки' },
+    { key: 'sell', label: 'Скупаем у тебя' },
+    { key: 'cheap', label: 'До $10' }
+  ];
+  var TOTAL_OFFERS = 0;
+  for (var si = 0; si < SHOPS.length; si++) TOTAL_OFFERS += SHOPS[si].buy.length + SHOPS[si].sell.length;
+
+  function normalize(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').trim(); }
+  function getShop(key) {
+    for (var i = 0; i < SHOPS.length; i++) { if (SHOPS[i].key === key) return SHOPS[i]; }
+    return null;
+  }
+  function showSiteToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-show'); }, 2600);
+  }
+  window.__W1_toast = showSiteToast;
+
+  function copyToClipboard(text, done) {
+    var p = null;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { p = navigator.clipboard.writeText(text); } catch (e) { p = null; }
+    }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  function copyPosition(o, shopTitle, kind) {
+    var line = (shopTitle ? '[' + shopTitle + '] ' : '') + o.n + ' — $' + o.p + ' за ' + o.a + ' шт. (' + (kind === 'buy' ? 'покупка' : 'скупка') + ')';
+    copyToClipboard(line, function (ok) {
+      showSiteToast(ok ? 'Позиция скопирована: ' + o.n : 'Не удалось скопировать позицию');
+    });
+  }
+
+  function offerRow(o, shopTitle, kind) {
     var li = document.createElement('li');
+    li.className = 'offer';
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('title', 'Нажми, чтобы скопировать позицию');
     var name = document.createElement('span');
     name.className = 'offer__name';
     name.textContent = o.n;
     var amt = document.createElement('em');
     amt.textContent = '×' + o.a;
     name.appendChild(amt);
+    if (shopTitle) {
+      var sh = document.createElement('span');
+      sh.className = 'offer__shop';
+      sh.textContent = shopTitle;
+      name.appendChild(sh);
+    }
     var price = document.createElement('span');
     price.className = 'offer__price';
     price.textContent = '$' + o.p;
     li.appendChild(name);
     li.appendChild(price);
+    li.addEventListener('click', function () { copyPosition(o, shopTitle, kind); });
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyPosition(o, shopTitle, kind); }
+    });
     return li;
   }
 
-  function renderOffers(list, items) {
+  function renderOfferEntries(list, entries, kind, emptyText) {
     list.textContent = '';
-    items.forEach(function (o) { list.appendChild(offerRow(o)); });
+    if (!entries.length) {
+      var empty = document.createElement('li');
+      empty.className = 'shop__empty';
+      empty.textContent = emptyText || 'Ничего не найдено';
+      list.appendChild(empty);
+      return;
+    }
+    entries.forEach(function (entry) { list.appendChild(offerRow(entry.o, entry.shopTitle, kind)); });
+  }
+
+  function updateModeButtons() {
+    if (!filtersEl) return;
+    var btns = filtersEl.querySelectorAll('.market-chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === marketMode ? 'true' : 'false');
+    }
+  }
+
+  function renderMarket() {
+    var q = normalize(marketQuery);
+    if (marketMode === 'all' && !q) {
+      var shop = getShop(activeShopKey) || SHOPS[0];
+      if (!shop) return;
+      titleEl.textContent = shop.title;
+      loreEl.textContent = shop.lore;
+      panel.setAttribute('aria-labelledby', 'tab-' + shop.key);
+      if (badgeEl) badgeEl.textContent = shop.buy.length + ' на покупку · ' + shop.sell.length + ' на скупку · 2 страницы';
+      currentView = {
+        title: shop.title,
+        buy: shop.buy.map(function (o) { return { o: o, shopTitle: '' }; }),
+        sell: shop.sell.map(function (o) { return { o: o, shopTitle: '' }; })
+      };
+      renderOfferEntries(buyEl, currentView.buy, 'buy', 'Нет позиций на покупку');
+      renderOfferEntries(sellEl, currentView.sell, 'sell', 'Нет позиций на скупку');
+      if (countEl) countEl.textContent = TOTAL_OFFERS + ' позиций · ' + SHOPS.length + ' лавок';
+      return;
+    }
+
+    var entriesBuy = [];
+    var entriesSell = [];
+    SHOPS.forEach(function (s) {
+      var shopHit = q && normalize(s.title).indexOf(q) !== -1;
+      s.buy.forEach(function (o) {
+        var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
+        if ((marketMode === 'all' || marketMode === 'buy' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) {
+          entriesBuy.push({ o: o, shopTitle: s.title });
+        }
+      });
+      s.sell.forEach(function (o) {
+        var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
+        if ((marketMode === 'all' || marketMode === 'sell' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) {
+          entriesSell.push({ o: o, shopTitle: s.title });
+        }
+      });
+    });
+
+    var modeLabel = '';
+    for (var mi = 0; mi < MARKET_MODES.length; mi++) { if (MARKET_MODES[mi].key === marketMode) modeLabel = MARKET_MODES[mi].label; }
+    var total = entriesBuy.length + entriesSell.length;
+    titleEl.textContent = q ? 'Поиск: «' + marketQuery.trim() + '»' : 'Фильтр: ' + modeLabel;
+    loreEl.textContent = q ? 'Ищем по всем ' + SHOPS.length + ' лавкам — и покупка, и скупка.' : 'Показаны позиции из всех лавок по фильтру «' + modeLabel + '».';
+    panel.setAttribute('aria-labelledby', 'shop-title');
+    if (badgeEl) badgeEl.textContent = 'Найдено позиций: ' + total;
+    currentView = { title: titleEl.textContent, buy: entriesBuy, sell: entriesSell };
+    renderOfferEntries(buyEl, entriesBuy, 'buy', 'По этому запросу покупать нечего');
+    renderOfferEntries(sellEl, entriesSell, 'sell', 'По этому запросу скупать нечего');
+    if (countEl) countEl.textContent = 'Найдено: ' + total;
   }
 
   function activateTab(key, doFocus) {
-    var shop = null;
-    for (var i = 0; i < SHOPS.length; i++) { if (SHOPS[i].key === key) shop = SHOPS[i]; }
+    var shop = getShop(key);
     if (!shop) return;
+    activeShopKey = key;
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-key') === key;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.setAttribute('tabindex', on ? '0' : '-1');
       if (on && doFocus) t.focus();
     });
-    panel.setAttribute('aria-labelledby', 'tab-' + key);
-    titleEl.textContent = shop.title;
-    loreEl.textContent = shop.lore;
-    renderOffers(buyEl, shop.buy);
-    renderOffers(sellEl, shop.sell);
+    renderMarket();
   }
 
   if (tabsBox) {
@@ -2075,7 +2309,13 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       var target = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
       if (!target || !tabsBox.contains(target)) return;
       var key = target.getAttribute('data-key');
-      if (key) activateTab(key, false);
+      if (key) {
+        if (searchEl) searchEl.value = '';
+        marketQuery = '';
+        marketMode = 'all';
+        updateModeButtons();
+        activateTab(key, false);
+      }
     });
 
     document.addEventListener('keydown', function (e) {
@@ -2095,6 +2335,66 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 
     activateTab(SHOPS[0].key, false);
   }
+
+  if (filtersEl) {
+    MARKET_MODES.forEach(function (m) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'market-chip';
+      chip.setAttribute('data-mode', m.key);
+      chip.setAttribute('aria-pressed', m.key === marketMode ? 'true' : 'false');
+      chip.textContent = m.label;
+      chip.addEventListener('click', function () {
+        marketMode = m.key;
+        updateModeButtons();
+        renderMarket();
+      });
+      filtersEl.appendChild(chip);
+    });
+  }
+
+  if (searchEl) {
+    searchEl.addEventListener('input', function () {
+      marketQuery = searchEl.value || '';
+      renderMarket();
+    });
+  }
+
+  if (shopCopyBtn) {
+    shopCopyBtn.addEventListener('click', function () {
+      var lines = [currentView.title + ' — торговый ряд W1NESWORLD', ''];
+      lines.push('КУПИТЬ У ЛАВКИ:');
+      if (currentView.buy.length) {
+        currentView.buy.forEach(function (e) { lines.push('• ' + (e.shopTitle ? '[' + e.shopTitle + '] ' : '') + e.o.n + ' ×' + e.o.a + ' — $' + e.o.p); });
+      } else {
+        lines.push('— нет позиций —');
+      }
+      lines.push('', 'СКУПАЕМ У ТЕБЯ:');
+      if (currentView.sell.length) {
+        currentView.sell.forEach(function (e) { lines.push('• ' + (e.shopTitle ? '[' + e.shopTitle + '] ' : '') + e.o.n + ' ×' + e.o.a + ' — $' + e.o.p); });
+      } else {
+        lines.push('— нет позиций —');
+      }
+      var oldLabel = shopCopyBtn.textContent;
+      copyToClipboard(lines.join('\n'), function (ok) {
+        showSiteToast(ok ? 'Прайс скопирован в буфер' : 'Не удалось скопировать прайс');
+        shopCopyBtn.textContent = ok ? 'Скопировано ✓' : 'Не вышло :(';
+        window.setTimeout(function () { shopCopyBtn.textContent = oldLabel; }, 2200);
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if (!searchEl) return;
+    e.preventDefault();
+    searchEl.focus();
+    searchEl.select();
+  });
+
+  if (countEl) countEl.textContent = TOTAL_OFFERS + ' позиций · ' + SHOPS.length + ' лавок';
 })();
 </script>
 
@@ -2301,6 +2601,232 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   }
   poll();
   setInterval(poll, 60000);
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- проверка правил ---------- */
+  var quiz = document.getElementById('rules-quiz');
+  if (quiz) {
+    var QUESTIONS = [
+      {
+        q: 'Друг просит поставить X-ray, чтобы быстрее найти алмазы. Твои действия?',
+        options: ['Скажу, что это чит, и напомню про бан навсегда', 'Поставлю — это же просто экономия времени', 'Попрошу включить X-ray только в шахте'],
+        answer: 0,
+        ok: 'Верно. X-ray — запрещённый мод, за него бан навсегда.',
+        bad: 'X-ray — чит. Здесь за такое бан навсегда, без разговоров.'
+      },
+      {
+        q: 'Ты нашёл баг с дюпом предметов. Что делать?',
+        options: ['Молча дюпать, пока никто не видит', 'Сообщить админу LilImGoneSweg и не пользоваться багом', 'Продать баг другим игрокам'],
+        answer: 1,
+        ok: 'Верно. Нашёл баг — напиши админу и не пользуйся им.',
+        bad: 'Дюп и багоюзы запрещены. О находке нужно сообщить админу.'
+      },
+      {
+        q: 'Сосед построил красивый замок, а тебе нужны блоки. Можно разобрать часть стены?',
+        options: ['Да, если ночью и по чуть-чуть', 'Нет, это грифинг и воровство — строй своё или проси разрешения', 'Можно, если потом поставить на место'],
+        answer: 1,
+        ok: 'Верно. Чужие постройки трогать нельзя — для защиты есть приваты.',
+        bad: 'Это грифинг. Чужие постройки и сундуки трогать нельзя.'
+      },
+      {
+        q: 'В чате кто-то начал оскорблять новичка. Как правильно?',
+        options: ['Ответить теми же словами — пусть знает', 'Не отвечать токсичностью и сообщить админу', 'Замолчать и снимать на видео для мемов'],
+        answer: 1,
+        ok: 'Верно. Оскорбления и травля запрещены — сообщи о нарушении.',
+        bad: 'Отвечать токсичностью — тоже нарушать правила. Лучше сообщить админу.'
+      },
+      {
+        q: 'Что будет за обход бана с другого аккаунта?',
+        options: ['Ничего, это же другой аккаунт', 'Бан, потому что обход бана запрещён', 'Предупреждение без последствий'],
+        answer: 1,
+        ok: 'Верно. Обход бана запрещён и наказывается отдельно.',
+        bad: 'Обход бана — нарушение. Не пытайся зайти с другого аккаунта.'
+      }
+    ];
+    var qBody = document.getElementById('rq-body');
+    var qScore = document.getElementById('rq-score');
+    var qProgress = document.getElementById('rq-progress');
+    var qCurrent = 0;
+    var qScoreValue = 0;
+    var qAnswered = 0;
+
+    function setQuizProgress() {
+      var pct = Math.round((qAnswered / QUESTIONS.length) * 100);
+      if (qProgress) qProgress.style.width = pct + '%';
+      if (qScore) qScore.textContent = String(qScoreValue);
+    }
+
+    function renderQuestion() {
+      var item = QUESTIONS[qCurrent];
+      setQuizProgress();
+      qBody.innerHTML = '';
+      var title = document.createElement('p');
+      title.className = 'rq__question';
+      title.textContent = (qCurrent + 1) + '. ' + item.q;
+      var list = document.createElement('div');
+      list.className = 'rq__options';
+      var feedback = document.createElement('p');
+      feedback.className = 'rq__feedback';
+      feedback.setAttribute('aria-live', 'polite');
+      var actions = document.createElement('div');
+      actions.className = 'rq__actions';
+      var letters = ['A', 'B', 'C'];
+      item.options.forEach(function (text, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rq__option';
+        var letter = document.createElement('b');
+        letter.textContent = letters[idx] || String(idx + 1);
+        var label = document.createElement('span');
+        label.textContent = text;
+        btn.appendChild(letter);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          if (list.getAttribute('data-answered') === '1') return;
+          list.setAttribute('data-answered', '1');
+          var isRight = idx === item.answer;
+          var all = list.querySelectorAll('.rq__option');
+          Array.prototype.forEach.call(all, function (b) { b.disabled = true; });
+          if (isRight) {
+            btn.classList.add('is-correct');
+            qScoreValue += 1;
+            feedback.textContent = item.ok;
+            feedback.className = 'rq__feedback is-ok';
+          } else {
+            btn.classList.add('is-wrong');
+            all[item.answer].classList.add('is-correct');
+            feedback.textContent = item.bad;
+            feedback.className = 'rq__feedback is-bad';
+          }
+          qAnswered += 1;
+          setQuizProgress();
+          var next = document.createElement('button');
+          next.type = 'button';
+          next.className = 'rq__btn';
+          next.textContent = qCurrent === QUESTIONS.length - 1 ? 'Показать результат' : 'Дальше →';
+          next.addEventListener('click', function () {
+            if (qCurrent === QUESTIONS.length - 1) {
+              renderResult();
+            } else {
+              qCurrent += 1;
+              renderQuestion();
+            }
+          });
+          actions.appendChild(next);
+          next.focus();
+        });
+        list.appendChild(btn);
+      });
+      qBody.appendChild(title);
+      qBody.appendChild(list);
+      qBody.appendChild(feedback);
+      qBody.appendChild(actions);
+    }
+
+    function renderResult() {
+      var result = document.createElement('div');
+      result.className = 'rq__result ' + (qScoreValue >= 4 ? 'is-win' : 'is-fail');
+      var h = document.createElement('h4');
+      h.textContent = qScoreValue === QUESTIONS.length ? 'Идеально: правила ты знаешь наизусть!' : (qScoreValue >= 4 ? 'Почти идеально — ты в теме!' : 'Есть пробелы — перечитай правила выше.');
+      var p = document.createElement('p');
+      p.textContent = 'Правильных ответов: ' + qScoreValue + ' из ' + QUESTIONS.length + '. ' + (qScoreValue >= 4 ? 'Можно заходить и играть честно.' : 'Лучше ещё раз глянь раздел «Можно / Нельзя» — там всё коротко.');
+      var actions = document.createElement('div');
+      actions.className = 'rq__actions';
+      var again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'rq__btn rq__btn--ghost';
+      again.textContent = 'Пройти заново';
+      again.addEventListener('click', function () { qCurrent = 0; qScoreValue = 0; qAnswered = 0; renderQuestion(); });
+      var connect = document.createElement('a');
+      connect.className = 'rq__btn';
+      connect.href = '#connect';
+      connect.textContent = 'Как зайти на сервер →';
+      actions.appendChild(again);
+      actions.appendChild(connect);
+      result.appendChild(h);
+      result.appendChild(p);
+      result.appendChild(actions);
+      qBody.innerHTML = '';
+      qBody.appendChild(result);
+      if (qProgress) qProgress.style.width = '100%';
+      again.focus();
+    }
+
+    renderQuestion();
+  }
+
+  /* ---------- поиск и категории в FAQ ---------- */
+  var faq = document.querySelector('#faq .faq');
+  if (faq) {
+    var faqItems = Array.prototype.slice.call(faq.querySelectorAll('details'));
+    var faqSearch = document.getElementById('faq-search');
+    var faqChips = document.getElementById('faq-chips');
+    var faqEmpty = document.getElementById('faq-empty');
+    var faqCount = document.getElementById('faq-count');
+    var FAQ_CATS = [
+      { key: 'all', label: 'Все вопросы' },
+      { key: 'start', label: 'Старт', re: /зайти|офлайн|версия|лиценз|подключ/i },
+      { key: 'order', label: 'Порядок', re: /правил|читы|бан|мут|pvp|приватиз|оскорб/i },
+      { key: 'money', label: 'Экономика', re: /деньги|руд|заработать|баланс/i },
+      { key: 'donate', label: 'Донат', re: /донат|ранг|услуг|разбан|размут/i }
+    ];
+    var faqCat = 'all';
+
+    faqItems.forEach(function (item) {
+      var summary = item.querySelector('summary');
+      var text = (summary ? summary.textContent : '') + ' ' + item.textContent;
+      var cats = [];
+      FAQ_CATS.forEach(function (cat) {
+        if (cat.key !== 'all' && cat.re.test(text)) cats.push(cat.key);
+      });
+      item.setAttribute('data-cats', cats.join(' '));
+    });
+
+    function faqText(item) {
+      var summary = item.querySelector('summary');
+      return (summary ? summary.textContent : '') + ' ' + item.textContent;
+    }
+
+    function applyFaq() {
+      var q = String(faqSearch ? faqSearch.value : '').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
+      var visible = 0;
+      faqItems.forEach(function (item) {
+        var cats = item.getAttribute('data-cats') || '';
+        var inCat = faqCat === 'all' || cats.split(' ').indexOf(faqCat) !== -1;
+        var text = faqText(item).toLocaleLowerCase('ru').replace(/ё/g, 'е');
+        var match = inCat && (!q || text.indexOf(q) !== -1);
+        item.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (faqEmpty) faqEmpty.hidden = visible > 0;
+      if (faqCount) faqCount.textContent = visible === faqItems.length ? (faqItems.length + ' вопросов') : ('Найдено: ' + visible + ' из ' + faqItems.length);
+    }
+
+    if (faqChips) {
+      FAQ_CATS.forEach(function (cat) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'faq-chip';
+        chip.setAttribute('data-cat', cat.key);
+        chip.setAttribute('aria-pressed', cat.key === faqCat ? 'true' : 'false');
+        chip.textContent = cat.label;
+        chip.addEventListener('click', function () {
+          faqCat = cat.key;
+          var all = faqChips.querySelectorAll('.faq-chip');
+          Array.prototype.forEach.call(all, function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-cat') === faqCat ? 'true' : 'false'); });
+          applyFaq();
+        });
+        faqChips.appendChild(chip);
+      });
+    }
+    if (faqSearch) faqSearch.addEventListener('input', applyFaq);
+    applyFaq();
+  }
 })();
 </script>
 </body>
