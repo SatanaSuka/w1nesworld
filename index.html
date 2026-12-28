@@ -134,6 +134,14 @@ p:last-child{margin-bottom:0}
   .nav a{flex:0 0 auto}
 }
 
+/* новостная лента — что нового */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.news__item{position:relative;padding:20px 18px 18px;border-radius:16px;background:linear-gradient(165deg,#1c2438 0%,#131a2b 60%,#101522 100%);border:1px solid rgba(255,255,255,.10);border-top:3px solid var(--gold);box-shadow:0 16px 34px -20px #000}
+.news__tag{display:inline-block;font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#241a00;background:var(--gold);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.news__item h3{margin:0 0 6px;font-size:1.05rem;letter-spacing:-.01em}
+.news__item p{margin:0;color:#b9c3d4;font-size:.92rem}
+.news__item b{color:#fff}
+@media (max-width:560px){.news{grid-template-columns:1fr}}
 /* секции */
 .section{padding:56px 0}
 .section__head{max-width:780px;margin-bottom:26px}
@@ -482,6 +490,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       <a href="#donate" class="nav__donate">Донат</a>
       <a href="donate.html" class="nav__buy">Покупки</a>
       <a href="#services" class="nav__svc">Услуги</a>
+      <a href="#news">Что нового</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn--primary btn--sm" href="#connect">Подключиться</a>
@@ -534,6 +543,33 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <figcaption>Знакомься и дружи</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--news" id="news" aria-label="Что нового на сервере">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">свежее в игре</p>
+        <h2>Что нового на сервере</h2>
+        <p class="section__sub">Коротко и по сути — всё, что добавили и обновили недавно.</p>
+      </div>
+      <ul class="news">
+        <li class="news__item">
+          <span class="news__tag">Новый NPC</span>
+          <h3>Дед Мороз — праздничный NPC</h3>
+          <p>Построили на территории сервера <b>Деда Мороза</b> с квестами и праздничным меню: «Шахтёр», «Охотник», мини-игры «Ёлка», «Снежки» и «Подарок». ПКМ по боту — откроется праздник с наградами.</p>
+        </li>
+        <li class="news__item">
+          <span class="news__tag">Обновление</span>
+          <h3>Торговцы теперь стоят на месте</h3>
+          <p>Все 8 лавок: NPC больше не следят за игроком, не отпускают постройки и неуязвимы. Праздничные и обычные лавки — спокойные, статичные и недосягаемые.</p>
+        </li>
+        <li class="news__item">
+          <span class="news__tag">Хаб</span>
+          <h3>Новый спавн хаба — 8 0 8</h3>
+          <p>Точка спавна хаба перенесена в центр новой карты. Теперь при заходе — ровно по центру новой карты: заходи и сразу к делу.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
