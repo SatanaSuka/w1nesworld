@@ -163,6 +163,12 @@ h1{margin:0 0 14px;font:700 clamp(40px,7vw,84px)/1.02 var(--font);letter-spacing
 .addr{display:inline-flex;align-items:center;gap:10px;font:700 16px/1.2 var(--mono);color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .addr__dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex:0 0 auto}
 .copy-note{min-height:22px;margin:8px 0 14px;font-size:.86rem;color:var(--green)}
+.live-status{display:inline-flex;align-items:center;gap:9px;margin:0 auto 14px;padding:7px 16px;border-radius:999px;font-size:.86rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.live-status__dot{width:9px;height:9px;border-radius:50%;background:#8a93a6;box-shadow:0 0 10px rgba(255,255,255,.25);flex:0 0 auto}
+.live-status.is-on{color:#fff}
+.live-status.is-on .live-status__dot{background:var(--green);box-shadow:0 0 12px var(--green)}
+.live-status.is-off .live-status__dot{background:#ff6f61;box-shadow:0 0 12px #ff6f61}
+.live-status b{color:#fff}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:4px}
 .stats{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:30px 0 0;padding:0}
 .stats li{min-width:132px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
@@ -428,6 +434,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <button class="btn btn--gold" id="copy-address" type="button" data-address="W1nesWorld.aternos.me:53389">Скопировать адрес</button>
         </div>
         <p class="copy-note" id="copy-note" aria-live="polite"></p>
+        <p class="live-status" id="live-status" aria-live="polite"><span class="live-status__dot" aria-hidden="true"></span><span class="live-status__text">Проверяем статус сервера…</span></p>
 
         <div class="hero__cta">
           <a class="btn btn--primary" href="#connect">Как зайти на сервер</a>
@@ -2259,5 +2266,42 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 })();
 </script>
 
+<script>
+(function () {
+  'use strict';
+  var box = document.getElementById('live-status');
+  if (!box || !window.fetch) return;
+  var txt = box.querySelector('.live-status__text');
+  function show(state, text) {
+    box.classList.toggle('is-on', state === 'on');
+    box.classList.toggle('is-off', state === 'off');
+    txt.innerHTML = text;
+  }
+  function poll() {
+    var ctl = null;
+    try { ctl = new AbortController(); } catch (e) {}
+    var timer = setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } }, 8000);
+    fetch('https://api.mcstatus.io/v2/status/java/W1nesWorld.aternos.me', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer);
+        if (!j || typeof j.online !== 'boolean') { show('', 'Статус сервера узнать не удалось'); return; }
+        if (j.online) {
+          var p = j.players || {};
+          var extra = (j.version && j.version.name_clean) ? ' · ' + j.version.name_clean : '';
+          show('on', 'Сервер онлайн · <b>' + (p.online || 0) + '</b>/' + (p.max || 20) + extra);
+        } else {
+          show('off', 'Сервер сейчас офлайн — запусти его в панели Aternos');
+        }
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        show('', 'Статус сервера узнать не удалось');
+      });
+  }
+  poll();
+  setInterval(poll, 60000);
+})();
+</script>
 </body>
 </html>
