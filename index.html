@@ -543,6 +543,70 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 .map-svg__mine.is-active{fill:rgba(255,196,61,.34)}
 .map-pin--mine{border-color:rgba(255,196,61,.8);background:rgba(255,196,61,.14);color:#ffe08a}
 .map-pin--mine.is-active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00}
+
+/* --- торговый ряд: меню как в игре --- */
+.mc-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.mc-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:8px;background:#2a2e3b;border:1px solid rgba(255,255,255,.14);color:#cfd6e3;font:600 .82rem/1.1 var(--font);cursor:pointer;transition:.15s}
+.mc-tab:hover{background:#394052;color:#fff}
+.mc-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#241a00;border-color:#fff3c4;box-shadow:0 0 0 2px rgba(255,211,77,.25)}
+.mc-tab .ico{display:inline-grid;place-items:center;width:18px;height:18px;color:var(--gold);flex:0 0 auto}
+.mc-tab[aria-selected="true"] .ico{color:#241a00}
+.mc-window{max-width:620px;padding:14px 14px 12px;background:#c6c6c6;color:#3f3f3f;border:2px solid #000;border-radius:6px;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,0 18px 40px -18px #000;font-family:var(--mono);image-rendering:pixelated}
+.mc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mc-head__title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mc-title{font:700 1.05rem/1.2 var(--mono);color:#3f3f3f;letter-spacing:.02em}
+.mc-lore{font:500 .78rem/1.25 var(--font);color:#42553c}
+.mc-badge{font:600 .7rem/1.25 var(--font);color:#22401f;background:#b8d8a8;border:1px solid #8cb37c;border-radius:6px;padding:5px 8px;white-space:normal}
+.mc-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin-bottom:10px}
+.mc-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.mc-slot{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:1/1;padding:0;background:#8b8b8b;border:0;border-radius:0;box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff;color:#fff;font:700 1.1rem/1 var(--mono);text-shadow:1px 1px 0 #3f3f3f;user-select:none}
+button.mc-slot{cursor:pointer;font:inherit}
+.mc-slot--btn{font-size:.95rem;color:#3f3f3f;text-shadow:none}
+.mc-slot--btn:hover,.mc-slot--btn:focus-visible{background:#a9b89f;outline:none}
+.mc-slot--btn:active{box-shadow:inset 2px 2px 0 #2f2f2f,inset -2px -2px 0 #bdbdbd}
+.mc-slot--btn[disabled]{opacity:.45;cursor:default;background:#8b8b8b}
+.mc-slot--copy{font-size:.9rem}
+.mc-slot--pane{font-size:.8rem;color:#2f2f2f;text-shadow:none}
+.mc-pane--icon svg{width:16px;height:16px}
+.mc-pane--lime{background:#6fae59;box-shadow:inset 2px 2px 0 #355e28,inset -2px -2px 0 #b8e6a4}
+.mc-pane--gold{background:#e6b83c;box-shadow:inset 2px 2px 0 #785812,inset -2px -2px 0 #ffec9e}
+.mc-slot--page{font:700 .72rem/1 var(--mono);color:#fff;text-shadow:1px 1px 0 #3f3f3f;background:#7d7d7d}
+.mc-sec{margin-top:8px}
+.mc-sec__label{display:flex;align-items:center;gap:6px;margin:0 0 5px;font:700 .78rem/1.2 var(--font);letter-spacing:.02em}
+.mc-sec__label--buy{color:#1e4d1e}
+.mc-sec__label--sell{color:#6b4b00}
+.mc-item{flex-direction:column;gap:1px;cursor:pointer;line-height:1}
+.mc-item:hover,.mc-item:focus-visible{background:#a5b59c;outline:none;z-index:1}
+.mc-item.is-selected{box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff,0 0 0 2px #fff59b}
+.mc-item__ico{font-size:clamp(.95rem,2.2vw,1.35rem);line-height:1;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.35))}
+.mc-item__price{font:700 clamp(.5rem,1.5vw,.66rem)/1 var(--mono);color:#fff;text-shadow:1px 1px 0 #2f2f2f;white-space:nowrap}
+.mc-slot--empty{opacity:.55}
+.mc-tip{margin-top:10px;padding:8px 10px;background:#100010;border:2px solid #2b0a5e;box-shadow:inset 0 0 0 1px #000,0 6px 16px -8px #000;border-radius:2px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;min-height:38px}
+.mc-tip__name{font:700 .8rem/1.3 var(--mono);color:#fff;text-shadow:1px 1px 0 #3f3f3f}
+.mc-tip__meta{font:500 .73rem/1.3 var(--mono);color:#bfa8ff}
+.mc-hint{margin:10px 0 0;color:var(--muted);font-size:.84rem}
+@media (max-width:560px){
+  .mc-window{padding:10px 8px 8px}
+  .mc-row,.mc-grid{gap:2px}
+  .mc-item__ico{font-size:1rem}
+  .mc-item__price{font-size:.5rem}
+  .mc-slot--btn{font-size:.8rem}
+  .mc-slot--page{font-size:.6rem}
+  .mc-tip{padding:7px 8px}
+  .mc-title{font-size:.95rem}
+  .mc-badge{font-size:.64rem;padding:4px 6px}
+  .mc-tab{padding:6px 9px;font-size:.76rem}
+}
+.mc-layout{display:grid;grid-template-columns:minmax(0,620px) minmax(240px,1fr);gap:18px;align-items:start}
+.mc-main,.mc-aside{min-width:0}
+.mc-aside__card{padding:20px;border-radius:16px;background:linear-gradient(165deg,#1a2135 0%,#111622 60%,#0d111b 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px -18px #000;display:flex;flex-direction:column;gap:10px}
+.mc-aside__card h3{margin:0;font-size:1.18rem}
+.mc-aside__card p{margin:0;color:#b9c3d4;font-size:.92rem}
+.mc-aside__list{margin:0;padding-left:18px;display:grid;gap:6px;color:#c6d0e0;font-size:.9rem}
+.mc-aside__list b{color:#fff}
+.mc-aside__row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mc-aside__row code{font:700 .84rem/1.2 var(--mono);color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;padding:6px 9px;white-space:nowrap}
+@media (max-width:980px){.mc-layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -971,7 +1035,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       <div class="section__head">
         <p class="section__eyebrow">для тех, кто хочет заработать</p>
         <h2>Торговый ряд: 8 лавок, 576 позиций</h2>
-        <p class="section__sub">А это уже бонус для любителей экономики. На <code class="mono">/warp tradeholls</code> вдоль улицы стоят 8 NPC-торговцев. ПКМ по боту открывает меню: на странице 18 зелёных слотов на покупку и 18 золотых на скупку, листать — стрелками «◀ Назад» и «Вперёд ▶» в шапке. Всего в каждой лавке 36 позиций на покупку и 36 на скупку. Валюта — доллары, баланс покажет <code class="mono">/balance</code>. А у автошахты (<code class="mono">/warp farmstone</code>) стоит Скупщик руды — ПКМ по нему открывает ту же Рудную лавку.</p>
+        <p class="section__sub">То же меню, что открывается по ПКМ на лавочнике: 8 NPC на <code class="mono">/warp tradeholls</code>, в каждой лавке по 36 позиций на покупку и 36 на скупку, валюта — доллары (<code class="mono">/balance</code>). Наведи или нажми на слот — покажу товар и цену, клик скопирует позицию.</p>
       </div>
 
       <div class="market-tools" id="market-tools">
@@ -984,31 +1048,65 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
         <span class="market-count" id="market-count" aria-live="polite"></span>
       </div>
 
-      <div class="tabs" id="shop-tabs" role="tablist" aria-label="Лавки торгового ряда"></div>
+      <div class="mc-tabs" id="shop-tabs" role="tablist" aria-label="Лавки торгового ряда"></div>
 
-      <article class="shop panel" id="shop-panel" role="tabpanel" tabindex="-1" aria-labelledby="tab-forest">
-        <div class="shop__head">
-          <div>
-            <h3 class="shop__title" id="shop-title">Лесной склад</h3>
-            <p class="shop__lore" id="shop-lore">Доски, брёвна и дары леса</p>
+      <div class="mc-layout">
+      <div class="mc-main">
+      <div class="mc-window" id="shop-panel" role="tabpanel" tabindex="-1" aria-labelledby="tab-forest">
+        <div class="mc-head">
+          <div class="mc-head__title">
+            <span class="mc-title" id="shop-title">Лесной склад</span>
+            <span class="mc-lore" id="shop-lore">Доски, брёвна и дары леса</span>
           </div>
-          <div class="shop__head-actions">
-            <span class="shop__badge" id="shop-badge">36 на покупку · 36 на скупку · 2 страницы</span>
-            <button class="shop__copy" id="shop-copy" type="button" title="Скопировать текущий прайс в буфер">Скопировать прайс</button>
+          <span class="mc-badge" id="shop-badge">36 на покупку · 36 на скупку · 2 стр.</span>
+        </div>
+        <div class="mc-row" aria-label="Управление меню">
+          <span class="mc-slot mc-slot--pane mc-pane--icon" id="mc-shop-ico" aria-hidden="true"></span>
+          <button class="mc-slot mc-slot--btn" id="mc-prev" type="button" aria-label="Предыдущая страница">◀</button>
+          <span class="mc-slot mc-slot--pane mc-pane--lime" aria-hidden="true"></span>
+          <span class="mc-slot mc-slot--pane mc-pane--lime" aria-hidden="true"></span>
+          <span class="mc-slot mc-slot--page" id="mc-page" aria-live="polite">1/2</span>
+          <span class="mc-slot mc-slot--pane mc-pane--gold" aria-hidden="true"></span>
+          <span class="mc-slot mc-slot--pane mc-pane--gold" aria-hidden="true"></span>
+          <button class="mc-slot mc-slot--btn" id="mc-next" type="button" aria-label="Следующая страница">▶</button>
+          <button class="mc-slot mc-slot--btn mc-slot--copy" id="shop-copy" type="button" aria-label="Скопировать прайс" title="Скопировать текущий прайс">📋</button>
+        </div>
+        <div class="mc-sec">
+          <h4 class="mc-sec__label mc-sec__label--buy"><span aria-hidden="true">▲</span> Покупка у лавки</h4>
+          <div class="mc-grid" id="shop-buy"></div>
+        </div>
+        <div class="mc-sec">
+          <h4 class="mc-sec__label mc-sec__label--sell"><span aria-hidden="true">▼</span> Скупаем у тебя</h4>
+          <div class="mc-grid" id="shop-sell"></div>
+        </div>
+        <div class="mc-tip" id="mc-tip" aria-live="polite">
+          <span class="mc-tip__name" id="mc-tip-name">Наведи или нажми на слот</span>
+          <span class="mc-tip__meta" id="mc-tip-meta">покажу товар и цену, клик — скопировать позицию</span>
+        </div>
+      </div>
+      <p class="mc-hint">Меню как в игре: 18 зелёных слотов на покупку и 18 золотых на скупку на странице, листать — ◀ / ▶ в верхнем ряду. У автошахты (<code class="mono">/warp farmstone</code>) Скупщик руды открывает ту же Рудную лавку.</p>
+      </div>
+      <aside class="mc-aside">
+        <div class="mc-aside__card">
+          <p class="section__eyebrow">как это работает в игре</p>
+          <h3>Торговый ряд</h3>
+          <p>ПКМ по любому из 8 лавочников на улице — откроется это же меню: зелёные слоты — покупка у лавки, золотые — скупка твоих ресурсов.</p>
+          <ul class="mc-aside__list">
+            <li><b>36 + 36</b> позиций в каждой лавке, по <b>18 + 18</b> на странице.</li>
+            <li>Валюта — доллары, баланс покажет <code class="mono">/balance</code>.</li>
+            <li>У автошахты Скупщик руды открывает ту же Рудную лавку.</li>
+          </ul>
+          <div class="mc-aside__row">
+            <code class="mono">/warp tradeholls</code>
+            <button class="btn btn--sm" type="button" data-copy="/warp tradeholls">Скопировать</button>
+          </div>
+          <div class="mc-aside__row">
+            <code class="mono">/warp farmstone</code>
+            <button class="btn btn--sm" type="button" data-copy="/warp farmstone">Скопировать</button>
           </div>
         </div>
-        <div class="shop__cols">
-          <div class="shop__col shop__col--buy">
-            <h4 class="shop__colhead">Купить у лавки</h4>
-            <ul class="offers" id="shop-buy"></ul>
-          </div>
-          <div class="shop__col shop__col--sell">
-            <h4 class="shop__colhead">Скупаем у тебя</h4>
-            <ul class="offers" id="shop-sell"></ul>
-          </div>
-        </div>
-        <p class="shop__hint">ЛКМ по зелёному слоту — купить, по золотому — продать. Страницы листаются стрелками «◀ Назад» / «Вперёд ▶» в шапке, закрыть меню — барьер там же.</p>
-      </article>
+      </aside>
+      </div>
     </div>
   </section>
 
@@ -2454,25 +2552,32 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     });
   }
 
-  /* ---------- market tabs ---------- */
+  /* ---------- торговый ряд: меню как в игре ---------- */
   var tabsBox = document.getElementById('shop-tabs');
   var panel = document.getElementById('shop-panel');
   var titleEl = document.getElementById('shop-title');
   var loreEl = document.getElementById('shop-lore');
   var buyEl = document.getElementById('shop-buy');
   var sellEl = document.getElementById('shop-sell');
-  var tabs = [];
-
   var badgeEl = document.getElementById('shop-badge');
   var searchEl = document.getElementById('shop-search');
   var filtersEl = document.getElementById('shop-filters');
   var countEl = document.getElementById('market-count');
   var shopCopyBtn = document.getElementById('shop-copy');
+  var prevBtn = document.getElementById('mc-prev');
+  var nextBtn = document.getElementById('mc-next');
+  var pageEl = document.getElementById('mc-page');
+  var icoEl = document.getElementById('mc-shop-ico');
+  var tipName = document.getElementById('mc-tip-name');
+  var tipMeta = document.getElementById('mc-tip-meta');
   var toastEl = document.getElementById('site-toast');
   var toastTimer = null;
+  var tabs = [];
   var activeShopKey = '';
   var marketMode = 'all';
   var marketQuery = '';
+  var currentPage = 0;
+  var selectedEntry = null;
   var currentView = { title: '', buy: [], sell: [] };
   var MARKET_MODES = [
     { key: 'all', label: 'Все товары' },
@@ -2480,6 +2585,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     { key: 'sell', label: 'Скупаем у тебя' },
     { key: 'cheap', label: 'До $10' }
   ];
+  var PAGE_SIZE = 18;
   var TOTAL_OFFERS = 0;
   for (var si = 0; si < SHOPS.length; si++) TOTAL_OFFERS += SHOPS[si].buy.length + SHOPS[si].sell.length;
 
@@ -2509,6 +2615,62 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     }
   }
 
+  function itemEmoji(name) {
+    var s = String(name || '').toLowerCase();
+    var rules = [
+      ['печень', '🍪'], ['торт', '🎂'], ['пирог', '🥧'], ['хлеб', '🍞'], ['суп', '🍲'], ['молок', '🥛'],
+      ['медов', '🍯'], ['мед ', '🍯'], ['яблок', '🍎'], ['морков', '🥕'], ['картош', '🥔'], ['картофел', '🥔'],
+      ['свёкл', '🧅'], ['свекл', '🧅'], ['пшениц', '🌾'], ['сено', '🌾'], ['тыкв', '🎃'], ['арбуз', '🍉'],
+      ['ягод', '🫐'], ['ламинар', '🌿'], ['тростник', '🎋'], ['бамбук', '🎋'], ['кактус', '🌵'],
+      ['гриб', '🍄'], ['какао', '🍫'], ['сахар', '🍬'], ['яйц', '🥚'], ['говядин', '🍖'], ['свинин', '🥓'],
+      ['баранин', '🍖'], ['кролик', '🍖'], ['курица', '🍗'], ['треск', '🐟'], ['лосось', '🐟'], ['иглобрюх', '🐡'],
+      ['пчелин', '🐝'], ['соты', '🐝'],
+      ['саженц', '🌱'], ['лист', '🍃'], ['цвет', '🌸'], ['одуванчик', '🌼'], ['василёк', '💐'], ['ромашк', '🌼'],
+      ['ландыш', '🌷'], ['тюльпан', '🌷'], ['подсолнух', '🌻'], ['сирень', '💐'], ['пион', '🌺'], ['азалия', '🌺'],
+      ['хавортия', '🪴'], ['спороцвет', '🍄'], ['факелоцвет', '🪔'], ['кувшинк', '🪷'], ['горш', '🏺'],
+      ['руда', '⛏️'], ['уголь', '⚫'], ['алмаз', '💎'], ['изумруд', '💚'], ['лазурит', '🔹'], ['кварц', '⚪'],
+      ['аметист', '🔮'], ['редстоун', '🔴'], ['порох', '💥'], ['слизь', '🟢'], ['светопыль', '✨'], ['светящаяся пыль', '✨'],
+      ['жемчуг', '🔮'], ['стержн', '🔥'], ['слёз', '💧'], ['слез', '💧'], ['око', '👁️'], ['обломк', '🪨'],
+      ['незеритовый лом', '⚒️'], ['самородк', '🪙'], ['слиток', '🪙'], ['железо', '⚙️'], ['медн', '🟤'],
+      ['золот', '🪙'], ['золотая морковь', '🥕'], ['золотые яблок', '🍏'], ['зачарованное', '🍏'],
+      ['меч', '🗡️'], ['кирка', '⛏️'], ['топор', '🪓'], ['лопата', '🥄'], ['мотыга', '🌾'], ['щит', '🛡️'],
+      ['ножниц', '✂️'], ['огниво', '🔥'], ['ведро', '🪣'], ['шлем', '⛑️'], ['нагрудник', '🦺'], ['поножи', '👖'],
+      ['ботинки', '👢'], ['конская броня', '🐴'], ['лук', '🏹'],
+      ['доски', '🪵'], ['брёвн', '🪵'], ['бревн', '🪵'], ['древесин', '🪵'], ['ствол', '🪵'], ['палки', '🪵'],
+      ['забор', '🪵'], ['калитк', '🪵'], ['лестниц', '🪜'], ['двер', '🚪'], ['люк', '🚪'], ['табличк', '🪧'],
+      ['кнопк', '🔘'], ['ступен', '🪜'], ['плиты', '🧱'], ['лодк', '🛶'], ['сундук', '📦'], ['бочк', '📦'],
+      ['книг', '📖'], ['полк', '📚'], ['бумаг', '📜'], ['перо', '🪶'], ['перья', '🪶'], ['чернил', '🖋️'],
+      ['бирок', '🏷️'], ['бирк', '🏷️'], ['рамк', '🖼️'], ['картин', '🖼️'], ['карта', '🗺️'], ['часы', '⌚'],
+      ['компас', '🧭'], ['труба', '🔭'], ['свеч', '🕯️'], ['факел', '🔥'], ['фонар', '🏮'], ['костёр', '🔥'], ['костер', '🔥'],
+      ['стойк', '🗿'], ['поводок', '🦮'], ['кист', '🖌️'], ['шерсть', '🧶'], ['ковр', '🧶'], ['нить', '🧵'],
+      ['кож', '🧳'], ['шкурк', '🐇'],
+      ['булыжник', '🪨'], ['камень', '🪨'], ['туф', '🪨'], ['диорит', '🪨'], ['гранит', '🪨'], ['андезит', '🪨'],
+      ['сланец', '🪨'], ['базальт', '🪨'], ['чернокамень', '🪨'], ['кальцит', '🪨'], ['капельник', '🪨'],
+      ['песок', '🏖️'], ['глин', '🏺'], ['кирпич', '🧱'], ['терракот', '🧱'], ['бетон', '🧱'], ['стекл', '🪟'],
+      ['снег', '❄️'], ['лёд', '🧊'], ['лед', '🧊'], ['призмарин', '🔷'], ['незер', '🧱'], ['эндский', '🪨'],
+      ['поршн', '⚙️'], ['наблюдател', '📡'], ['повторител', '🔁'], ['компаратор', '⚖️'], ['раздатчик', '🎯'],
+      ['выбрасыват', '📤'], ['воронк', '🌀'], ['рычаг', '🎚️'], ['крюк', '🪝'], ['датчик', '📡'], ['динамит', '🧨'],
+      ['нотный', '🎵'], ['мишен', '🎯'], ['громоотвод', '⚡'], ['крафтер', '🧰'], ['ламп', '💡'],
+      ['рельс', '🚂'], ['вагонетк', '🚃'], ['опыт', '🧪'], ['зель', '🧪']
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      if (s.indexOf(rules[i][0]) !== -1) return rules[i][1];
+    }
+    return '📦';
+  }
+
+  function defaultTip() {
+    if (tipName) tipName.textContent = 'Наведи или нажми на слот';
+    if (tipMeta) tipMeta.textContent = 'покажу товар и цену, клик — скопировать позицию';
+  }
+  function showEntryTip(entry, kind) {
+    if (!tipName || !tipMeta || !entry) return;
+    var o = entry.o;
+    var where = entry.shopTitle || currentView.title;
+    tipName.textContent = o.n;
+    tipMeta.textContent = '×' + o.a + ' · $' + o.p + ' за ' + o.a + ' шт. · ' + (kind === 'buy' ? 'покупка' : 'скупка') + (where ? ' · ' + where : '') + ' · клик — скопировать';
+  }
+
   function copyPosition(o, shopTitle, kind) {
     var line = (shopTitle ? '[' + shopTitle + '] ' : '') + o.n + ' — $' + o.p + ' за ' + o.a + ' шт. (' + (kind === 'buy' ? 'покупка' : 'скупка') + ')';
     copyToClipboard(line, function (ok) {
@@ -2516,105 +2678,133 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     });
   }
 
-  function offerRow(o, shopTitle, kind) {
-    var li = document.createElement('li');
-    li.className = 'offer';
-    li.tabIndex = 0;
-    li.setAttribute('role', 'button');
-    li.setAttribute('title', 'Нажми, чтобы скопировать позицию');
-    var name = document.createElement('span');
-    name.className = 'offer__name';
-    name.textContent = o.n;
-    var amt = document.createElement('em');
-    amt.textContent = '×' + o.a;
-    name.appendChild(amt);
-    if (shopTitle) {
-      var sh = document.createElement('span');
-      sh.className = 'offer__shop';
-      sh.textContent = shopTitle;
-      name.appendChild(sh);
-    }
-    var price = document.createElement('span');
-    price.className = 'offer__price';
-    price.textContent = '$' + o.p;
-    li.appendChild(name);
-    li.appendChild(price);
-    li.addEventListener('click', function () { copyPosition(o, shopTitle, kind); });
-    li.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyPosition(o, shopTitle, kind); }
-    });
-    return li;
+  function entryKey(entry, kind) {
+    return kind + '|' + (entry.shopTitle || '') + '|' + entry.o.n + '|' + entry.o.a + '|' + entry.o.p;
   }
 
-  function renderOfferEntries(list, entries, kind, emptyText) {
-    list.textContent = '';
-    if (!entries.length) {
-      var empty = document.createElement('li');
-      empty.className = 'shop__empty';
-      empty.textContent = emptyText || 'Ничего не найдено';
-      list.appendChild(empty);
-      return;
-    }
-    entries.forEach(function (entry) { list.appendChild(offerRow(entry.o, entry.shopTitle, kind)); });
+  function makeSlot(entry, kind) {
+    var o = entry.o;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mc-slot mc-item';
+    btn.setAttribute('data-kind', kind);
+    btn.setAttribute('aria-label', o.n + ', ' + o.a + ' шт., $' + o.p + ', ' + (kind === 'buy' ? 'покупка' : 'скупка') + (entry.shopTitle ? ', ' + entry.shopTitle : '') + '. Нажми, чтобы скопировать позицию');
+    btn.title = o.n + ' ×' + o.a + ' — $' + o.p;
+    var ico = document.createElement('span');
+    ico.className = 'mc-item__ico';
+    ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = itemEmoji(o.n);
+    var price = document.createElement('span');
+    price.className = 'mc-item__price';
+    price.textContent = '$' + o.p;
+    btn.appendChild(ico);
+    btn.appendChild(price);
+    if (selectedEntry && selectedEntry.key === entryKey(entry, kind)) btn.classList.add('is-selected');
+    btn.addEventListener('mouseenter', function () { showEntryTip(entry, kind); });
+    btn.addEventListener('focus', function () { showEntryTip(entry, kind); });
+    btn.addEventListener('mouseleave', function () { if (!selectedEntry) defaultTip(); });
+    btn.addEventListener('blur', function () { if (!selectedEntry) defaultTip(); });
+    btn.addEventListener('click', function () {
+      selectedEntry = { key: entryKey(entry, kind), entry: entry, kind: kind };
+      var all = document.querySelectorAll('.mc-item.is-selected');
+      for (var i = 0; i < all.length; i++) all[i].classList.remove('is-selected');
+      btn.classList.add('is-selected');
+      showEntryTip(entry, kind);
+      copyPosition(o, entry.shopTitle, kind);
+    });
+    return btn;
   }
+
+  function renderSlots(container, entries, kind) {
+    if (!container) return;
+    container.textContent = '';
+    var start = currentPage * PAGE_SIZE;
+    for (var i = 0; i < PAGE_SIZE; i++) {
+      var entry = entries[start + i];
+      if (entry) {
+        container.appendChild(makeSlot(entry, kind));
+      } else {
+        var empty = document.createElement('span');
+        empty.className = 'mc-slot mc-slot--empty';
+        empty.setAttribute('aria-hidden', 'true');
+        container.appendChild(empty);
+      }
+    }
+  }
+
+  function gridKeyHandler(e) {
+    var keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+    if (keys.indexOf(e.key) === -1) return;
+    var btns = Array.prototype.slice.call(e.currentTarget.querySelectorAll('.mc-item'));
+    var idx = btns.indexOf(e.target);
+    if (idx < 0) return;
+    var delta = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' ? -9 : 9;
+    var ni = idx + delta;
+    if (ni >= 0 && ni < btns.length) {
+      e.preventDefault();
+      btns[ni].focus();
+    }
+  }
+  if (buyEl) buyEl.addEventListener('keydown', gridKeyHandler);
+  if (sellEl) sellEl.addEventListener('keydown', gridKeyHandler);
 
   function updateModeButtons() {
     if (!filtersEl) return;
     var btns = filtersEl.querySelectorAll('.market-chip');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === marketMode ? 'true' : 'false');
-    }
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === marketMode ? 'true' : 'false');
   }
 
   function renderMarket() {
     var q = normalize(marketQuery);
+    var buyEntries = [];
+    var sellEntries = [];
+    var maxPages = 1;
     if (marketMode === 'all' && !q) {
       var shop = getShop(activeShopKey) || SHOPS[0];
       if (!shop) return;
       titleEl.textContent = shop.title;
       loreEl.textContent = shop.lore;
       panel.setAttribute('aria-labelledby', 'tab-' + shop.key);
-      if (badgeEl) badgeEl.textContent = shop.buy.length + ' на покупку · ' + shop.sell.length + ' на скупку · 2 страницы';
-      currentView = {
-        title: shop.title,
-        buy: shop.buy.map(function (o) { return { o: o, shopTitle: '' }; }),
-        sell: shop.sell.map(function (o) { return { o: o, shopTitle: '' }; })
-      };
-      renderOfferEntries(buyEl, currentView.buy, 'buy', 'Нет позиций на покупку');
-      renderOfferEntries(sellEl, currentView.sell, 'sell', 'Нет позиций на скупку');
+      if (icoEl) icoEl.innerHTML = ICONS[shop.key] || '';
+      buyEntries = shop.buy.map(function (o) { return { o: o, shopTitle: '' }; });
+      sellEntries = shop.sell.map(function (o) { return { o: o, shopTitle: '' }; });
+      maxPages = Math.max(1, Math.ceil(buyEntries.length / PAGE_SIZE), Math.ceil(sellEntries.length / PAGE_SIZE));
+      if (badgeEl) badgeEl.textContent = shop.buy.length + ' на покупку · ' + shop.sell.length + ' на скупку · ' + maxPages + ' стр.';
       if (countEl) countEl.textContent = TOTAL_OFFERS + ' позиций · ' + SHOPS.length + ' лавок';
-      return;
+    } else {
+      SHOPS.forEach(function (s) {
+        var shopHit = q && normalize(s.title).indexOf(q) !== -1;
+        s.buy.forEach(function (o) {
+          var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
+          if ((marketMode === 'all' || marketMode === 'buy' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) buyEntries.push({ o: o, shopTitle: s.title });
+        });
+        s.sell.forEach(function (o) {
+          var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
+          if ((marketMode === 'all' || marketMode === 'sell' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) sellEntries.push({ o: o, shopTitle: s.title });
+        });
+      });
+      var modeLabel = '';
+      for (var mi = 0; mi < MARKET_MODES.length; mi++) { if (MARKET_MODES[mi].key === marketMode) modeLabel = MARKET_MODES[mi].label; }
+      var total = buyEntries.length + sellEntries.length;
+      titleEl.textContent = q ? 'Поиск: «' + marketQuery.trim() + '»' : 'Фильтр: ' + modeLabel;
+      loreEl.textContent = q ? 'Ищем по всем ' + SHOPS.length + ' лавкам — и покупка, и скупка.' : 'Показаны позиции из всех лавок по фильтру «' + modeLabel + '».';
+      panel.setAttribute('aria-labelledby', 'shop-title');
+      if (icoEl) icoEl.innerHTML = '';
+      maxPages = Math.max(1, Math.ceil(buyEntries.length / PAGE_SIZE), Math.ceil(sellEntries.length / PAGE_SIZE));
+      if (badgeEl) badgeEl.textContent = 'Найдено позиций: ' + total;
+      if (countEl) countEl.textContent = 'Найдено: ' + total;
     }
-
-    var entriesBuy = [];
-    var entriesSell = [];
-    SHOPS.forEach(function (s) {
-      var shopHit = q && normalize(s.title).indexOf(q) !== -1;
-      s.buy.forEach(function (o) {
-        var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
-        if ((marketMode === 'all' || marketMode === 'buy' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) {
-          entriesBuy.push({ o: o, shopTitle: s.title });
-        }
-      });
-      s.sell.forEach(function (o) {
-        var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
-        if ((marketMode === 'all' || marketMode === 'sell' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) {
-          entriesSell.push({ o: o, shopTitle: s.title });
-        }
-      });
-    });
-
-    var modeLabel = '';
-    for (var mi = 0; mi < MARKET_MODES.length; mi++) { if (MARKET_MODES[mi].key === marketMode) modeLabel = MARKET_MODES[mi].label; }
-    var total = entriesBuy.length + entriesSell.length;
-    titleEl.textContent = q ? 'Поиск: «' + marketQuery.trim() + '»' : 'Фильтр: ' + modeLabel;
-    loreEl.textContent = q ? 'Ищем по всем ' + SHOPS.length + ' лавкам — и покупка, и скупка.' : 'Показаны позиции из всех лавок по фильтру «' + modeLabel + '».';
-    panel.setAttribute('aria-labelledby', 'shop-title');
-    if (badgeEl) badgeEl.textContent = 'Найдено позиций: ' + total;
-    currentView = { title: titleEl.textContent, buy: entriesBuy, sell: entriesSell };
-    renderOfferEntries(buyEl, entriesBuy, 'buy', 'По этому запросу покупать нечего');
-    renderOfferEntries(sellEl, entriesSell, 'sell', 'По этому запросу скупать нечего');
-    if (countEl) countEl.textContent = 'Найдено: ' + total;
+    maxPages = Math.max(1, Math.ceil(buyEntries.length / PAGE_SIZE), Math.ceil(sellEntries.length / PAGE_SIZE));
+    if (currentPage >= maxPages) currentPage = maxPages - 1;
+    if (currentPage < 0) currentPage = 0;
+    currentView = { title: titleEl.textContent, buy: buyEntries, sell: sellEntries };
+    selectedEntry = null;
+    renderSlots(buyEl, buyEntries, 'buy');
+    renderSlots(sellEl, sellEntries, 'sell');
+    if (pageEl) pageEl.textContent = (currentPage + 1) + '/' + maxPages;
+    if (prevBtn) prevBtn.disabled = currentPage <= 0;
+    if (nextBtn) nextBtn.disabled = currentPage >= maxPages - 1;
+    defaultTip();
   }
 
   function activateTab(key, doFocus) {
@@ -2627,6 +2817,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       t.setAttribute('tabindex', on ? '0' : '-1');
       if (on && doFocus) t.focus();
     });
+    currentPage = 0;
     renderMarket();
   }
 
@@ -2634,7 +2825,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     SHOPS.forEach(function (s) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'tab';
+      b.className = 'mc-tab';
       b.id = 'tab-' + s.key;
       b.setAttribute('role', 'tab');
       b.setAttribute('data-key', s.key);
@@ -2649,64 +2840,39 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       label.textContent = s.title;
       b.appendChild(ico);
       b.appendChild(label);
-      tabsBox.appendChild(b);
-      tabs.push(b);
-    });
-
-    function selectedIndex() {
-      for (var i = 0; i < tabs.length; i++) {
-        if (tabs[i].getAttribute('aria-selected') === 'true') return i;
-      }
-      return -1;
-    }
-
-    function navBaseIndex(e) {
-      var tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
-      if (tab) return tabs.indexOf(tab);
-      var active = document.activeElement;
-      if (active && active.getAttribute && active.getAttribute('role') === 'tab') return tabs.indexOf(active);
-      var sel = selectedIndex();
-      return sel < 0 ? 0 : sel;
-    }
-
-    function moveTab(base, absolute) {
-      var next = typeof absolute === 'number' ? absolute : (base + 1 + tabs.length) % tabs.length;
-      next = (next + tabs.length) % tabs.length;
-      activateTab(SHOPS[next].key, false);
-    }
-
-    /* Клик и стрелки обрабатываются на уровне документа: вкладки могут
-       переключаться и без фокуса на кнопке (программный клик, хоткеи). */
-    document.addEventListener('click', function (e) {
-      var target = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
-      if (!target || !tabsBox.contains(target)) return;
-      var key = target.getAttribute('data-key');
-      if (key) {
+      b.addEventListener('click', function () {
         if (searchEl) searchEl.value = '';
         marketQuery = '';
         marketMode = 'all';
         updateModeButtons();
-        activateTab(key, false);
-      }
+        activateTab(s.key, false);
+      });
+      tabsBox.appendChild(b);
+      tabs.push(b);
     });
-
-    document.addEventListener('keydown', function (e) {
+    tabsBox.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      var tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
       var active = document.activeElement;
-      var inTabs = tab || (active && active.getAttribute && active.getAttribute('role') === 'tab');
-      var isPageLevel = (e.target === document || e.target === document.body || e.target === document.documentElement);
-      if (!inTabs && !isPageLevel) return;
-      var base = navBaseIndex(e);
-      if (e.key === 'ArrowRight') { e.preventDefault(); moveTab(base); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); moveTab(base, base - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); moveTab(base, 0); }
-      else if (e.key === 'End') { e.preventDefault(); moveTab(base, tabs.length - 1); }
+      var idx = tabs.indexOf(active);
+      if (idx < 0) idx = tabs.findIndex ? tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; }) : 0;
+      var next = idx;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      e.preventDefault();
+      activateTab(SHOPS[next].key, true);
     });
-
     activateTab(SHOPS[0].key, false);
   }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () {
+    if (currentPage > 0) { currentPage--; renderMarket(); }
+  });
+  if (nextBtn) nextBtn.addEventListener('click', function () {
+    var pages = Math.max(1, Math.ceil(currentView.buy.length / PAGE_SIZE), Math.ceil(currentView.sell.length / PAGE_SIZE));
+    if (currentPage < pages - 1) { currentPage++; renderMarket(); }
+  });
 
   if (filtersEl) {
     MARKET_MODES.forEach(function (m) {
@@ -2718,6 +2884,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       chip.textContent = m.label;
       chip.addEventListener('click', function () {
         marketMode = m.key;
+        currentPage = 0;
         updateModeButtons();
         renderMarket();
       });
@@ -2728,6 +2895,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   if (searchEl) {
     searchEl.addEventListener('input', function () {
       marketQuery = searchEl.value || '';
+      currentPage = 0;
       renderMarket();
     });
   }
@@ -2750,8 +2918,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       var oldLabel = shopCopyBtn.textContent;
       copyToClipboard(lines.join('\n'), function (ok) {
         showSiteToast(ok ? 'Прайс скопирован в буфер' : 'Не удалось скопировать прайс');
-        shopCopyBtn.textContent = ok ? 'Скопировано ✓' : 'Не вышло :(';
-        window.setTimeout(function () { shopCopyBtn.textContent = oldLabel; }, 2200);
+        shopCopyBtn.textContent = ok ? '✓' : '✕';
+        window.setTimeout(function () { shopCopyBtn.textContent = oldLabel; }, 1800);
       });
     });
   }
@@ -2765,8 +2933,6 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     searchEl.focus();
     searchEl.select();
   });
-
-  if (countEl) countEl.textContent = TOTAL_OFFERS + ' позиций · ' + SHOPS.length + ' лавок';
 })();
 </script>
 
