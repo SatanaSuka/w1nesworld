@@ -455,12 +455,83 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 .site-toast{position:fixed;right:18px;bottom:20px;z-index:80;max-width:min(360px,calc(100vw - 36px));padding:12px 15px;border-radius:14px;border:1px solid rgba(255,211,77,.38);background:rgba(13,17,29,.96);color:var(--ink);font:600 .88rem/1.35 var(--font);box-shadow:0 16px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
 .site-toast.is-show{opacity:1;transform:none}
 @media (max-width:640px){
+  .nav{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:2px 4px}
+  .nav a{padding:7px 9px;font-size:.9rem}
   .market-tools,.faq-tools{align-items:stretch}
   .market-count,.faq-count{margin-left:0;width:100%}
   .shop__head-actions{justify-content:flex-start}
   .rules-quiz{padding:17px 14px}
   .rq__top h3{font-size:1.18rem}
 }
+
+/* --- Winter Wonderland --- */
+.nav a.nav__winter{color:#9fe8ff}
+.nav a.nav__winter.is-active{color:#fff;background:rgba(90,224,224,.14)}
+.snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+.section--winter{position:relative;overflow:hidden}
+.section--winter::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(650px 320px at 85% 10%,rgba(90,224,224,.16),transparent 65%),radial-gradient(520px 300px at 5% 90%,rgba(160,124,255,.13),transparent 65%)}
+.winter-layout{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:stretch}
+@media (max-width:880px){.winter-layout{grid-template-columns:1fr}}
+.winter-side{display:grid;gap:18px;align-content:start}
+.winter-card{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:18px;background:linear-gradient(165deg,#1a2438 0%,#111827 58%,#0c111c 100%);border:1px solid rgba(143,220,255,.24);box-shadow:0 16px 36px -22px #000}
+.winter-card h3{margin:0;font-size:1.32rem}
+.winter-card p{margin:0;color:#c6d0e0;font-size:.98rem}
+.winter-kicker{display:inline-block;align-self:flex-start;font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#05161c;background:linear-gradient(135deg,var(--aqua),#a8f0ff);border-radius:999px;padding:5px 12px}
+.winter-art{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0d1626}
+.winter-art svg{display:block;width:100%;height:auto}
+.winter-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.winter-facts li{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.winter-facts strong{display:block;font:700 1.1rem/1.2 var(--font);color:#fff}
+.winter-facts span{display:block;margin-top:2px;font-size:.78rem;color:var(--muted)}
+.winter-tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(90,224,224,.08);border:1px solid rgba(90,224,224,.28)}
+.winter-tp code{font:700 1rem/1.2 var(--mono);color:#fff;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 10px;white-space:nowrap}
+.winter-tp .btn{margin-left:auto}
+.winter-note{font-size:.88rem!important;color:var(--muted)!important}
+.cookie-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cookie-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:12px;border:1px solid rgba(255,211,77,.5);background:rgba(255,211,77,.12);color:#fff;font:600 .95rem/1 var(--font);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.cookie-btn:hover{background:rgba(255,211,77,.2);box-shadow:0 10px 22px -12px rgba(255,196,61,.8)}
+.cookie-btn:active{transform:scale(.97)}
+.cookie-btn.is-pop{transform:scale(1.06);background:rgba(255,211,77,.28)}
+.cookie-btn svg{flex:0 0 auto}
+.cookie-count{font:600 .9rem/1.2 var(--font);color:var(--muted)}
+.cookie-count strong{color:var(--gold);font-size:1.05rem}
+
+/* --- карта приключений --- */
+.map-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+@media (max-width:900px){.map-layout{grid-template-columns:1fr}}
+.map-layout>*,.winter-layout>*{min-width:0}
+.map-info,.roulette,.map-board{min-width:0}
+.map-cmd-row code{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+.map-board{position:relative;aspect-ratio:16/10;min-height:290px;border-radius:18px;overflow:hidden;border:1px solid rgba(143,220,255,.22);background:
+ repeating-linear-gradient(0deg,rgba(143,220,255,.07) 0 1px,transparent 1px 32px),
+ repeating-linear-gradient(90deg,rgba(143,220,255,.07) 0 1px,transparent 1px 32px),
+ radial-gradient(circle at 30% 25%,#18314d,#0c1524 72%);box-shadow:0 14px 32px -20px #000}
+.map-board__compass{position:absolute;right:12px;top:10px;font:600 .72rem/1.3 var(--mono);color:var(--muted);text-align:right;pointer-events:none}
+.map-board__far{position:absolute;left:12px;bottom:10px;font:600 .76rem/1.3 var(--mono);color:#9fe8ff;pointer-events:none}
+.map-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:#162238;color:#fff;font:700 .72rem/1 var(--font);cursor:pointer;box-shadow:0 6px 16px -6px #000;transition:transform .15s,border-color .15s,background .15s}
+.map-pin:hover,.map-pin:focus-visible{transform:translate(-50%,-50%) scale(1.1);border-color:var(--gold)}
+.map-pin.is-active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;border-color:#fff}
+.map-pin--far{border-color:var(--aqua);color:#bff5ff;background:rgba(90,224,224,.16)}
+.map-pin--far.is-active{background:linear-gradient(135deg,var(--aqua),#b5f3ff);color:#06222a}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px}
+.map-legend button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dbe6f5;font:600 .78rem/1.2 var(--font);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.map-legend button:hover{border-color:rgba(143,220,255,.5);background:rgba(90,224,224,.1)}
+.map-legend button.is-active{color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent}
+.map-side{display:grid;gap:18px;align-content:start}
+.map-info{padding:22px;border-radius:18px;background:linear-gradient(165deg,#1a2135 0%,#111622 60%,#0d111b 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px -18px #000;display:flex;flex-direction:column;gap:10px}
+.map-info h3{margin:0;font-size:1.22rem}
+.map-info p{margin:0;color:#b9c3d4;font-size:.95rem}
+.map-coords{font:600 .82rem/1.3 var(--mono)!important;color:var(--aqua)!important}
+.map-cmd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
+.map-cmd-row code{font:700 .9rem/1.2 var(--mono);color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:9px;padding:7px 10px;white-space:nowrap}
+.roulette{padding:22px;border-radius:18px;background:linear-gradient(165deg,#1a2135 0%,#111622 60%,#0d111b 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px -18px #000;display:flex;flex-direction:column;gap:10px}
+.roulette h3{margin:0;font-size:1.18rem}
+.roulette p{margin:0;color:#b9c3d4;font-size:.95rem}
+.roulette-result{min-height:2.6em}
+.roulette-result.is-rolled{color:#fff}
+@media (max-width:560px){.map-info,.roulette{padding:16px}.map-board{min-height:0;aspect-ratio:auto;height:300px}}
+@media (min-width:1241px){.nav{gap:0}.nav a{padding:9px 8px;font-size:.84rem}}
 </style>
 </head>
 <body>
@@ -471,6 +542,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   <div class="bg-scene__vignette"></div>
 </div>
 
+
+<canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
 <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -487,6 +560,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       <a href="#rules" class="nav__rules">Правила</a>
       <a href="#connect">Как зайти</a>
       <a href="#market">Торговый ряд</a>
+      <a href="#winter" class="nav__winter">Зимний мир</a>
       <a href="#donate" class="nav__donate">Донат</a>
       <a href="donate.html" class="nav__buy">Покупки</a>
       <a href="#services" class="nav__svc">Услуги</a>
@@ -518,12 +592,14 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <a class="btn" href="#rules">Правила сервера</a>
           <a class="btn" href="#server">Что за сервер</a>
           <a class="btn btn--gold" href="#donate">Донат-ранги</a>
+          <button class="btn btn--sm" id="snow-toggle" type="button" aria-pressed="true" title="Включить или выключить снегопад">Снегопад: вкл</button>
         </div>
 
         <ul class="stats" aria-label="Сервер в цифрах">
           <li><strong>20</strong><span>слотов</span></li>
-          <li><strong>3</strong><span>варпа</span></li>
           <li><strong>8</strong><span>лавок</span></li>
+          <li><strong>11</strong><span>NPC</span></li>
+          <li><strong>39,5к</strong><span>до Winter Wonderland</span></li>
           <li><strong>0</strong><span>читеров</span></li>
         </ul>
       </div>
@@ -555,21 +631,127 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       </div>
       <ul class="news">
         <li class="news__item">
+          <span class="news__tag">Зимняя сказка</span>
+          <h3>Winter Wonderland — новая локация</h3>
+          <p>В снежной тайге, в 39,5 тыс. блоках от спавна, вырос зимний мир: <b>256×158 блоков</b>, <b>154 164 блока</b> и <b>176 блок-энтити</b>. Телепорт: <code class="mono">/tp -39202 70 653</code>, центр — X -39202, Z 653.</p>
+        </li>
+        <li class="news__item">
           <span class="news__tag">Новый NPC</span>
-          <h3>Дед Мороз — праздничный NPC</h3>
-          <p>Построили на территории сервера <b>Деда Мороза</b> с квестами и праздничным меню: «Шахтёр», «Охотник», мини-игры «Ёлка», «Снежки» и «Подарок». ПКМ по боту — откроется праздник с наградами.</p>
+          <h3>Печенькин — торговец печеньем</h3>
+          <p>На <b>393 90 364</b> поселился пекарь: продаёт печенье дорого, скупает средне, даёт квесты и встречает новогодним меню. Скин — сама печенька.</p>
+        </li>
+        <li class="news__item">
+          <span class="news__tag">Праздник</span>
+          <h3>Дед Мороз переехал на 388 89 371</h3>
+          <p>Теперь он статичный и стоит на новом месте: квесты «Шахтёр» и «Охотник», мини-игры «Ёлка», «Снежки» и «Подарок» — всё по ПКМ.</p>
+        </li>
+        <li class="news__item">
+          <span class="news__tag">Интерфейс</span>
+          <h3>Сайдбар со статистикой — /sb</h3>
+          <p>Справа всегда на виду ник, баланс, убийства, смерти, пинг и онлайн. Включить или скрыть панель можно командой <code class="mono">/sb</code>.</p>
         </li>
         <li class="news__item">
           <span class="news__tag">Обновление</span>
-          <h3>Торговцы теперь стоят на месте</h3>
-          <p>Все 8 лавок: NPC больше не следят за игроком, не отпускают постройки и неуязвимы. Праздничные и обычные лавки — спокойные, статичные и недосягаемые.</p>
-        </li>
-        <li class="news__item">
-          <span class="news__tag">Хаб</span>
-          <h3>Новый спавн хаба — 8 0 8</h3>
-          <p>Точка спавна хаба перенесена в центр новой карты. Теперь при заходе — ровно по центру новой карты: заходи и сразу к делу.</p>
+          <h3>Все NPC теперь стоят на месте</h3>
+          <p>Одиннадцать манекенов больше не дёргаются и не следят за игроком: торговцы, Дед Мороз, Печенькин и Скупщик руды неуязвимы и стоят как вкопанные.</p>
         </li>
       </ul>
+    </div>
+  </section>
+
+
+  <section class="section section--winter" id="winter">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">самая большая обнова · зима 2026</p>
+        <h2>Winter Wonderland: зимняя сказка на сервере</h2>
+        <p class="section__sub">Огромный зимний мир в снежной тайге — примерно в 39,5 тыс. блоках от спавна. Внутри 256×158 блоков декора, построек и сугробов, 154 164 блока и 176 блок-энтити: сундуки, таблички, костры и фонари на месте.</p>
+      </div>
+      <div class="winter-layout">
+        <article class="winter-card">
+          <span class="winter-kicker">новая локация</span>
+          <h3>Winter Wonderland</h3>
+          <div class="winter-art" aria-hidden="true">
+            <svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <rect width="320" height="170" fill="#10223c"/>
+              <rect x="0" y="0" width="320" height="70" fill="#16304f"/>
+              <rect x="246" y="18" width="18" height="18" fill="#ffe9a8"/>
+              <rect x="252" y="12" width="6" height="6" fill="#ffe9a8"/>
+              <rect x="240" y="24" width="6" height="6" fill="#ffe9a8"/>
+              <rect x="264" y="24" width="6" height="6" fill="#ffe9a8"/>
+              <rect x="252" y="30" width="6" height="6" fill="#ffe9a8"/>
+              <polygon points="0,118 42,76 84,110 128,68 176,112 224,82 276,120 320,100 320,170 0,170" fill="#2b4f78"/>
+              <polygon points="42,76 52,87 44,90 34,86" fill="#e8f7ff"/>
+              <polygon points="128,68 139,81 130,84 118,80" fill="#e8f7ff"/>
+              <polygon points="224,82 233,93 225,96 215,92" fill="#e8f7ff"/>
+              <polygon points="0,140 38,112 80,136 136,106 196,142 260,112 320,138 320,170 0,170" fill="#d9f1ff"/>
+              <polygon points="0,156 48,138 102,154 170,132 232,154 290,140 320,150 320,170 0,170" fill="#f4fbff"/>
+              <rect x="120" y="104" width="58" height="40" fill="#5a3d28"/>
+              <rect x="116" y="96" width="66" height="10" fill="#2f1f12"/>
+              <polygon points="116,96 149,72 182,96" fill="#7b2d26"/>
+              <polygon points="124,96 149,78 174,96" fill="#a84436"/>
+              <rect x="144" y="120" width="12" height="24" fill="#2f1f12"/>
+              <rect x="131" y="112" width="12" height="12" fill="#ffd34d"/>
+              <rect x="156" y="112" width="12" height="12" fill="#ffd34d"/>
+              <rect x="204" y="106" width="8" height="32" fill="#3a2718"/>
+              <polygon points="188,112 208,84 228,112" fill="#1f5b4a"/>
+              <polygon points="190,126 208,100 226,126" fill="#24705b"/>
+              <polygon points="192,138 208,116 224,138" fill="#1f5b4a"/>
+              <rect x="204" y="140" width="8" height="10" fill="#3a2718"/>
+              <rect x="70" y="112" width="8" height="28" fill="#3a2718"/>
+              <polygon points="54,118 74,92 94,118" fill="#1f5b4a"/>
+              <polygon points="58,132 74,108 90,132" fill="#24705b"/>
+              <rect x="74" y="132" width="8" height="10" fill="#3a2718"/>
+              <rect x="20" y="16" width="3" height="3" fill="#fff"/>
+              <rect x="60" y="34" width="2" height="2" fill="#fff"/>
+              <rect x="100" y="12" width="3" height="3" fill="#fff"/>
+              <rect x="150" y="40" width="2" height="2" fill="#fff"/>
+              <rect x="190" y="22" width="3" height="3" fill="#fff"/>
+              <rect x="286" y="48" width="2" height="2" fill="#fff"/>
+              <rect x="40" y="66" width="2" height="2" fill="#fff"/>
+              <rect x="240" y="58" width="3" height="3" fill="#fff"/>
+            </svg>
+          </div>
+          <ul class="winter-facts">
+            <li><strong>256×158</strong><span>размер площадки</span></li>
+            <li><strong>154 164</strong><span>блока</span></li>
+            <li><strong>176</strong><span>блок-энтити</span></li>
+            <li><strong>~39,5 тыс.</strong><span>блоков от спавна</span></li>
+          </ul>
+          <div class="winter-tp">
+            <code>/tp -39202 70 653</code>
+            <button class="btn btn--sm" type="button" data-copy="/tp -39202 70 653">Скопировать телепорт</button>
+          </div>
+          <p class="winter-note">Центр локации — X -39202, Z 653, Y 64–171. Биом — снежная тайга (snowy_taiga), так что зима здесь круглый год. Не забудь включить вид с высоты — масштаб впечатляет.</p>
+        </article>
+
+        <div class="winter-side">
+          <article class="winter-card">
+            <span class="winter-kicker">новый NPC</span>
+            <h3>Печенькин — пекарь и торговец</h3>
+            <p>Стоит на <b>393 90 364</b>: продаёт печенье дорого, скупает средне, даёт квесты и встречает новогодним меню. ПКМ по нему — открыть праздничный интерфейс.</p>
+            <div class="winter-tp">
+              <code>/tp 393 90 364</code>
+              <button class="btn btn--sm" type="button" data-copy="/tp 393 90 364">Скопировать</button>
+            </div>
+            <p class="winter-note">Дед Мороз тоже переехал — теперь он на <b>388 89 371</b> и оба они статичные, как и все остальные NPC на сервере.</p>
+          </article>
+
+          <article class="winter-card">
+            <span class="winter-kicker">пасхалка</span>
+            <h3>Печенька от Печенькина</h3>
+            <p>Печенькин уверяет, что каждая испечённая печенька делает сервер уютнее. Помоги ему немного.</p>
+            <div class="cookie-row">
+              <button class="cookie-btn" id="cookie-btn" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d59b5c"/><circle cx="8" cy="9" r="1.6" fill="#5b3415"/><circle cx="15" cy="8" r="1.4" fill="#5b3415"/><circle cx="14" cy="14" r="1.7" fill="#5b3415"/><circle cx="9" cy="15" r="1.4" fill="#5b3415"/><circle cx="16" cy="17" r="1.2" fill="#5b3415"/><circle cx="7" cy="12" r="1" fill="#5b3415"/></svg>
+                <span>Испечь печеньку</span>
+              </button>
+              <span class="cookie-count">Испечено: <strong id="cookie-count">0</strong></span>
+            </div>
+            <p class="winter-note" id="cookie-note" aria-live="polite">Нажми на печеньку — вдруг Печенькин заметит?</p>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1328,19 +1510,79 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <h3>Торговый ряд</h3>
           <p>Восемь лавок с NPC-торговцами: по 36 позиций на покупку и 36 на скупку в каждой, две страницы с листанием. Рядом — спавн и улица.</p>
           <span class="warp__coords">x 322 · y 84 · z 267</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp tradeholls" style="align-self:flex-start">Скопировать команду</button>
         </article>
         <article class="warp card">
           <code class="cmd">/warp farmstone</code>
           <h3>Автошахта</h3>
           <p>Шахта-ферма: руды и порода восстанавливаются через 10 секунд после выработки. Рядом стоит Скупщик руды — можно сразу продать добычу.</p>
           <span class="warp__coords">x 381 · y 84 · z 280</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp farmstone" style="align-self:flex-start">Скопировать команду</button>
         </article>
         <article class="warp card">
           <code class="cmd">/warp jail</code>
           <h3>Тюрьма</h3>
           <p>Тюрьма для нарушителей правил. Обычному игроку тут делать нечего: заходи лучше на торговый ряд или на автошахту.</p>
           <span class="warp__coords">x 365 · y 84 · z 306</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp jail" style="align-self:flex-start">Скопировать команду</button>
         </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="map">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">навигатор</p>
+        <h2>Карта приключений</h2>
+        <p class="section__sub">Схема окрестностей спавна: нажми на точку или на подпись под картой — покажу координаты, описание и дам скопировать команду телепорта. Winter Wonderland далеко на западе, поэтому он вынесен отдельной меткой.</p>
+      </div>
+      <div class="map-layout">
+        <div>
+          <div class="map-board" id="map-board" role="group" aria-label="Схематичная карта сервера">
+            <span class="map-board__compass" aria-hidden="true">север ↑<br>спавн и окрестности</span>
+            <button class="map-pin" type="button" data-spot="spawn" style="left:7%;top:41%" aria-label="Спавн" title="Спавн (275, 89, 305)">Сп</button>
+            <button class="map-pin" type="button" data-spot="trade" style="left:39%;top:13%" aria-label="Торговый ряд" title="Торговый ряд (322, 84, 267)">Тр</button>
+            <button class="map-pin" type="button" data-spot="farm" style="left:80%;top:22%" aria-label="Автошахта" title="Автошахта (381, 84, 280)">Шх</button>
+            <button class="map-pin" type="button" data-spot="jail" style="left:69%;top:42%" aria-label="Тюрьма" title="Тюрьма (365, 84, 306)">Тю</button>
+            <button class="map-pin" type="button" data-spot="ded" style="left:84%;top:82%" aria-label="Дед Мороз" title="Дед Мороз (388, 89, 371)">ДМ</button>
+            <button class="map-pin" type="button" data-spot="cookies" style="left:93%;top:63%" aria-label="Печенькин" title="Печенькин (393, 90, 364)">ПК</button>
+            <button class="map-pin map-pin--far" type="button" data-spot="winter" style="left:14%;top:82%" aria-label="Winter Wonderland — далеко на западе" title="Winter Wonderland (-39202, 64–171, 653)">WW</button>
+            <span class="map-board__far" aria-hidden="true">← Winter Wonderland: ~39,5 тыс. блоков на запад</span>
+          </div>
+          <div class="map-legend" id="map-legend" role="group" aria-label="Точки на карте">
+            <button type="button" data-spot="spawn" class="is-active">Спавн</button>
+            <button type="button" data-spot="trade">Торговый ряд</button>
+            <button type="button" data-spot="farm">Автошахта</button>
+            <button type="button" data-spot="jail">Тюрьма</button>
+            <button type="button" data-spot="ded">Дед Мороз</button>
+            <button type="button" data-spot="cookies">Печенькин</button>
+            <button type="button" data-spot="winter">Winter Wonderland</button>
+          </div>
+        </div>
+        <div class="map-side">
+          <article class="map-info" id="map-info" aria-live="polite">
+            <p class="section__eyebrow">точка на карте</p>
+            <h3 id="map-title">Спавн</h3>
+            <p id="map-text">Сердце сервера и безопасная зона: тут отключены PvP, ТНТ, огонь и криперы. Отсюда рукой подать до торгового ряда.</p>
+            <p class="map-coords" id="map-coords">x 275 · y 89 · z 305</p>
+            <div class="map-cmd-row">
+              <code class="mono" id="map-cmd">/spawn</code>
+              <button class="btn btn--sm" id="map-copy" type="button" data-copy="/spawn">Скопировать команду</button>
+            </div>
+          </article>
+          <article class="roulette">
+            <p class="section__eyebrow">рулетка приключений</p>
+            <h3>Не знаешь, чем заняться?</h3>
+            <p class="roulette-result" id="roulette-result" aria-live="polite">Нажми «Крутить» — подскажу идею для вечера на сервере.</p>
+            <div class="map-cmd-row">
+              <code class="mono" id="roulette-cmd">/spawn</code>
+              <button class="btn btn--sm" id="roulette-copy" type="button" data-copy="/spawn">Скопировать</button>
+            </div>
+            <button class="btn btn--gold btn--sm" id="roulette-btn" type="button">Крутить</button>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1406,6 +1648,27 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <summary>Можно ли снять бан или мут?</summary>
           <p>Да, это отдельные услуги: <b>разбан</b> — 349 ₽ и <b>размут</b> — 119 ₽. Они снимают текущее наказание, выданное модерацией. Оформить можно в меню <a href="donate.html">«Покупки»</a> — оплата через DonatePay, после чего админ <b>LilImGoneSweg</b> снимет наказание. Подробности и цены — в разделе <a href="#services">«Услуги»</a>.</p>
         </details>
+
+        <details>
+          <summary>Что такое Winter Wonderland и как туда попасть?</summary>
+          <p>Это новая зимняя локация в снежной тайге: 256×158 блоков декора, построек и сугробов, примерно в 39,5 тыс. блоках от спавна (центр — X -39202, Z 653). Телепорт: <code class="mono">/tp -39202 70 653</code>. Биом — snowy_taiga, так что зима там круглый год.</p>
+        </details>
+        <details>
+          <summary>Кто такой Печенькин?</summary>
+          <p>Это новый NPC-торговец печеньем на координатах <b>393 90 364</b>. У него новогоднее меню и квесты: продаёт печенье дорого, скупает средне, а сам выглядит как та самая печенька. ПКМ по нему — открыть меню.</p>
+        </details>
+        <details>
+          <summary>Где сейчас стоит Дед Мороз?</summary>
+          <p>Дед Мороз переехал на <b>388 89 371</b>. Он статичный, с квестами «Шахтёр» и «Охотник» и мини-играми «Ёлка», «Снежки» и «Подарок» — ПКМ по нему открывает праздничное меню.</p>
+        </details>
+        <details>
+          <summary>Что за сайдбар со статистикой?</summary>
+          <p>Справа на экране показывает ник, баланс, убийства, смерти, пинг и онлайн — удобно следить за прогрессом. Переключается командой <code class="mono">/sb</code>.</p>
+        </details>
+        <details>
+          <summary>Почему NPC не двигаются?</summary>
+          <p>Все NPC на сервере — статичные манекены: они не следят за игроком, не сдвигаются с места и неуязвимы. Так задумано, чтобы торговый ряд и новинки не разъезжались.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -1415,7 +1678,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   <div class="wrap footer__in">
     <span class="footer__brand">W1NESWORLD · ЗАХОДИ, ТУТ ТЕБЕ РАДЫ</span>
     <span class="mono">W1nesWorld.aternos.me:53389</span>
-    <span><a href="#rules">Правила</a> · <a href="donate.html">Покупки</a> · <a href="#top">Наверх ↑</a></span>
+    <span><a href="#rules">Правила</a> · <a href="#winter">Зимний мир</a> · <a href="donate.html">Покупки</a> · <a href="#top">Наверх ↑</a></span>
   </div>
 </footer>
 
@@ -2613,6 +2876,10 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     box.classList.toggle('is-off', state === 'off');
     txt.innerHTML = text;
   }
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+    show('', 'Статус сервера виден на опубликованном сайте');
+    return;
+  }
   function poll() {
     var ctl = null;
     try { ctl = new AbortController(); } catch (e) {}
@@ -2809,6 +3076,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       { key: 'start', label: 'Старт', re: /зайти|офлайн|версия|лиценз|подключ/i },
       { key: 'order', label: 'Порядок', re: /правил|читы|бан|мут|pvp|приватиз|оскорб/i },
       { key: 'money', label: 'Экономика', re: /деньги|руд|заработать|баланс/i },
+      { key: 'world', label: 'Мир', re: /winter|wonderland|печеньк|дед мороз|сайдбар|npc|статичн/i },
       { key: 'donate', label: 'Донат', re: /донат|ранг|услуг|разбан|размут/i }
     ];
     var faqCat = 'all';
@@ -2862,6 +3130,255 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     }
     if (faqSearch) faqSearch.addEventListener('input', applyFaq);
     applyFaq();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  function toast(msg) {
+    if (typeof window.__W1_toast === 'function') window.__W1_toast(msg);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copyText(text, done) {
+    var p = null;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { p = navigator.clipboard.writeText(text); } catch (e) { p = null; }
+    }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!el) return;
+    var text = el.getAttribute('data-copy') || '';
+    var old = el.textContent;
+    copyText(text, function (ok) {
+      toast(ok ? 'Скопировано: ' + text : 'Не удалось скопировать — выдели вручную: ' + text);
+      if (ok) {
+        el.textContent = 'Скопировано ✓';
+        window.setTimeout(function () { el.textContent = old; }, 1800);
+      }
+    });
+  });
+
+  /* ---------- снегопад ---------- */
+  var canvas = document.getElementById('snow-canvas');
+  var snowBtn = document.getElementById('snow-toggle');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var snowOn = true;
+  var flakes = [];
+  var snowW = 0, snowH = 0, snowDpr = 1, snowRaf = 0;
+
+  function snowResize() {
+    if (!ctx) return;
+    snowDpr = Math.min(2, window.devicePixelRatio || 1);
+    snowW = window.innerWidth;
+    snowH = window.innerHeight;
+    canvas.width = Math.round(snowW * snowDpr);
+    canvas.height = Math.round(snowH * snowDpr);
+    canvas.style.width = snowW + 'px';
+    canvas.style.height = snowH + 'px';
+    ctx.setTransform(snowDpr, 0, 0, snowDpr, 0, 0);
+  }
+  function snowSeed() {
+    flakes = [];
+    if (!snowW || !snowH) return;
+    var n = Math.max(26, Math.min(64, Math.round(snowW * snowH / 28000)));
+    for (var i = 0; i < n; i++) {
+      flakes.push({
+        x: Math.random() * snowW,
+        y: Math.random() * snowH,
+        r: 0.8 + Math.random() * 1.9,
+        s: 0.25 + Math.random() * 0.85,
+        drift: Math.random() * 1.6 - 0.8,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.35 + Math.random() * 0.55
+      });
+    }
+  }
+  function snowDraw(advance) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, snowW, snowH);
+    if (!snowOn) return;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      if (advance) {
+        f.y += f.s;
+        f.x += Math.sin(f.phase) * 0.35 + f.drift * 0.15;
+        f.phase += 0.015;
+        if (f.y > snowH + 4) { f.y = -4; f.x = Math.random() * snowW; }
+        if (f.x < -4) f.x = snowW + 4;
+        if (f.x > snowW + 4) f.x = -4;
+      }
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(235,248,255,' + f.alpha.toFixed(2) + ')';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  function snowLoop() {
+    snowRaf = 0;
+    if (!snowOn || !ctx) return;
+    snowDraw(true);
+    if (!reduceMotion) snowRaf = window.requestAnimationFrame(snowLoop);
+  }
+  function setSnow(on) {
+    snowOn = !!on;
+    if (snowBtn) {
+      snowBtn.setAttribute('aria-pressed', snowOn ? 'true' : 'false');
+      snowBtn.textContent = snowOn ? 'Снегопад: вкл' : 'Снегопад: выкл';
+    }
+    if (snowRaf) { window.cancelAnimationFrame(snowRaf); snowRaf = 0; }
+    if (snowOn) {
+      if (!flakes.length) snowSeed();
+      snowLoop();
+    } else if (ctx) {
+      ctx.clearRect(0, 0, snowW, snowH);
+    }
+  }
+  if (ctx) {
+    snowResize();
+    snowSeed();
+    setSnow(true);
+    if (snowBtn) snowBtn.addEventListener('click', function () { setSnow(!snowOn); });
+    window.addEventListener('resize', function () { snowResize(); snowSeed(); if (snowOn) snowDraw(false); });
+  }
+
+  /* ---------- карта приключений ---------- */
+  var SPOTS = {
+    spawn: {
+      title: 'Спавн', coords: 'x 275 · y 89 · z 305', cmd: '/spawn',
+      text: 'Сердце сервера и безопасная зона: тут отключены PvP, ТНТ, огонь и криперы. Отсюда рукой подать до торгового ряда.'
+    },
+    trade: {
+      title: 'Торговый ряд', coords: 'x 322 · y 84 · z 267', cmd: '/warp tradeholls',
+      text: '8 лавок с NPC-торговцами и 576 позициями: по 36 на покупку и 36 на скупку в каждой. ПКМ по лавочнику открывает меню.'
+    },
+    farm: {
+      title: 'Автошахта', coords: 'x 381 · y 84 · z 280', cmd: '/warp farmstone',
+      text: 'Копаешь руду и породу — через 10 секунд всё восстанавливается. Рядом Скупщик руды: добычу можно сразу обменять на деньги.'
+    },
+    jail: {
+      title: 'Тюрьма', coords: 'x 365 · y 84 · z 306', cmd: '/warp jail',
+      text: 'Место для нарушителей правил. Обычному игроку тут делать нечего — заходи лучше на торговый ряд или на автошахту.'
+    },
+    ded: {
+      title: 'Дед Мороз', coords: 'x 388 · y 89 · z 371', cmd: '/tp 388 89 371',
+      text: 'Праздничный NPC с квестами «Шахтёр» и «Охотник» и мини-играми «Ёлка», «Снежки» и «Подарок». Теперь статичный и стоит на новом месте.'
+    },
+    cookies: {
+      title: 'Печенькин', coords: 'x 393 · y 90 · z 364', cmd: '/tp 393 90 364',
+      text: 'Новый NPC-пекарь: продаёт печенье дорого, скупает средне, даёт квесты и встречает новогодним меню. Скин — сама печенька.'
+    },
+    winter: {
+      title: 'Winter Wonderland', coords: 'x -39202 · y 64–171 · z 653', cmd: '/tp -39202 70 653',
+      text: 'Огромная зимняя локация в снежной тайге, примерно в 39,5 тыс. блоках от спавна: 256×158 блоков, 154 164 блока и 176 блок-энтити.'
+    }
+  };
+  var mapTitle = document.getElementById('map-title');
+  var mapText = document.getElementById('map-text');
+  var mapCoords = document.getElementById('map-coords');
+  var mapCmd = document.getElementById('map-cmd');
+  var mapCopy = document.getElementById('map-copy');
+  var spotButtons = Array.prototype.slice.call(document.querySelectorAll('[data-spot]'));
+  var currentSpot = '';
+
+  function selectSpot(key) {
+    var spot = SPOTS[key];
+    if (!spot) return;
+    currentSpot = key;
+    if (mapTitle) mapTitle.textContent = spot.title;
+    if (mapText) mapText.textContent = spot.text;
+    if (mapCoords) mapCoords.textContent = spot.coords;
+    if (mapCmd) mapCmd.textContent = spot.cmd;
+    if (mapCopy) {
+      mapCopy.setAttribute('data-copy', spot.cmd);
+      mapCopy.textContent = 'Скопировать команду';
+    }
+    spotButtons.forEach(function (btn) {
+      var active = btn.getAttribute('data-spot') === key;
+      btn.classList.toggle('is-active', active);
+      if (btn.classList.contains('map-pin')) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      else btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  spotButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { selectSpot(btn.getAttribute('data-spot')); });
+  });
+  if (spotButtons.length) selectSpot('spawn');
+
+  /* ---------- рулетка приключений ---------- */
+  var IDEAS = [
+    { t: 'Проверь торговый ряд: может, чего-то не хватает?', c: '/warp tradeholls' },
+    { t: 'Съезди на автошахту за рудой и сдай добычу скупщику.', c: '/warp farmstone' },
+    { t: 'Загляни в Winter Wonderland — там сейчас самая зимняя атмосфера.', c: '/tp -39202 70 653' },
+    { t: 'Попроси у Деда Мороза квест и сыграй в «Снежки».', c: '/tp 388 89 371' },
+    { t: 'Купи печеньку у Печенькина и поддержи пекаря.', c: '/tp 393 90 364' },
+    { t: 'Проверь свой баланс и загляни в /kit, если у тебя есть ранг.', c: '/balance' },
+    { t: 'Проверь сайдбар со статистикой: /sb.', c: '/sb' },
+    { t: 'Собери клан до 8 человек и позови друзей.', c: '/spawn' },
+    { t: 'Продай лишние ресурсы на торговом ряду.', c: '/warp tradeholls' }
+  ];
+  var rouletteBtn = document.getElementById('roulette-btn');
+  var rouletteResult = document.getElementById('roulette-result');
+  var rouletteCmd = document.getElementById('roulette-cmd');
+  var rouletteCopy = document.getElementById('roulette-copy');
+  var lastIdea = -1;
+  if (rouletteBtn && rouletteResult && rouletteCmd) {
+    rouletteBtn.addEventListener('click', function () {
+      var idx;
+      do { idx = Math.floor(Math.random() * IDEAS.length); } while (IDEAS.length > 1 && idx === lastIdea);
+      lastIdea = idx;
+      var idea = IDEAS[idx];
+      rouletteResult.textContent = idea.t;
+      rouletteResult.className = 'roulette-result is-rolled';
+      rouletteCmd.textContent = idea.c;
+      if (rouletteCopy) rouletteCopy.setAttribute('data-copy', idea.c);
+      toast('Идея: ' + idea.t);
+    });
+  }
+
+  /* ---------- печенька ---------- */
+  var cookieBtn = document.getElementById('cookie-btn');
+  var cookieCount = document.getElementById('cookie-count');
+  var cookieNote = document.getElementById('cookie-note');
+  var cookies = 0;
+  var COOKIE_NOTES = [
+    'Печенькин доволен!',
+    'Ещё одна — и точно хватит.',
+    'Печенье хрустит, настроение растёт.',
+    'Печенькин шепчет: «ещё одну».',
+    'Кажется, печеньки никогда не кончатся.'
+  ];
+  if (cookieBtn) {
+    cookieBtn.addEventListener('click', function () {
+      cookies += 1;
+      if (cookieCount) cookieCount.textContent = String(cookies);
+      if (cookieNote) cookieNote.textContent = COOKIE_NOTES[(cookies - 1) % COOKIE_NOTES.length];
+      cookieBtn.classList.add('is-pop');
+      window.setTimeout(function () { cookieBtn.classList.remove('is-pop'); }, 180);
+      if (cookies === 5 || cookies === 10) toast('Печенькин доволен: печенек испечено — ' + cookies + '!');
+    });
   }
 })();
 </script>
