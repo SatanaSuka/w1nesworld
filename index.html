@@ -538,6 +538,11 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 .roulette-result.is-rolled{color:#fff}
 @media (max-width:560px){.map-info,.roulette{padding:16px}.map-pin{width:23px;height:23px;font-size:.58rem;border-width:1.5px}.map-far-btn{font-size:.72rem;padding:7px 10px}}
 @media (min-width:1241px){.nav{gap:0}.nav a{padding:9px 8px;font-size:.84rem}}
+.map-svg__label{fill:#cfe8ff;font-size:12px;font-family:var(--mono);pointer-events:none}
+.map-svg__mine{cursor:pointer}
+.map-svg__mine.is-active{fill:rgba(255,196,61,.34)}
+.map-pin--mine{border-color:rgba(255,196,61,.8);background:rgba(255,196,61,.14);color:#ffe08a}
+.map-pin--mine.is-active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00}
 </style>
 </head>
 <body>
@@ -1551,35 +1556,34 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <defs><clipPath id="map-clip"><rect x="56" y="24" width="648" height="612"/></clipPath></defs>
           <rect x="56" y="24" width="648" height="612" fill="#0d1b2e"/>
           <g>
-          <line x1="56.0" y1="24" x2="56.0" y2="636" stroke="rgba(143,220,255,.5))" stroke-width="1.5"/>
-          <line x1="128.0" y1="24" x2="128.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="200.0" y1="24" x2="200.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="272.0" y1="24" x2="272.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="344.0" y1="24" x2="344.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="416.0" y1="24" x2="416.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="488.0" y1="24" x2="488.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="560.0" y1="24" x2="560.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="632.0" y1="24" x2="632.0" y2="636" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="704.0" y1="24" x2="704.0" y2="636" stroke="rgba(143,220,255,.5))" stroke-width="1.5"/>
-          <line x1="56" y1="24.0" x2="704" y2="24.0" stroke="rgba(143,220,255,.5))" stroke-width="1.5"/>
-          <line x1="56" y1="96.0" x2="704" y2="96.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="56" y1="168.0" x2="704" y2="168.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="56" y1="240.0" x2="704" y2="240.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="56" y1="312.0" x2="704" y2="312.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="56" y1="384.0" x2="704" y2="384.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="56" y1="456.0" x2="704" y2="456.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="56" y1="528.0" x2="704" y2="528.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
-          <line x1="56" y1="600.0" x2="704" y2="600.0" stroke="rgba(143,220,255,.12))" stroke-width="1"/>
+          <line x1="56.0" y1="24" x2="56.0" y2="636" stroke="rgba(143,220,255,.5)" stroke-width="1.5"/>
+          <line x1="128.0" y1="24" x2="128.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="200.0" y1="24" x2="200.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="272.0" y1="24" x2="272.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="344.0" y1="24" x2="344.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="416.0" y1="24" x2="416.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="488.0" y1="24" x2="488.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="560.0" y1="24" x2="560.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="632.0" y1="24" x2="632.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="704.0" y1="24" x2="704.0" y2="636" stroke="rgba(143,220,255,.5)" stroke-width="1.5"/>
+          <line x1="56" y1="24.0" x2="704" y2="24.0" stroke="rgba(143,220,255,.5)" stroke-width="1.5"/>
+          <line x1="56" y1="96.0" x2="704" y2="96.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="56" y1="168.0" x2="704" y2="168.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="56" y1="240.0" x2="704" y2="240.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="56" y1="312.0" x2="704" y2="312.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="56" y1="384.0" x2="704" y2="384.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="56" y1="456.0" x2="704" y2="456.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="56" y1="528.0" x2="704" y2="528.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
+          <line x1="56" y1="600.0" x2="704" y2="600.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
           </g>
           <g clip-path="url(#map-clip)">
-                      <g clip-path="url(#map-clip)">
             <circle class="map-svg__ring" cx="184.0" cy="295.6" r="90"/>
             <circle class="map-svg__ring" cx="184.0" cy="295.6" r="180"/>
           </g>
-          </g>
           <g>
-            <rect class="map-svg__mine" x="588.8" y="142.8" width="43.2" height="43.2"/>
-            <text x="610.4" y="168.4" text-anchor="middle" fill="#ffd54f" font-size="11">яма</text>
+            <rect class="map-svg__mine" data-spot="mine" x="588.8" y="142.8" width="43.2" height="43.2"><title>Яма MineRegen: X 388–400, Z 263–275, Y 69–83</title></rect>
+            <text class="map-svg__label" x="584" y="162" text-anchor="end">яма MineRegen</text>
+            <text class="map-svg__label" x="495" y="532" text-anchor="end">newyear2027</text>
           </g>
           <g>
         <text x="56.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">240</text>
@@ -1612,6 +1616,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <button class="map-pin" type="button" data-spot="trade" style="left:49.04%;top:23.63%" aria-label="Торговый ряд" title="Торговый ряд (322.5, 84, 268.0)">Тр</button>
             <button class="map-pin" type="button" data-spot="farm" style="left:78.37%;top:30.13%" aria-label="Автошахта" title="Автошахта (381.2, 84, 280.2)">Шх</button>
             <button class="map-pin" type="button" data-spot="jail" style="left:70.53%;top:44.03%" aria-label="Тюрьма" title="Тюрьма (365.5, 84, 306.5)">Тю</button>
+            <button class="map-pin map-pin--mine" type="button" data-spot="mine" style="left:84.78%;top:24.18%" aria-label="Яма MineRegen" title="Яма MineRegen (394, 69–83, 269)">ЯМ</button>
             <button class="map-pin" type="button" data-spot="newyear" style="left:72.90%;top:77.61%" aria-label="Новый год 2027" title="Новый год 2027 (370.2, 85, 369.9)">НГ</button>
             <button class="map-pin" type="button" data-spot="ded" style="left:82.03%;top:78.44%" aria-label="Дед Мороз" title="Дед Мороз (388.5, 89, 371.5)">ДМ</button>
             <button class="map-pin" type="button" data-spot="cookies" style="left:84.53%;top:74.74%" aria-label="Печенькин" title="Печенькин (393.5, 90, 364.5)">ПК</button>
@@ -1622,6 +1627,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <button type="button" data-spot="trade">Торговый ряд</button>
             <button type="button" data-spot="farm">Автошахта</button>
             <button type="button" data-spot="jail">Тюрьма</button>
+            <button type="button" data-spot="mine">Яма MineRegen</button>
             <button type="button" data-spot="newyear">Новый год 2027</button>
             <button type="button" data-spot="ded">Дед Мороз</button>
             <button type="button" data-spot="cookies">Печенькин</button>
@@ -3344,6 +3350,10 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     farm: {
       title: 'Автошахта', coords: 'x 381.2 · y 84 · z 280.2', cmd: '/warp farmstone',
       text: 'Варп /warp farmstone (381.18, 280.24) — 109 блоков от спавна. Сама яма MineRegen выделена на карте: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Руда возвращается через 10 секунд.'
+    },
+    mine: {
+      title: 'Яма MineRegen', coords: 'x 394.5 · y 69–83 · z 269.5', cmd: '/tp 394.5 84 269.5',
+      text: 'Яма MineRegen: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Порода заполняется после выработки, руды возвращаются через 10 секунд. Точка вылета наверх из скрипта — 394.5, 84, 269.5.'
     },
     jail: {
       title: 'Тюрьма', coords: 'x 365.5 · y 84 · z 306.5', cmd: '/warp jail',
