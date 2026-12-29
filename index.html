@@ -104,8 +104,13 @@ p:last-child{margin-bottom:0}
 
 /* полоса прокрутки и кнопка «наверх» */
 .scroll-progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:120;pointer-events:none;background:linear-gradient(90deg,var(--gold),var(--gold2) 55%,var(--aqua));transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 12px rgba(255,211,77,.65)}
-.to-top{position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;font:400 16px/1 var(--pixel);color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border:0;border-radius:12px;box-shadow:0 10px 26px -10px rgba(255,196,61,.8);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:70;display:inline-flex;align-items:center;gap:8px;padding:11px 16px 11px 14px;cursor:pointer;font:700 .86rem/1 var(--font);color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border:0;border-radius:999px;box-shadow:0 12px 28px -10px rgba(255,196,61,.85);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .22s ease,transform .22s ease,visibility .22s,box-shadow .22s}
+.to-top:hover{box-shadow:0 16px 34px -10px rgba(255,196,61,.95);transform:translateY(-2px)}
+.to-top:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top.show:hover{transform:translateY(-2px)}
+.to-top__arrow{font:400 16px/1 var(--pixel)}
+@media (max-width:560px){.to-top{right:12px;bottom:12px;padding:10px 14px 10px 12px;font-size:.8rem}}
 
 /* шапка */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(10,12,19,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
@@ -423,7 +428,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 /* --- Winter Wonderland --- */
 .nav a.nav__winter{color:#9fe8ff}
 .nav a.nav__winter.is-active{color:#fff;background:rgba(90,224,224,.14)}
-.snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+.snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;display:block}
 .section--winter{position:relative;overflow:hidden}
 .section--winter::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(650px 320px at 85% 10%,rgba(90,224,224,.16),transparent 65%),radial-gradient(520px 300px at 5% 90%,rgba(160,124,255,.13),transparent 65%)}
 .winter-layout{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:stretch}
@@ -1733,7 +1738,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 })();
 </script>
 
-<button class="to-top" type="button" aria-label="Наверх">↑</button>
+<button class="to-top" id="to-top" type="button" aria-label="Вернуться наверх" title="Наверх"><span class="to-top__arrow" aria-hidden="true">↑</span><span>Наверх</span></button>
 
 <script>
 (function () {
@@ -1749,7 +1754,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     var max = Math.max(1, root.scrollHeight - window.innerHeight);
     if (bar) bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
     if (header) header.classList.toggle('is-stuck', y > 8);
-    if (top) top.classList.toggle('show', y > 520);
+    if (top) top.classList.toggle('show', y > 300);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
@@ -2226,7 +2231,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
   var snowOn = true;
   var flakes = [];
-  var snowW = 0, snowH = 0, snowDpr = 1, snowRaf = 0;
+  var snowW = 0, snowH = 0, snowDpr = 1, snowRaf = 0, snowLast = 0;
 
   function snowResize() {
     if (!ctx) return;
@@ -2242,43 +2247,58 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   function snowSeed() {
     flakes = [];
     if (!snowW || !snowH) return;
-    var n = Math.max(26, Math.min(64, Math.round(snowW * snowH / 28000)));
-    for (var i = 0; i < n; i++) {
+    var target = Math.max(90, Math.min(240, Math.round(snowW * snowH / 7000)));
+    for (var i = 0; i < target; i++) {
+      var depth = Math.random();
+      var big = depth > 0.86;
       flakes.push({
-        x: Math.random() * snowW,
+        x: Math.random() * (snowW + 40) - 20,
         y: Math.random() * snowH,
-        r: 0.8 + Math.random() * 1.9,
-        s: 0.25 + Math.random() * 0.85,
-        drift: Math.random() * 1.6 - 0.8,
+        r: big ? 2.4 + Math.random() * 1.8 : 0.9 + depth * 1.6,
+        s: big ? 0.7 + Math.random() * 0.65 : 0.22 + depth * 0.5,
+        drift: (Math.random() - 0.5) * 0.5,
+        sway: 0.25 + Math.random() * 0.55,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.35 + Math.random() * 0.55
+        alpha: big ? 0.5 + Math.random() * 0.35 : 0.35 + Math.random() * 0.5,
+        big: big
       });
     }
   }
-  function snowDraw(advance) {
+  function drawFlake(f) {
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(240,250,255,' + f.alpha.toFixed(2) + ')';
+    if (f.big) {
+      ctx.shadowColor = 'rgba(190,230,255,.85)';
+      ctx.shadowBlur = 6;
+    }
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+    if (f.big) ctx.shadowBlur = 0;
+  }
+  function snowDraw(step, advance) {
     if (!ctx) return;
     ctx.clearRect(0, 0, snowW, snowH);
     if (!snowOn) return;
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       if (advance) {
-        f.y += f.s;
-        f.x += Math.sin(f.phase) * 0.35 + f.drift * 0.15;
-        f.phase += 0.015;
-        if (f.y > snowH + 4) { f.y = -4; f.x = Math.random() * snowW; }
-        if (f.x < -4) f.x = snowW + 4;
-        if (f.x > snowW + 4) f.x = -4;
+        var dt = Math.min(2.5, step || 1);
+        f.y += f.s * dt;
+        f.x += (Math.sin(f.phase) * f.sway + f.drift) * dt;
+        f.phase += 0.012 * dt;
+        if (f.y > snowH + 6) { f.y = -6; f.x = Math.random() * snowW; }
+        if (f.x < -12) f.x = snowW + 10;
+        else if (f.x > snowW + 12) f.x = -10;
       }
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(235,248,255,' + f.alpha.toFixed(2) + ')';
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
+      drawFlake(f);
     }
   }
-  function snowLoop() {
+  function snowLoop(now) {
     snowRaf = 0;
     if (!snowOn || !ctx) return;
-    snowDraw(true);
+    var step = snowLast ? (now - snowLast) / 16.7 : 1;
+    snowLast = now;
+    snowDraw(step, true);
     if (!reduceMotion) snowRaf = window.requestAnimationFrame(snowLoop);
   }
   function setSnow(on) {
@@ -2290,7 +2310,9 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     if (snowRaf) { window.cancelAnimationFrame(snowRaf); snowRaf = 0; }
     if (snowOn) {
       if (!flakes.length) snowSeed();
-      snowLoop();
+      snowLast = 0;
+      if (reduceMotion) snowDraw(1, false);
+      else snowRaf = window.requestAnimationFrame(snowLoop);
     } else if (ctx) {
       ctx.clearRect(0, 0, snowW, snowH);
     }
@@ -2300,7 +2322,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     snowSeed();
     setSnow(true);
     if (snowBtn) snowBtn.addEventListener('click', function () { setSnow(!snowOn); });
-    window.addEventListener('resize', function () { snowResize(); snowSeed(); if (snowOn) snowDraw(false); });
+    window.addEventListener('resize', function () { snowResize(); snowSeed(); snowDraw(1, false); });
   }
 
   /* ---------- карта приключений ---------- */
