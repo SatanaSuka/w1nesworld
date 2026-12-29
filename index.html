@@ -527,15 +527,14 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       <span class="brand__name">W1NESWORLD</span>
     </a>
     <nav class="nav" aria-label="Разделы страницы">
+      <a href="#news">Что нового</a>
+      <a href="#winter" class="nav__winter">Зимний мир</a>
       <a href="#server">О сервере</a>
       <a href="#rules" class="nav__rules">Правила</a>
       <a href="#connect">Как зайти</a>
-      
-      <a href="#winter" class="nav__winter">Зимний мир</a>
       <a href="#donate" class="nav__donate">Донат</a>
       <a href="donate.html" class="nav__buy">Покупки</a>
       <a href="#services" class="nav__svc">Услуги</a>
-      <a href="#news">Что нового</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn--primary btn--sm" href="#connect">Подключиться</a>
@@ -1769,15 +1768,18 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (el) map.push({ a: a, el: el });
   });
-  if ('IntersectionObserver' in window && map.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        map.forEach(function (m) { m.a.classList.toggle('is-active', m.el === en.target); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    map.forEach(function (m) { spy.observe(m.el); });
+  function updateSpy() {
+    var line = window.innerHeight * 0.47;
+    var current = null;
+    for (var i = 0; i < map.length; i++) {
+      var r = map[i].el.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { current = map[i]; break; }
+    }
+    map.forEach(function (m) { m.a.classList.toggle('is-active', m === current); });
   }
+  window.addEventListener('scroll', updateSpy, { passive: true });
+  window.addEventListener('resize', updateSpy);
+  updateSpy();
 
   if (!reduce && 'IntersectionObserver' in window) {
     var sel = '.section .section__head, .rank, .svc, .feature, .step, .why li, .rules-card, .rules__banner, .warp, .shop, .tabs, .gallery .shot, .callout';
