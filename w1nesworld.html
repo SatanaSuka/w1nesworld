@@ -104,8 +104,13 @@ p:last-child{margin-bottom:0}
 
 /* полоса прокрутки и кнопка «наверх» */
 .scroll-progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:120;pointer-events:none;background:linear-gradient(90deg,var(--gold),var(--gold2) 55%,var(--aqua));transform:scaleX(0);transform-origin:0 50%;box-shadow:0 0 12px rgba(255,211,77,.65)}
-.to-top{position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;font:400 16px/1 var(--pixel);color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border:0;border-radius:12px;box-shadow:0 10px 26px -10px rgba(255,196,61,.8);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:70;display:inline-flex;align-items:center;gap:8px;padding:11px 16px 11px 14px;cursor:pointer;font:700 .86rem/1 var(--font);color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border:0;border-radius:999px;box-shadow:0 12px 28px -10px rgba(255,196,61,.85);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .22s ease,transform .22s ease,visibility .22s,box-shadow .22s}
+.to-top:hover{box-shadow:0 16px 34px -10px rgba(255,196,61,.95);transform:translateY(-2px)}
+.to-top:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top.show:hover{transform:translateY(-2px)}
+.to-top__arrow{font:400 16px/1 var(--pixel)}
+@media (max-width:560px){.to-top{right:12px;bottom:12px;padding:10px 14px 10px 12px;font-size:.8rem}}
 
 /* шапка */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(10,12,19,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .25s ease}
@@ -121,12 +126,9 @@ p:last-child{margin-bottom:0}
 .nav a:hover{color:#fff;background:rgba(255,255,255,.06);text-decoration:none}
 .nav a.nav__rules,.nav a.nav__donate{color:var(--gold)}
 .nav a.nav__svc{color:#c9b6ff}
-.nav a.nav__buy{color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));font-weight:700;box-shadow:0 10px 26px -10px rgba(255,196,61,.7);padding:9px 14px}
-.nav a.nav__buy:hover{color:#241a00;box-shadow:0 14px 30px -10px rgba(255,196,61,.9)}
-.nav a.is-active{color:#fff;background:rgba(255,255,255,.08)}
+.nav a.is-active{color:#fff;background:rgba(255,255,255,.12)}
 .nav a.nav__rules.is-active,.nav a.nav__donate.is-active{color:var(--gold);background:rgba(255,211,77,.1)}
 .nav a.nav__svc.is-active{color:#c9b6ff;background:rgba(160,124,255,.14)}
-.nav a.nav__buy.is-active{color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2))}
 @media (max-width:1240px){
   .site-header__in{gap:8px 12px;flex-wrap:wrap}
   .nav{order:4;flex:1 0 100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 8px;scrollbar-width:none}
@@ -264,35 +266,6 @@ h1{margin:0 0 14px;font:700 clamp(40px,7vw,84px)/1.02 var(--font);letter-spacing
 .rules-card--no li::before{content:"✕";background:rgba(217,72,59,.22);color:#ff9c8f}
 
 /* торговый ряд */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 16px}
-.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:#cfd6e3;font:600 .88rem/1 var(--font);cursor:pointer;transition:.15s}
-.tab:hover{background:rgba(255,255,255,.09);color:#fff}
-.tab[aria-selected="true"]{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;border-color:transparent}
-.tab .ico{display:inline-grid;place-items:center;width:20px;height:20px;color:var(--gold);flex:0 0 auto}
-.tab[aria-selected="true"] .ico{color:#241a00}
-.panel{position:relative;background:linear-gradient(165deg,#1a2135 0%,#111622 60%,#0d111b 100%);border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 12px 28px -18px #000;padding:22px}
-.shop{margin-top:4px}
-@media (max-width:560px){.panel{padding:16px 13px}}
-.shop__head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.shop__title{margin:0;font:700 clamp(20px,2.4vw,30px)/1.15 var(--font);color:#fff}
-.shop__lore{margin:8px 0 0;color:var(--gold);font-size:1rem}
-.shop__badge{font:600 .78rem/1.2 var(--font);color:#8dff8d;background:rgba(103,224,103,.1);border:1px solid rgba(103,224,103,.3);border-radius:999px;padding:8px 12px;white-space:nowrap}
-.shop__cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media (max-width:820px){.shop__cols{grid-template-columns:1fr}}
-.shop__colhead{display:flex;align-items:center;gap:9px;margin:0 0 12px;font:600 .98rem/1.2 var(--font);color:#fff}
-.shop__colhead::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--green);box-shadow:0 0 10px rgba(103,224,103,.6);transform:rotate(45deg);flex:0 0 auto}
-.shop__col--sell .shop__colhead::before{background:var(--gold);box-shadow:0 0 10px rgba(255,211,77,.6)}
-.offers{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.offers li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
-.offers li::before{content:"";flex:0 0 auto;width:10px;height:10px;border-radius:3px;background:var(--green);transform:rotate(45deg);box-shadow:0 0 8px rgba(103,224,103,.5)}
-.shop__col--sell .offers li::before{background:var(--gold);box-shadow:0 0 8px rgba(255,211,77,.5)}
-.offer__name{flex:1;min-width:0;font-weight:600;font-size:.95rem;color:#e8ecf4}
-.offer__name em{font-style:normal;color:var(--muted);font-family:var(--mono);font-size:.82em;margin-left:6px}
-.offer__price{font:700 .95rem/1 var(--mono);white-space:nowrap}
-.shop__col--buy .offer__price{color:var(--green)}
-.shop__col--sell .offer__price{color:var(--gold)}
-.shop__hint{margin:16px 0 0;color:var(--muted);font-size:.88rem}
-
 /* донат-ранги */
 .ranks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 @media (max-width:1100px){.ranks{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -395,27 +368,15 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 .addr,.stats li,.callout,.tab,.faq details,.chips li{-webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1)}
 /* интерактив: правила-квиз, поиск по рынку и FAQ */
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.market-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
-.market-search{position:relative;flex:1 1 260px;min-width:0}
-.market-search input,.faq-search input{width:100%;padding:12px 44px 12px 40px;border-radius:999px;border:1px solid var(--line);background:rgba(10,13,22,.72);color:var(--ink);font:500 .96rem/1.2 var(--font);outline:none;transition:border-color .18s,box-shadow .18s}
-.market-search input::placeholder,.faq-search input::placeholder{color:#8c98ad}
-.market-search input:focus,.faq-search input:focus{border-color:rgba(255,211,77,.65);box-shadow:0 0 0 3px rgba(255,211,77,.14)}
-.market-search::before,.faq-search::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-54%) scaleX(-1);font-size:1.35rem;line-height:1;color:var(--gold);pointer-events:none}
-.market-search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);font:600 11px/1 var(--mono);pointer-events:none}
-.market-filters,.faq-chips{display:flex;flex-wrap:wrap;gap:7px}
-.market-chip,.faq-chip{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd7e6;border-radius:999px;padding:8px 12px;font:600 .82rem/1 var(--font);cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}
-.market-chip:hover,.faq-chip:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateY(-1px)}
-.market-chip[aria-pressed="true"],.faq-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;border-color:transparent}
-.market-count,.faq-count{font:600 .8rem/1.2 var(--font);color:var(--muted);margin-left:auto;white-space:nowrap}
-.shop__head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.shop__copy{appearance:none;border:1px solid rgba(255,211,77,.38);background:rgba(255,211,77,.08);color:var(--gold);border-radius:999px;padding:8px 12px;font:700 .78rem/1 var(--font);cursor:pointer;transition:background .18s,transform .18s}
-.shop__copy:hover{background:rgba(255,211,77,.16);transform:translateY(-1px)}
-.offers .offer{cursor:copy;border-radius:10px;transition:background .15s,transform .15s}
-.offers .offer:hover{background:rgba(255,255,255,.06);transform:translateX(2px)}
-.offers .offer:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.offer__shop{display:inline-block;margin-left:6px;color:var(--muted);font-size:.73rem;font-weight:600}
-.shop__empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:.94rem;border:1px dashed var(--line);border-radius:14px}
-.shop__results-note{margin:0 0 12px;color:var(--muted);font-size:.86rem}
+.faq-search input{width:100%;padding:12px 44px 12px 40px;border-radius:999px;border:1px solid var(--line);background:rgba(10,13,22,.72);color:var(--ink);font:500 .96rem/1.2 var(--font);outline:none;transition:border-color .18s,box-shadow .18s}
+.faq-search input::placeholder{color:#8c98ad}
+.faq-search input:focus{border-color:rgba(255,211,77,.65);box-shadow:0 0 0 3px rgba(255,211,77,.14)}
+.faq-search::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-54%) scaleX(-1);font-size:1.35rem;line-height:1;color:var(--gold);pointer-events:none}
+.faq-chips{display:flex;flex-wrap:wrap;gap:7px}
+.faq-chip{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd7e6;border-radius:999px;padding:8px 12px;font:600 .82rem/1 var(--font);cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.faq-chip:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateY(-1px)}
+.faq-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;border-color:transparent}
+.faq-count{font:600 .8rem/1.2 var(--font);color:var(--muted);margin-left:auto;white-space:nowrap}
 
 .rules-quiz{margin:26px 0 0;padding:22px;border-radius:18px;border:1px solid rgba(255,211,77,.28);background:linear-gradient(155deg,rgba(28,35,57,.94),rgba(13,17,29,.96));box-shadow:0 18px 44px rgba(0,0,0,.22)}
 .rq__top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
@@ -455,12 +416,95 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 .site-toast{position:fixed;right:18px;bottom:20px;z-index:80;max-width:min(360px,calc(100vw - 36px));padding:12px 15px;border-radius:14px;border:1px solid rgba(255,211,77,.38);background:rgba(13,17,29,.96);color:var(--ink);font:600 .88rem/1.35 var(--font);box-shadow:0 16px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
 .site-toast.is-show{opacity:1;transform:none}
 @media (max-width:640px){
+  .nav{flex-wrap:wrap;overflow-x:visible;justify-content:center;gap:2px 4px}
+  .nav a{padding:7px 9px;font-size:.9rem}
   .market-tools,.faq-tools{align-items:stretch}
   .market-count,.faq-count{margin-left:0;width:100%}
   .shop__head-actions{justify-content:flex-start}
   .rules-quiz{padding:17px 14px}
   .rq__top h3{font-size:1.18rem}
 }
+
+/* --- Winter Wonderland --- */
+.nav a.nav__winter{color:#9fe8ff}
+.nav a.nav__winter.is-active{color:#fff;background:rgba(90,224,224,.14)}
+.snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.section--winter{position:relative;overflow:hidden}
+.section--winter::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(650px 320px at 85% 10%,rgba(90,224,224,.16),transparent 65%),radial-gradient(520px 300px at 5% 90%,rgba(160,124,255,.13),transparent 65%)}
+.winter-layout{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:stretch}
+@media (max-width:880px){.winter-layout{grid-template-columns:1fr}}
+.winter-side{display:grid;gap:18px;align-content:start}
+.winter-card{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:18px;background:linear-gradient(165deg,#1a2438 0%,#111827 58%,#0c111c 100%);border:1px solid rgba(143,220,255,.24);box-shadow:0 16px 36px -22px #000}
+.winter-card h3{margin:0;font-size:1.32rem}
+.winter-card p{margin:0;color:#c6d0e0;font-size:.98rem}
+.winter-kicker{display:inline-block;align-self:flex-start;font:700 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#05161c;background:linear-gradient(135deg,var(--aqua),#a8f0ff);border-radius:999px;padding:5px 12px}
+.winter-art{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0d1626}
+.winter-art svg{display:block;width:100%;height:auto}
+.winter-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.winter-facts li{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.winter-facts strong{display:block;font:700 1.1rem/1.2 var(--font);color:#fff}
+.winter-facts span{display:block;margin-top:2px;font-size:.78rem;color:var(--muted)}
+.winter-tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(90,224,224,.08);border:1px solid rgba(90,224,224,.28)}
+.winter-tp code{font:700 1rem/1.2 var(--mono);color:#fff;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 10px;white-space:nowrap}
+.winter-tp .btn{margin-left:auto}
+.winter-note{font-size:.88rem!important;color:var(--muted)!important}
+.cookie-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cookie-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:12px;border:1px solid rgba(255,211,77,.5);background:rgba(255,211,77,.12);color:#fff;font:600 .95rem/1 var(--font);cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.cookie-btn:hover{background:rgba(255,211,77,.2);box-shadow:0 10px 22px -12px rgba(255,196,61,.8)}
+.cookie-btn:active{transform:scale(.97)}
+.cookie-btn.is-pop{transform:scale(1.06);background:rgba(255,211,77,.28)}
+.cookie-btn svg{flex:0 0 auto}
+.cookie-count{font:600 .9rem/1.2 var(--font);color:var(--muted)}
+.cookie-count strong{color:var(--gold);font-size:1.05rem}
+
+/* --- карта приключений --- */
+.map-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+@media (max-width:900px){.map-layout{grid-template-columns:1fr}}
+.map-layout>*,.winter-layout>*{min-width:0}
+.map-info,.roulette,.map-board{min-width:0}
+.map-cmd-row code{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* --- точная карта спавна --- */
+.map-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+@media (max-width:900px){.map-layout{grid-template-columns:1fr}}
+.map-layout>*,.winter-layout>*{min-width:0}
+.map-info,.roulette,.map-board{min-width:0}
+.map-cmd-row code{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.map-board{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(143,220,255,.22);background:#0b1424;box-shadow:0 14px 32px -20px #000;line-height:0}
+.map-svg{display:block;width:100%;height:auto;font-family:var(--mono)}
+.map-svg__mine{fill:rgba(255,196,61,.16);stroke:rgba(255,196,61,.8);stroke-width:1.6;stroke-dasharray:4 3}
+.map-svg__ring{fill:none;stroke:rgba(143,220,255,.2);stroke-width:1.2;stroke-dasharray:5 5}
+.map-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:#162238;color:#fff;font:700 .68rem/1 var(--font);cursor:pointer;box-shadow:0 6px 16px -6px #000;transition:transform .15s,border-color .15s,background .15s;line-height:1}
+.map-pin:hover,.map-pin:focus-visible{transform:translate(-50%,-50%) scale(1.15);border-color:var(--gold);z-index:5}
+.map-pin.is-active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00;border-color:#fff;z-index:4}
+.map-offmap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+.map-far-btn{padding:8px 12px;border-radius:999px;border:1px dashed rgba(90,224,224,.55);background:rgba(90,224,224,.08);color:#9fe8ff;font:600 .78rem/1.25 var(--font);cursor:pointer;text-align:left;transition:background .15s,border-color .15s,color .15s}
+.map-far-btn:hover{border-color:rgba(90,224,224,.9);background:rgba(90,224,224,.16)}
+.map-far-btn.is-active{background:linear-gradient(135deg,var(--aqua),#b5f3ff);color:#06222a;border-style:solid;border-color:transparent}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.map-legend button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#dbe6f5;font:600 .78rem/1.2 var(--font);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.map-legend button:hover{border-color:rgba(143,220,255,.5);background:rgba(90,224,224,.1)}
+.map-legend button.is-active{color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent}
+.map-side{display:grid;gap:18px;align-content:start}
+.map-info{padding:22px;border-radius:18px;background:linear-gradient(165deg,#1a2135 0%,#111622 60%,#0d111b 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px -18px #000;display:flex;flex-direction:column;gap:10px}
+.map-info h3{margin:0;font-size:1.22rem}
+.map-info p{margin:0;color:#b9c3d4;font-size:.95rem}
+.map-coords{font:600 .82rem/1.3 var(--mono)!important;color:var(--aqua)!important}
+.map-cmd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
+.map-cmd-row code{font:700 .9rem/1.2 var(--mono);color:#241a00;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:9px;padding:7px 10px;white-space:nowrap}
+.roulette{padding:22px;border-radius:18px;background:linear-gradient(165deg,#1a2135 0%,#111622 60%,#0d111b 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px -18px #000;display:flex;flex-direction:column;gap:10px}
+.roulette h3{margin:0;font-size:1.18rem}
+.roulette p{margin:0;color:#b9c3d4;font-size:.95rem}
+.roulette-result{min-height:2.6em}
+.roulette-result.is-rolled{color:#fff}
+@media (max-width:560px){.map-info,.roulette{padding:16px}.map-pin{width:23px;height:23px;font-size:.58rem;border-width:1.5px}.map-far-btn{font-size:.72rem;padding:7px 10px}}
+@media (min-width:1241px){.nav{gap:0}.nav a{padding:9px 8px;font-size:.84rem}}
+.map-svg__label{fill:#cfe8ff;font-size:12px;font-family:var(--mono);pointer-events:none}
+.map-svg__mine{cursor:pointer}
+.map-svg__mine.is-active{fill:rgba(255,196,61,.34)}
+.map-pin--mine{border-color:rgba(255,196,61,.8);background:rgba(255,196,61,.14);color:#ffe08a}
+.map-pin--mine.is-active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241a00}
+
 </style>
 </head>
 <body>
@@ -471,6 +515,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   <div class="bg-scene__vignette"></div>
 </div>
 
+
+<canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
 <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -483,14 +529,14 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       <span class="brand__name">W1NESWORLD</span>
     </a>
     <nav class="nav" aria-label="Разделы страницы">
+      <a href="#news">Что нового</a>
+      <a href="#winter" class="nav__winter">Зимний мир</a>
       <a href="#server">О сервере</a>
       <a href="#rules" class="nav__rules">Правила</a>
       <a href="#connect">Как зайти</a>
-      <a href="#market">Торговый ряд</a>
       <a href="#donate" class="nav__donate">Донат</a>
       <a href="donate.html" class="nav__buy">Покупки</a>
       <a href="#services" class="nav__svc">Услуги</a>
-      <a href="#news">Что нового</a>
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn--primary btn--sm" href="#connect">Подключиться</a>
@@ -518,12 +564,14 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <a class="btn" href="#rules">Правила сервера</a>
           <a class="btn" href="#server">Что за сервер</a>
           <a class="btn btn--gold" href="#donate">Донат-ранги</a>
+          <button class="btn btn--sm" id="snow-toggle" type="button" aria-pressed="true" title="Включить или выключить снегопад">Снегопад: вкл</button>
         </div>
 
         <ul class="stats" aria-label="Сервер в цифрах">
           <li><strong>20</strong><span>слотов</span></li>
-          <li><strong>3</strong><span>варпа</span></li>
           <li><strong>8</strong><span>лавок</span></li>
+          <li><strong>11</strong><span>NPC</span></li>
+          <li><strong>39,5к</strong><span>до Winter Wonderland</span></li>
           <li><strong>0</strong><span>читеров</span></li>
         </ul>
       </div>
@@ -555,21 +603,127 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       </div>
       <ul class="news">
         <li class="news__item">
+          <span class="news__tag">Зимняя сказка</span>
+          <h3>Winter Wonderland — новая локация</h3>
+          <p>В снежной тайге, в 39,5 тыс. блоках от спавна, вырос зимний мир: <b>256×158 блоков</b>, <b>154 164 блока</b> и <b>176 блок-энтити</b>. Телепорт: <code class="mono">/tp -39202 70 653</code>, центр — X -39202, Z 653.</p>
+        </li>
+        <li class="news__item">
           <span class="news__tag">Новый NPC</span>
-          <h3>Дед Мороз — праздничный NPC</h3>
-          <p>Построили на территории сервера <b>Деда Мороза</b> с квестами и праздничным меню: «Шахтёр», «Охотник», мини-игры «Ёлка», «Снежки» и «Подарок». ПКМ по боту — откроется праздник с наградами.</p>
+          <h3>Печенькин — торговец печеньем</h3>
+          <p>На <b>393 90 364</b> поселился пекарь: продаёт печенье дорого, скупает средне, даёт квесты и встречает новогодним меню. Скин — сама печенька.</p>
+        </li>
+        <li class="news__item">
+          <span class="news__tag">Праздник</span>
+          <h3>Дед Мороз переехал на 388 89 371</h3>
+          <p>Теперь он статичный и стоит на новом месте: квесты «Шахтёр» и «Охотник», мини-игры «Ёлка», «Снежки» и «Подарок» — всё по ПКМ.</p>
+        </li>
+        <li class="news__item">
+          <span class="news__tag">Интерфейс</span>
+          <h3>Сайдбар со статистикой — /sb</h3>
+          <p>Справа всегда на виду ник, баланс, убийства, смерти, пинг и онлайн. Включить или скрыть панель можно командой <code class="mono">/sb</code>.</p>
         </li>
         <li class="news__item">
           <span class="news__tag">Обновление</span>
-          <h3>Торговцы теперь стоят на месте</h3>
-          <p>Все 8 лавок: NPC больше не следят за игроком, не отпускают постройки и неуязвимы. Праздничные и обычные лавки — спокойные, статичные и недосягаемые.</p>
-        </li>
-        <li class="news__item">
-          <span class="news__tag">Хаб</span>
-          <h3>Новый спавн хаба — 8 0 8</h3>
-          <p>Точка спавна хаба перенесена в центр новой карты. Теперь при заходе — ровно по центру новой карты: заходи и сразу к делу.</p>
+          <h3>Все NPC теперь стоят на месте</h3>
+          <p>Одиннадцать манекенов больше не дёргаются и не следят за игроком: торговцы, Дед Мороз, Печенькин и Скупщик руды неуязвимы и стоят как вкопанные.</p>
         </li>
       </ul>
+    </div>
+  </section>
+
+
+  <section class="section section--winter" id="winter">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">самая большая обнова · зима 2026</p>
+        <h2>Winter Wonderland: зимняя сказка на сервере</h2>
+        <p class="section__sub">Огромный зимний мир в снежной тайге — примерно в 39,5 тыс. блоках от спавна. Внутри 256×158 блоков декора, построек и сугробов, 154 164 блока и 176 блок-энтити: сундуки, таблички, костры и фонари на месте.</p>
+      </div>
+      <div class="winter-layout">
+        <article class="winter-card">
+          <span class="winter-kicker">новая локация</span>
+          <h3>Winter Wonderland</h3>
+          <div class="winter-art" aria-hidden="true">
+            <svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+              <rect width="320" height="170" fill="#10223c" />
+              <rect x="0" y="0" width="320" height="70" fill="#16304f" />
+              <rect x="246" y="18" width="18" height="18" fill="#ffe9a8" />
+              <rect x="252" y="12" width="6" height="6" fill="#ffe9a8" />
+              <rect x="240" y="24" width="6" height="6" fill="#ffe9a8" />
+              <rect x="264" y="24" width="6" height="6" fill="#ffe9a8" />
+              <rect x="252" y="30" width="6" height="6" fill="#ffe9a8" />
+              <polygon points="0,118 42,76 84,110 128,68 176,112 224,82 276,120 320,100 320,170 0,170" fill="#2b4f78" />
+              <polygon points="42,76 52,87 44,90 34,86" fill="#e8f7ff" />
+              <polygon points="128,68 139,81 130,84 118,80" fill="#e8f7ff" />
+              <polygon points="224,82 233,93 225,96 215,92" fill="#e8f7ff" />
+              <polygon points="0,140 38,112 80,136 136,106 196,142 260,112 320,138 320,170 0,170" fill="#d9f1ff" />
+              <polygon points="0,156 48,138 102,154 170,132 232,154 290,140 320,150 320,170 0,170" fill="#f4fbff" />
+              <rect x="120" y="104" width="58" height="40" fill="#5a3d28" />
+              <rect x="116" y="96" width="66" height="10" fill="#2f1f12" />
+              <polygon points="116,96 149,72 182,96" fill="#7b2d26" />
+              <polygon points="124,96 149,78 174,96" fill="#a84436" />
+              <rect x="144" y="120" width="12" height="24" fill="#2f1f12" />
+              <rect x="131" y="112" width="12" height="12" fill="#ffd34d" />
+              <rect x="156" y="112" width="12" height="12" fill="#ffd34d" />
+              <rect x="204" y="106" width="8" height="32" fill="#3a2718" />
+              <polygon points="188,112 208,84 228,112" fill="#1f5b4a" />
+              <polygon points="190,126 208,100 226,126" fill="#24705b" />
+              <polygon points="192,138 208,116 224,138" fill="#1f5b4a" />
+              <rect x="204" y="140" width="8" height="10" fill="#3a2718" />
+              <rect x="70" y="112" width="8" height="28" fill="#3a2718" />
+              <polygon points="54,118 74,92 94,118" fill="#1f5b4a" />
+              <polygon points="58,132 74,108 90,132" fill="#24705b" />
+              <rect x="74" y="132" width="8" height="10" fill="#3a2718" />
+              <rect x="20" y="16" width="3" height="3" fill="#fff" />
+              <rect x="60" y="34" width="2" height="2" fill="#fff" />
+              <rect x="100" y="12" width="3" height="3" fill="#fff" />
+              <rect x="150" y="40" width="2" height="2" fill="#fff" />
+              <rect x="190" y="22" width="3" height="3" fill="#fff" />
+              <rect x="286" y="48" width="2" height="2" fill="#fff" />
+              <rect x="40" y="66" width="2" height="2" fill="#fff" />
+              <rect x="240" y="58" width="3" height="3" fill="#fff" />
+            </svg>
+          </div>
+          <ul class="winter-facts">
+            <li><strong>256×158</strong><span>размер площадки</span></li>
+            <li><strong>154 164</strong><span>блока</span></li>
+            <li><strong>176</strong><span>блок-энтити</span></li>
+            <li><strong>~39,5 тыс.</strong><span>блоков от спавна</span></li>
+          </ul>
+          <div class="winter-tp">
+            <code>/tp -39202 70 653</code>
+            <button class="btn btn--sm" type="button" data-copy="/tp -39202 70 653">Скопировать телепорт</button>
+          </div>
+          <p class="winter-note">Центр локации — X -39202, Z 653, Y 64–171. Биом — снежная тайга (snowy_taiga), так что зима здесь круглый год. Не забудь включить вид с высоты — масштаб впечатляет.</p>
+        </article>
+
+        <div class="winter-side">
+          <article class="winter-card">
+            <span class="winter-kicker">новый NPC</span>
+            <h3>Печенькин — пекарь и торговец</h3>
+            <p>Стоит на <b>393 90 364</b>: продаёт печенье дорого, скупает средне, даёт квесты и встречает новогодним меню. ПКМ по нему — открыть праздничный интерфейс.</p>
+            <div class="winter-tp">
+              <code>/tp 393 90 364</code>
+              <button class="btn btn--sm" type="button" data-copy="/tp 393 90 364">Скопировать</button>
+            </div>
+            <p class="winter-note">Дед Мороз тоже переехал — теперь он на <b>388 89 371</b> и оба они статичные, как и все остальные NPC на сервере.</p>
+          </article>
+
+          <article class="winter-card">
+            <span class="winter-kicker">пасхалка</span>
+            <h3>Печенька от Печенькина</h3>
+            <p>Печенькин уверяет, что каждая испечённая печенька делает сервер уютнее. Помоги ему немного.</p>
+            <div class="cookie-row">
+              <button class="cookie-btn" id="cookie-btn" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#d59b5c" /><circle cx="8" cy="9" r="1.6" fill="#5b3415" /><circle cx="15" cy="8" r="1.4" fill="#5b3415" /><circle cx="14" cy="14" r="1.7" fill="#5b3415" /><circle cx="9" cy="15" r="1.4" fill="#5b3415" /><circle cx="16" cy="17" r="1.2" fill="#5b3415" /><circle cx="7" cy="12" r="1" fill="#5b3415" /></svg>
+                <span>Испечь печеньку</span>
+              </button>
+              <span class="cookie-count">Испечено: <strong id="cookie-count">0</strong></span>
+            </div>
+            <p class="winter-note" id="cookie-note" aria-live="polite">Нажми на печеньку — вдруг Печенькин заметит?</p>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -773,51 +927,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     </div>
   </section>
 
-  <section class="section" id="market">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="section__eyebrow">для тех, кто хочет заработать</p>
-        <h2>Торговый ряд: 8 лавок, 576 позиций</h2>
-        <p class="section__sub">А это уже бонус для любителей экономики. На <code class="mono">/warp tradeholls</code> вдоль улицы стоят 8 NPC-торговцев. ПКМ по боту открывает меню: на странице 18 зелёных слотов на покупку и 18 золотых на скупку, листать — стрелками «◀ Назад» и «Вперёд ▶» в шапке. Всего в каждой лавке 36 позиций на покупку и 36 на скупку. Валюта — доллары, баланс покажет <code class="mono">/balance</code>. А у автошахты (<code class="mono">/warp farmstone</code>) стоит Скупщик руды — ПКМ по нему открывает ту же Рудную лавку.</p>
-      </div>
-
-      <div class="market-tools" id="market-tools">
-        <label class="market-search">
-          <span class="visually-hidden">Поиск по товарам торгового ряда</span>
-          <input id="shop-search" type="search" placeholder="Найти предмет… например, алмаз или доски" autocomplete="off">
-          <kbd>/</kbd>
-        </label>
-        <div class="market-filters" id="shop-filters" role="group" aria-label="Фильтр товаров"></div>
-        <span class="market-count" id="market-count" aria-live="polite"></span>
-      </div>
-
-      <div class="tabs" id="shop-tabs" role="tablist" aria-label="Лавки торгового ряда"></div>
-
-      <article class="shop panel" id="shop-panel" role="tabpanel" tabindex="-1" aria-labelledby="tab-forest">
-        <div class="shop__head">
-          <div>
-            <h3 class="shop__title" id="shop-title">Лесной склад</h3>
-            <p class="shop__lore" id="shop-lore">Доски, брёвна и дары леса</p>
-          </div>
-          <div class="shop__head-actions">
-            <span class="shop__badge" id="shop-badge">36 на покупку · 36 на скупку · 2 страницы</span>
-            <button class="shop__copy" id="shop-copy" type="button" title="Скопировать текущий прайс в буфер">Скопировать прайс</button>
-          </div>
-        </div>
-        <div class="shop__cols">
-          <div class="shop__col shop__col--buy">
-            <h4 class="shop__colhead">Купить у лавки</h4>
-            <ul class="offers" id="shop-buy"></ul>
-          </div>
-          <div class="shop__col shop__col--sell">
-            <h4 class="shop__colhead">Скупаем у тебя</h4>
-            <ul class="offers" id="shop-sell"></ul>
-          </div>
-        </div>
-        <p class="shop__hint">ЛКМ по зелёному слоту — купить, по золотому — продать. Страницы листаются стрелками «◀ Назад» / «Вперёд ▶» в шапке, закрыть меню — барьер там же.</p>
-      </article>
-    </div>
-  </section>
+  
 
   <section class="section section--donate" id="donate">
     <div class="wrap">
@@ -845,6 +955,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
                     <li>АФК без кика, /sethome на кровати</li>
           <li>/msg и /pay сразу нескольким</li>
 <li>Кит /kit vip, 5 домов</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-vip">Подробнее о ранге ↓</a></p>
         </article>
@@ -864,6 +975,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <li>/repair для зачарованных, /book — автор и название</li>
           <li>/pay офлайн-игрокам</li>
 <li>Кит /kit premium, 10 домов</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-premium">Подробнее о ранге ↓</a></p>
         </article>
@@ -885,6 +997,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <li>Телепорт на ходу, /near и /ext для других</li>
           <li>/seen подробнее</li>
 <li>Кит /kit deluxe, 12 домов</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-deluxe">Подробнее о ранге ↓</a></p>
         </article>
@@ -905,6 +1018,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
                     <li>/remove (зачистка мобов), /co i — кто сломал блок</li>
           <li>/exp give другу и /exp set себе</li>
 <li>Кит /kit elite, 15 домов</li>
+            <li>/gm 0–3 — смена режима игры</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-elite">Подробнее о ранге ↓</a></p>
         </article>
@@ -926,6 +1041,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <li>Команды без кулдаунов</li>
           <li>/spawnmob стаками</li>
 <li>Кит /kit legend, 20 домов</li>
+            <li>/gm 0–3 — смена режима игры</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-legend">Подробнее о ранге ↓</a></p>
         </article>
@@ -946,6 +1063,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
                     <li>/tppos — телепорт по координатам, /co l</li>
           <li>/itemname с hex-цветами, /lightning &lt;ник&gt;</li>
 <li>Кит /kit titan, 25 домов</li>
+            <li>/gm 0–3 — смена режима игры</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-titan">Подробнее о ранге ↓</a></p>
         </article>
@@ -965,6 +1084,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
                     <li>/enchant — зачаровать предмет в руке</li>
           <li>/kit и /exp set для других игроков</li>
 <li>Кит /kit immortal, 30 домов</li>
+            <li>/gm 0–3 — смена режима игры</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-immortal">Подробнее о ранге ↓</a></p>
         </article>
@@ -984,6 +1105,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
                     <li>/burn и /ice — поджечь и заморозить</li>
           <li>/editsign — магический текст на табличках</li>
 <li>Кит /kit mythic, 40 домов</li>
+            <li>/gm 0–3 — смена режима игры</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-mythic">Подробнее о ранге ↓</a></p>
         </article>
@@ -1008,6 +1131,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <li>/vanish — видеть своих и подбирать лут</li>
           <li>/tptoggle и /tpauto для других</li>
 <li>Кит /kit celestial, безлимитные дома</li>
+            <li>/gm 0–3 — смена режима игры</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-celestial">Подробнее о ранге ↓</a></p>
         </article>
@@ -1031,6 +1156,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <li>/give, /item, /enchant, /exp — предметы и опыт</li>
           <li>/sudo, /powertool, /unlimited, /world</li>
 <li>Кит /kit w1ner, безлимитные дома</li>
+                <li>Регион WorldGuard: /rg claim, //set</li>
           </ul>
           <p class="rank__more"><a href="#rank-details-w1ner">Подробнее о ранге ↓</a></p>
         </article>
@@ -1061,6 +1187,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/sethome на кровати</b><small>Правый клик по кровати днём —<br>сразу обновляет точку дома</small></li>
             <li><b>/msg нескольким</b><small>Отправить личное сообщение<br>сразу нескольким игрокам</small></li>
             <li><b>/pay нескольким</b><small>Перевести деньги сразу нескольким игрокам</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
 </ul>
             <p class="rank-full__kit"><b>Набор /kit vip</b> (раз в 6 часов): Алмазный меч и кирка (Острота II, Эфф. II, Удача I); Полный алмазный сет (Защита II, Прочность II); 8 золотых яблок, 32 стейка.</p>
           </div>
@@ -1084,6 +1211,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/repair — зачарованные</b><small>/repair и /repair all чинят<br>даже зачарованные предметы</small></li>
             <li><b>/book — автор и название</b><small>Сменить автора книги: /book author &lt;имя&gt;<br>Сменить название: /book title &lt;текст&gt;</small></li>
             <li><b>/pay офлайн-игрокам</b><small>Перевести деньги тому, кто не в сети</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
 </ul>
             <p class="rank-full__kit"><b>Набор /kit premium</b> (раз в 12 часов): Незеритовый меч (Острота IV, Прочность III); Незеритовая кирка (Эфф. III, Удача II, Прочность III); Полный незеритовый сет (Защита III, Прочность III); Элитры, 32 ракеты, 16 золотых яблок, тотем.</p>
           </div>
@@ -1113,6 +1241,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/near &lt;ник&gt;</b><small>Показать, кто рядом с другим игроком</small></li>
             <li><b>/ext &lt;ник&gt;</b><small>Потушить другого игрока</small></li>
             <li><b>/seen — расширенно</b><small>Больше информации об игроке в /seen</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
 </ul>
             <p class="rank-full__kit"><b>Набор /kit deluxe</b> (раз в 12 часов): Меч (Острота IV, Прочность III, Добыча II); Кирка и топор (Прочность III); Полный сет (Защита IV, Прочность III); Элитры, 48 ракет, 24 золотых яблока; 2 тотема, 16 бутылочек опыта.</p>
           </div>
@@ -1138,7 +1267,9 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/co inspect</b><small>CoreProtect: узнать, кто сломал блок<br>/co i — осмотреть блок</small></li>
             <li><b>/exp give &lt;ник&gt; &lt;сколько&gt;</b><small>Выдать опыт другому игроку</small></li>
             <li><b>/exp set &lt;уровень&gt;</b><small>Выставить себе уровень опыта: /exp set 30</small></li>
-</ul>
+<li><b>/gamemode (/gm) 0–3</b><small>Сменить режим игры: /gm 0–3<br>0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
+            </ul>
             <p class="rank-full__kit"><b>Набор /kit elite</b> (раз в 18 часов): Меч (Острота V, Добыча III, Огненный аспект II); Кирка (Эфф. V, Удача III), топор и лопата; Сет с Защитой IV, Дыханием III, Перьями IV; Элитры, 64 ракеты, 32 золотых яблока; 2 тотема, 32 бутылочки опыта.</p>
           </div>
         </details>
@@ -1161,7 +1292,9 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/spawnmob &lt;моб&gt;</b><small>Призвать моба: /spawnmob zombie 3</small></li>
             <li><b>Команды без кулдаунов</b><small>Задержки команд обходятся:<br>/tpa, /home, /back и другие</small></li>
             <li><b>/spawnmob стаками</b><small>Призывать мобов стаками (пачкой)</small></li>
-</ul>
+<li><b>/gamemode (/gm) 0–3</b><small>Сменить режим игры: /gm 0–3<br>0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
+            </ul>
             <p class="rank-full__kit"><b>Набор /kit legend</b> (раз в 18 часов): Меч (Острота V, Добыча III, Починка); Лук (Сила V, Удар II, Пламя, Бесконечность); Кирка, топор, лопата (Шелковое касание); Сет и элитры с Починкой, 64 ракеты; 48 золотых яблок, 4 зачарованных, 3 тотема; 48 бутылочек опыта.</p>
           </div>
         </details>
@@ -1181,7 +1314,9 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/co lookup</b><small>CoreProtect: история блоков и действий: /co l</small></li>
             <li><b>/itemname — hex-цвета</b><small>Переименовать предмет с hex-цветами:<br>/itemname &lt;название&gt;</small></li>
             <li><b>/lightning &lt;ник&gt;</b><small>Ударить молнией в другого игрока: /lightning &lt;ник&gt;</small></li>
-</ul>
+<li><b>/gamemode (/gm) 0–3</b><small>Сменить режим игры: /gm 0–3<br>0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
+            </ul>
             <p class="rank-full__kit"><b>Набор /kit titan</b> (раз в сутки): Меч, лук, арбалет и трезубец с максимумом чар; Кирка, топор, лопата — всё с Починкой; Полный сет и элитры с Починкой; 64 ракеты, 48 золотых яблок, 6 зачарованных; 3 тотема, 64 бутылочки опыта.</p>
           </div>
         </details>
@@ -1200,7 +1335,9 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/enchant &lt;зачар&gt; [уровень]</b><small>Зачаровать предмет в руке: /enchant sharpness 5<br>Любые уровни разрешены</small></li>
             <li><b>/kit &lt;кит&gt; &lt;ник&gt;</b><small>Выдать свой кит другому игроку:<br>/kit immortal &lt;ник&gt;</small></li>
             <li><b>/exp set &lt;ник&gt; &lt;уровень&gt;</b><small>Выставить уровень опыта другому игроку</small></li>
-</ul>
+<li><b>/gamemode (/gm) 0–3</b><small>Сменить режим игры: /gm 0–3<br>0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
+            </ul>
             <p class="rank-full__kit"><b>Набор /kit immortal</b> (раз в сутки): Всё оружие и инструменты Титана с Починкой; Броня и элитры с Починкой; 64 ракеты, 64 золотых яблока, 8 зачарованных; 4 тотема, 64 опыта, 16 алмазов.</p>
           </div>
         </details>
@@ -1219,7 +1356,9 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/burn &lt;ник&gt; &lt;сек&gt;</b><small>Поджечь игрока: /burn &lt;ник&gt; 5</small></li>
             <li><b>/ice &lt;ник&gt;</b><small>Заморозить игрока: /ice &lt;ник&gt;</small></li>
             <li><b>/editsign — магические коды</b><small>Магический (мерцающий) текст при правке табличек:<br>/editsign set &lt;строка&gt; &lt;текст&gt;</small></li>
-</ul>
+<li><b>/gamemode (/gm) 0–3</b><small>Сменить режим игры: /gm 0–3<br>0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
+            </ul>
             <p class="rank-full__kit"><b>Набор /kit mythic</b> (раз в сутки): Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 64 ракеты, 64 золотых яблока, 10 зачарованных; 4 тотема, 64 опыта, 24 алмаза, 2 незеритовых слитка.</p>
           </div>
         </details>
@@ -1245,7 +1384,9 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>Дома без лимита</b><small>Лимит домов снят — ставь сколько хочешь</small></li>
             <li><b>/vanish — видеть своих</b><small>Видишь других игроков в ванише<br>и можешь подбирать лут в невидимости</small></li>
             <li><b>/tptoggle и /tpauto &lt;ник&gt;</b><small>Переключать запросы телепорта и авто-приём ТП<br>другим игрокам</small></li>
-</ul>
+<li><b>/gamemode (/gm) 0–3</b><small>Сменить режим игры: /gm 0–3<br>0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
+            </ul>
             <p class="rank-full__kit"><b>Набор /kit celestial</b> (раз в сутки): Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 128 ракет, 64 золотых яблока, 12 зачарованных; 5 тотемов, 64 опыта, 32 алмаза, 3 слитка; 1 звезда Нижнего мира.</p>
           </div>
         </details>
@@ -1274,6 +1415,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
             <li><b>/invsee — редактирование</b><small>Менять предметы в инвентаре игрока: /invsee &lt;ник&gt;</small></li>
             <li><b>Телепорты без задержки</b><small>Мгновенный телепорт: /tppos, /tp</small></li>
             <li><b>/gc</b><small>ТПС, память и аптайм сервера: /gc</small></li>
+            <li><b>Регион и территория</b><small>Свой регион WorldGuard — всем донатам:<br>//wand — топор выделения<br>//pos1 и //pos2 — углы территории<br>/rg claim &lt;название&gt; — создать регион<br>//set &lt;блок&gt; — заполнить выделение в своём регионе<br>/rg flag, /rg addmember, /rg remove — управление регионом<br>Лимит: 30 000 блоков на регион, до 7 регионов</small></li>
 </ul>
             <p class="rank-full__kit"><b>Набор /kit w1ner</b> (раз в сутки): Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 128 ракет, 64 золотых яблока, 16 зачарованных; 5 тотемов, 64 опыта, 48 алмазов; 5 незеритовых слитков и 2 звезды Нижнего мира.</p>
           </div>
@@ -1328,19 +1470,141 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <h3>Торговый ряд</h3>
           <p>Восемь лавок с NPC-торговцами: по 36 позиций на покупку и 36 на скупку в каждой, две страницы с листанием. Рядом — спавн и улица.</p>
           <span class="warp__coords">x 322 · y 84 · z 267</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp tradeholls" style="align-self:flex-start">Скопировать команду</button>
         </article>
         <article class="warp card">
           <code class="cmd">/warp farmstone</code>
           <h3>Автошахта</h3>
           <p>Шахта-ферма: руды и порода восстанавливаются через 10 секунд после выработки. Рядом стоит Скупщик руды — можно сразу продать добычу.</p>
           <span class="warp__coords">x 381 · y 84 · z 280</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp farmstone" style="align-self:flex-start">Скопировать команду</button>
         </article>
         <article class="warp card">
           <code class="cmd">/warp jail</code>
           <h3>Тюрьма</h3>
           <p>Тюрьма для нарушителей правил. Обычному игроку тут делать нечего: заходи лучше на торговый ряд или на автошахту.</p>
           <span class="warp__coords">x 365 · y 84 · z 306</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp jail" style="align-self:flex-start">Скопировать команду</button>
         </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="map">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="section__eyebrow">навигатор</p>
+        <h2>Карта спавна</h2>
+        <p class="section__sub">Точная карта окрестностей спавна: масштаб 3,6 px на блок, сетка 20 блоков, север сверху. Точки стоят по реальным координатам из конфигов сервера (варпы Essentials, NPC, яма MineRegen). Нажми на точку или на подпись под картой — покажу координаты, расстояние от спавна, описание и дам скопировать команду телепорта.</p>
+      </div>
+      <div class="map-layout">
+        <div>
+          <div class="map-board" id="map-board" role="group" aria-label="Точная карта спавна">
+            <svg class="map-svg" id="spawn-map" viewBox="0 0 720 680" role="img" aria-label="Точная карта спавна W1nesWorld: масштаб 3,6 пикселя на блок, сетка 20 блоков, север сверху">
+          <defs><clippath id="map-clip"><rect x="56" y="24" width="648" height="612" /></clippath></defs>
+          <rect x="56" y="24" width="648" height="612" fill="#0d1b2e" />
+          <g>
+          <line x1="56.0" y1="24" x2="56.0" y2="636" stroke="rgba(143,220,255,.5)" stroke-width="1.5" />
+          <line x1="128.0" y1="24" x2="128.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="200.0" y1="24" x2="200.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="272.0" y1="24" x2="272.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="344.0" y1="24" x2="344.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="416.0" y1="24" x2="416.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="488.0" y1="24" x2="488.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="560.0" y1="24" x2="560.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="632.0" y1="24" x2="632.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="704.0" y1="24" x2="704.0" y2="636" stroke="rgba(143,220,255,.5)" stroke-width="1.5" />
+          <line x1="56" y1="24.0" x2="704" y2="24.0" stroke="rgba(143,220,255,.5)" stroke-width="1.5" />
+          <line x1="56" y1="96.0" x2="704" y2="96.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="56" y1="168.0" x2="704" y2="168.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="56" y1="240.0" x2="704" y2="240.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="56" y1="312.0" x2="704" y2="312.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="56" y1="384.0" x2="704" y2="384.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="56" y1="456.0" x2="704" y2="456.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="56" y1="528.0" x2="704" y2="528.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          <line x1="56" y1="600.0" x2="704" y2="600.0" stroke="rgba(143,220,255,.12)" stroke-width="1" />
+          </g>
+          <g clip-path="url(#map-clip)">
+            <circle class="map-svg__ring" cx="184.0" cy="295.6" r="90" />
+            <circle class="map-svg__ring" cx="184.0" cy="295.6" r="180" />
+          </g>
+          <g>
+            <rect class="map-svg__mine" data-spot="mine" x="588.8" y="142.8" width="43.2" height="43.2"><title>Яма MineRegen: X 388–400, Z 263–275, Y 69–83</title></rect>
+            <text class="map-svg__label" x="584" y="162" text-anchor="end">яма MineRegen</text>
+            <text class="map-svg__label" x="495" y="532" text-anchor="end">newyear2027</text>
+          </g>
+          <g>
+        <text x="56.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">240</text>
+        <text x="200.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">280</text>
+        <text x="344.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">320</text>
+        <text x="488.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">360</text>
+        <text x="632.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">400</text>
+        <text x="48" y="24.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">230</text>
+        <text x="48" y="168.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">270</text>
+        <text x="48" y="312.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">310</text>
+        <text x="48" y="456.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">350</text>
+        <text x="48" y="600.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">390</text>
+          </g>
+          <text x="56" y="16" fill="#9fe8ff" font-size="13">сетка 20 блоков · 1 клетка = 20 бл.</text>
+          <text x="704" y="16" text-anchor="end" fill="#9fe8ff" font-size="13">север ↑</text>
+          <g>
+            <line x1="686" y1="68" x2="686" y2="42" stroke="#9fe8ff" stroke-width="1.6" />
+            <polygon points="686,34 681,47 691,47" fill="#9fe8ff" />
+            <text x="686" y="84" text-anchor="middle" fill="#9fe8ff" font-size="14">N</text>
+          </g>
+          <g>
+            <line x1="590" y1="620" x2="662" y2="620" stroke="#9fe8ff" stroke-width="2" />
+            <line x1="590" y1="614" x2="590" y2="626" stroke="#9fe8ff" stroke-width="2" />
+            <line x1="662" y1="614" x2="662" y2="626" stroke="#9fe8ff" stroke-width="2" />
+            <text x="626" y="608" text-anchor="middle" fill="#9fe8ff" font-size="13">20 блоков</text>
+          </g>
+          <text x="704" y="672" text-anchor="end" fill="#8ea3bd" font-size="13">X → (восток)</text>
+        </svg>
+            <button class="map-pin" type="button" data-spot="spawn" style="left:25.56%;top:43.47%" aria-label="Спавн" aria-pressed="true" title="Спавн (275.6, 89, 305.4)">Сп</button>
+            <button class="map-pin" type="button" data-spot="trade" style="left:49.04%;top:23.63%" aria-label="Торговый ряд" title="Торговый ряд (322.5, 84, 268.0)">Тр</button>
+            <button class="map-pin" type="button" data-spot="farm" style="left:78.37%;top:30.13%" aria-label="Автошахта" title="Автошахта (381.2, 84, 280.2)">Шх</button>
+            <button class="map-pin" type="button" data-spot="jail" style="left:70.53%;top:44.03%" aria-label="Тюрьма" title="Тюрьма (365.5, 84, 306.5)">Тю</button>
+            <button class="map-pin map-pin--mine" type="button" data-spot="mine" style="left:84.78%;top:24.18%" aria-label="Яма MineRegen" title="Яма MineRegen (394, 69–83, 269)">ЯМ</button>
+            <button class="map-pin" type="button" data-spot="newyear" style="left:72.90%;top:77.61%" aria-label="Новый год 2027" title="Новый год 2027 (370.2, 85, 369.9)">НГ</button>
+            <button class="map-pin" type="button" data-spot="ded" style="left:82.03%;top:78.44%" aria-label="Дед Мороз" title="Дед Мороз (388.5, 89, 371.5)">ДМ</button>
+            <button class="map-pin" type="button" data-spot="cookies" style="left:84.53%;top:74.74%" aria-label="Печенькин" title="Печенькин (393.5, 90, 364.5)">ПК</button>
+          </div>
+          <p class="map-offmap"><button class="map-far-btn" type="button" data-spot="winter" aria-label="Winter Wonderland — далеко на западе">← Winter Wonderland · 39 479 блоков на запад (вне масштаба)</button></p>
+          <div class="map-legend" id="map-legend" role="group" aria-label="Точки на карте">
+            <button type="button" data-spot="spawn" class="is-active">Спавн</button>
+            <button type="button" data-spot="trade">Торговый ряд</button>
+            <button type="button" data-spot="farm">Автошахта</button>
+            <button type="button" data-spot="jail">Тюрьма</button>
+            <button type="button" data-spot="mine">Яма MineRegen</button>
+            <button type="button" data-spot="newyear">Новый год 2027</button>
+            <button type="button" data-spot="ded">Дед Мороз</button>
+            <button type="button" data-spot="cookies">Печенькин</button>
+            <button type="button" data-spot="winter">Winter Wonderland</button>
+          </div>
+        </div>
+        <div class="map-side">
+          <article class="map-info" id="map-info" aria-live="polite">
+            <p class="section__eyebrow">точка на карте</p>
+            <h3 id="map-title">Спавн</h3>
+            <p id="map-text">Сердце сервера и безопасная зона: тут отключены PvP, ТНТ, огонь и криперы.</p>
+            <p class="map-coords" id="map-coords">x 275.6 · y 89 · z 305.4</p>
+            <div class="map-cmd-row">
+              <code class="mono" id="map-cmd">/spawn</code>
+              <button class="btn btn--sm" id="map-copy" type="button" data-copy="/spawn">Скопировать команду</button>
+            </div>
+          </article>
+          <article class="roulette">
+            <p class="section__eyebrow">рулетка приключений</p>
+            <h3>Не знаешь, чем заняться?</h3>
+            <p class="roulette-result" id="roulette-result" aria-live="polite">Нажми «Крутить» — подскажу идею для вечера на сервере.</p>
+            <div class="map-cmd-row">
+              <code class="mono" id="roulette-cmd">/spawn</code>
+              <button class="btn btn--sm" id="roulette-copy" type="button" data-copy="/spawn">Скопировать</button>
+            </div>
+            <button class="btn btn--gold btn--sm" id="roulette-btn" type="button">Крутить</button>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1406,6 +1670,27 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <summary>Можно ли снять бан или мут?</summary>
           <p>Да, это отдельные услуги: <b>разбан</b> — 349 ₽ и <b>размут</b> — 119 ₽. Они снимают текущее наказание, выданное модерацией. Оформить можно в меню <a href="donate.html">«Покупки»</a> — оплата через DonatePay, после чего админ <b>LilImGoneSweg</b> снимет наказание. Подробности и цены — в разделе <a href="#services">«Услуги»</a>.</p>
         </details>
+
+        <details>
+          <summary>Что такое Winter Wonderland и как туда попасть?</summary>
+          <p>Это новая зимняя локация в снежной тайге: 256×158 блоков декора, построек и сугробов, примерно в 39,5 тыс. блоках от спавна (центр — X -39202, Z 653). Телепорт: <code class="mono">/tp -39202 70 653</code>. Биом — snowy_taiga, так что зима там круглый год.</p>
+        </details>
+        <details>
+          <summary>Кто такой Печенькин?</summary>
+          <p>Это новый NPC-торговец печеньем на координатах <b>393 90 364</b>. У него новогоднее меню и квесты: продаёт печенье дорого, скупает средне, а сам выглядит как та самая печенька. ПКМ по нему — открыть меню.</p>
+        </details>
+        <details>
+          <summary>Где сейчас стоит Дед Мороз?</summary>
+          <p>Дед Мороз переехал на <b>388 89 371</b>. Он статичный, с квестами «Шахтёр» и «Охотник» и мини-играми «Ёлка», «Снежки» и «Подарок» — ПКМ по нему открывает праздничное меню.</p>
+        </details>
+        <details>
+          <summary>Что за сайдбар со статистикой?</summary>
+          <p>Справа на экране показывает ник, баланс, убийства, смерти, пинг и онлайн — удобно следить за прогрессом. Переключается командой <code class="mono">/sb</code>.</p>
+        </details>
+        <details>
+          <summary>Почему NPC не двигаются?</summary>
+          <p>Все NPC на сервере — статичные манекены: они не следят за игроком, не сдвигаются с места и неуязвимы. Так задумано, чтобы торговый ряд и новинки не разъезжались.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -1415,7 +1700,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   <div class="wrap footer__in">
     <span class="footer__brand">W1NESWORLD · ЗАХОДИ, ТУТ ТЕБЕ РАДЫ</span>
     <span class="mono">W1nesWorld.aternos.me:53389</span>
-    <span><a href="#rules">Правила</a> · <a href="donate.html">Покупки</a> · <a href="#top">Наверх ↑</a></span>
+    <span><a href="#rules">Правила</a> · <a href="#winter">Зимний мир</a> · <a href="donate.html">Покупки</a> · <a href="#top">Наверх ↑</a></span>
   </div>
 </footer>
 
@@ -1425,653 +1710,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 (function () {
   'use strict';
 
-  var SHOPS = [
-    {
-      key: 'forest', title: 'Лесной склад', lore: 'Доски, брёвна и дары леса',
-      buy: [
-        { n: 'Дубовые доски', a: 24, p: 14 },
-        { n: 'Берёзовые доски', a: 24, p: 14 },
-        { n: 'Еловые доски', a: 24, p: 14 },
-        { n: 'Тропические доски', a: 24, p: 14 },
-        { n: 'Акациевые доски', a: 24, p: 14 },
-        { n: 'Тёмные дубовые доски', a: 24, p: 14 },
-        { n: 'Вишнёвые доски', a: 24, p: 14 },
-        { n: 'Мангровые доски', a: 24, p: 14 },
-        { n: 'Палки', a: 16, p: 8 },
-        { n: 'Дубовые саженцы', a: 4, p: 8 },
-        { n: 'Саженцы ели', a: 4, p: 8 },
-        { n: 'Саженцы вишни', a: 4, p: 8 },
-        { n: 'Багровые доски', a: 24, p: 18 },
-        { n: 'Искажённые доски', a: 24, p: 18 },
-        { n: 'Медовые бутылки', a: 2, p: 14 },
-        { n: 'Таблички', a: 3, p: 8 },
-        { n: 'Дубовые заборы', a: 8, p: 8 },
-        { n: 'Лестницы', a: 8, p: 8 },
-        { n: 'Бамбуковые доски', a: 24, p: 18 },
-        { n: 'Бледно-дубовые доски', a: 24, p: 20 },
-        { n: 'Дубовые брёвна', a: 16, p: 18 },
-        { n: 'Еловые брёвна', a: 16, p: 18 },
-        { n: 'Берёзовые брёвна', a: 16, p: 18 },
-        { n: 'Тёмные дубовые брёвна', a: 16, p: 20 },
-        { n: 'Мангровые брёвна', a: 16, p: 20 },
-        { n: 'Вишнёвые брёвна', a: 16, p: 20 },
-        { n: 'Дубовые калитки', a: 4, p: 10 },
-        { n: 'Еловые заборы', a: 8, p: 12 },
-        { n: 'Берёзовые заборы', a: 8, p: 12 },
-        { n: 'Дубовые двери', a: 4, p: 14 },
-        { n: 'Еловые двери', a: 4, p: 14 },
-        { n: 'Дубовые люки', a: 8, p: 10 },
-        { n: 'Дубовые лодки', a: 1, p: 24 },
-        { n: 'Еловые лодки', a: 1, p: 24 },
-        { n: 'Бочки', a: 2, p: 22 },
-        { n: 'Сундуки', a: 2, p: 20 }
-      ],
-      sell: [
-        { n: 'Дубовые брёвна', a: 8, p: 8 },
-        { n: 'Еловые брёвна', a: 8, p: 8 },
-        { n: 'Берёзовые брёвна', a: 8, p: 8 },
-        { n: 'Тропические брёвна', a: 8, p: 8 },
-        { n: 'Акациевые брёвна', a: 8, p: 8 },
-        { n: 'Тёмные дубовые брёвна', a: 8, p: 8 },
-        { n: 'Вишнёвые брёвна', a: 8, p: 8 },
-        { n: 'Мангровые брёвна', a: 8, p: 8 },
-        { n: 'Багровые стволы', a: 8, p: 12 },
-        { n: 'Искажённые стволы', a: 8, p: 12 },
-        { n: 'Пчелиные соты', a: 4, p: 8 },
-        { n: 'Палки', a: 32, p: 6 },
-        { n: 'Саженцы дуба', a: 8, p: 6 },
-        { n: 'Саженцы ели', a: 8, p: 6 },
-        { n: 'Дубовые листья', a: 16, p: 6 },
-        { n: 'Еловые листья', a: 16, p: 6 },
-        { n: 'Древесный уголь', a: 16, p: 8 },
-        { n: 'Цветущая азалия', a: 4, p: 8 },
-        { n: 'Дубовая древесина', a: 8, p: 12 },
-        { n: 'Еловая древесина', a: 8, p: 12 },
-        { n: 'Акациевая древесина', a: 8, p: 12 },
-        { n: 'Тропическая древесина', a: 8, p: 12 },
-        { n: 'Очищенные дубовые брёвна', a: 8, p: 12 },
-        { n: 'Очищенные еловые брёвна', a: 8, p: 12 },
-        { n: 'Очищенные берёзовые брёвна', a: 8, p: 12 },
-        { n: 'Очищенные тёмные дубовые брёвна', a: 8, p: 14 },
-        { n: 'Очищенные мангровые брёвна', a: 8, p: 14 },
-        { n: 'Азалия', a: 4, p: 10 },
-        { n: 'Дубовые заборы', a: 16, p: 8 },
-        { n: 'Еловые заборы', a: 16, p: 10 },
-        { n: 'Берёзовые заборы', a: 16, p: 10 },
-        { n: 'Листья азалии', a: 16, p: 8 },
-        { n: 'Дубовые доски', a: 24, p: 8 },
-        { n: 'Еловые доски', a: 24, p: 8 },
-        { n: 'Берёзовые доски', a: 24, p: 8 },
-        { n: 'Медовые блоки', a: 1, p: 16 }
-      ]
-    },
-    {
-      key: 'books', title: 'Книжная лавка', lore: 'Книги, бумага и чернила',
-      buy: [
-        { n: 'Книги', a: 3, p: 6 },
-        { n: 'Книжные полки', a: 2, p: 14 },
-        { n: 'Бумага', a: 16, p: 5 },
-        { n: 'Книга с пером', a: 1, p: 10 },
-        { n: 'Рамки', a: 2, p: 10 },
-        { n: 'Перья', a: 4, p: 4 },
-        { n: 'Бирка', a: 1, p: 70 },
-        { n: 'Чернильные мешки', a: 4, p: 4 },
-        { n: 'Светящиеся чернила', a: 2, p: 14 },
-        { n: 'Картины', a: 2, p: 18 },
-        { n: 'Свечи', a: 4, p: 5 },
-        { n: 'Кафедра', a: 1, p: 24 },
-        { n: 'Компас', a: 1, p: 20 },
-        { n: 'Резная книжная полка', a: 1, p: 26 },
-        { n: 'Карта', a: 1, p: 14 },
-        { n: 'Подзорная труба', a: 1, p: 18 },
-        { n: 'Цветочные горшки', a: 4, p: 5 },
-        { n: 'Стойки для брони', a: 2, p: 10 },
-        { n: 'Светящиеся рамки', a: 1, p: 20 },
-        { n: 'Белая шерсть', a: 8, p: 8 },
-        { n: 'Чёрная шерсть', a: 8, p: 10 },
-        { n: 'Красная шерсть', a: 8, p: 10 },
-        { n: 'Синяя шерсть', a: 8, p: 10 },
-        { n: 'Фиолетовая шерсть', a: 8, p: 10 },
-        { n: 'Часы', a: 1, p: 22 },
-        { n: 'Фонари', a: 2, p: 16 },
-        { n: 'Душевные фонари', a: 2, p: 22 },
-        { n: 'Кожа', a: 4, p: 6 },
-        { n: 'Поводоки', a: 1, p: 14 },
-        { n: 'Украшенные горшки', a: 1, p: 16 },
-        { n: 'Кисти', a: 1, p: 20 },
-        { n: 'Костры', a: 1, p: 14 },
-        { n: 'Белые ковры', a: 8, p: 6 },
-        { n: 'Чёрные ковры', a: 8, p: 8 },
-        { n: 'Красные ковры', a: 8, p: 8 },
-        { n: 'Синие ковры', a: 8, p: 8 }
-      ],
-      sell: [
-        { n: 'Бумага', a: 16, p: 5 },
-        { n: 'Кожа', a: 8, p: 5 },
-        { n: 'Чернильные мешки', a: 8, p: 4 },
-        { n: 'Перья', a: 8, p: 4 },
-        { n: 'Светящиеся чернила', a: 2, p: 6 },
-        { n: 'Книги', a: 4, p: 6 },
-        { n: 'Сахарный тростник', a: 16, p: 4 },
-        { n: 'Книжные полки', a: 2, p: 8 },
-        { n: 'Рамки', a: 2, p: 5 },
-        { n: 'Книга с пером', a: 1, p: 5 },
-        { n: 'Нить', a: 8, p: 4 },
-        { n: 'Белая шерсть', a: 8, p: 5 },
-        { n: 'Свечи', a: 4, p: 4 },
-        { n: 'Резные книжные полки', a: 1, p: 10 },
-        { n: 'Карта', a: 1, p: 4 },
-        { n: 'Подзорная труба', a: 1, p: 6 },
-        { n: 'Цветочные горшки', a: 4, p: 4 },
-        { n: 'Стойки для брони', a: 2, p: 4 },
-        { n: 'Светящиеся рамки', a: 1, p: 6 },
-        { n: 'Чёрная шерсть', a: 8, p: 5 },
-        { n: 'Красная шерсть', a: 8, p: 5 },
-        { n: 'Синяя шерсть', a: 8, p: 5 },
-        { n: 'Фиолетовая шерсть', a: 8, p: 5 },
-        { n: 'Кроличьи шкурки', a: 8, p: 5 },
-        { n: 'Паутина', a: 4, p: 5 },
-        { n: 'Палки', a: 32, p: 4 },
-        { n: 'Дубовые доски', a: 24, p: 4 },
-        { n: 'Белые ковры', a: 8, p: 4 },
-        { n: 'Красные ковры', a: 8, p: 4 },
-        { n: 'Синие ковры', a: 8, p: 4 },
-        { n: 'Чёрные ковры', a: 8, p: 4 },
-        { n: 'Факелы', a: 16, p: 4 },
-        { n: 'Часы', a: 1, p: 8 },
-        { n: 'Компас', a: 1, p: 8 },
-        { n: 'Фонари', a: 1, p: 5 },
-        { n: 'Костры', a: 1, p: 4 }
-      ]
-    },
-    {
-      key: 'mine', title: 'Рудная лавка', lore: 'Руда, слитки и металлы',
-      buy: [
-        { n: 'Железные слитки', a: 4, p: 12 },
-        { n: 'Медные слитки', a: 8, p: 10 },
-        { n: 'Золотой слиток', a: 1, p: 20 },
-        { n: 'Уголь', a: 8, p: 6 },
-        { n: 'Древесный уголь', a: 8, p: 6 },
-        { n: 'Факелы', a: 16, p: 5 },
-        { n: 'Фонари', a: 2, p: 18 },
-        { n: 'Ножницы', a: 1, p: 18 },
-        { n: 'Ведро', a: 1, p: 18 },
-        { n: 'Вагонетка', a: 1, p: 22 },
-        { n: 'Рельсы', a: 8, p: 10 },
-        { n: 'Огниво', a: 1, p: 18 },
-        { n: 'Железная кирка', a: 1, p: 45 },
-        { n: 'Железный меч', a: 1, p: 45 },
-        { n: 'Обсидиан', a: 4, p: 18 },
-        { n: 'Наковальня', a: 1, p: 28 },
-        { n: 'Щит', a: 1, p: 15 },
-        { n: 'Котёл', a: 1, p: 22 },
-        { n: 'Железный топор', a: 1, p: 45 },
-        { n: 'Железная лопата', a: 1, p: 42 },
-        { n: 'Железная мотыга', a: 1, p: 42 },
-        { n: 'Железный шлем', a: 1, p: 50 },
-        { n: 'Железный нагрудник', a: 1, p: 70 },
-        { n: 'Железные поножи', a: 1, p: 60 },
-        { n: 'Железные ботинки', a: 1, p: 50 },
-        { n: 'Железный блок', a: 1, p: 40 },
-        { n: 'Золотой блок', a: 1, p: 55 },
-        { n: 'Медный блок', a: 4, p: 24 },
-        { n: 'Ведро воды', a: 1, p: 22 },
-        { n: 'Ведро лавы', a: 1, p: 30 },
-        { n: 'Энергорельсы', a: 8, p: 16 },
-        { n: 'Нажимные рельсы', a: 8, p: 14 },
-        { n: 'Активирующие рельсы', a: 8, p: 14 },
-        { n: 'Сырое железо', a: 8, p: 10 },
-        { n: 'Вагонетка с сундуком', a: 1, p: 26 },
-        { n: 'Вагонетка с печью', a: 1, p: 26 }
-      ],
-      sell: [
-        { n: 'Железная руда', a: 8, p: 6 },
-        { n: 'Медная руда', a: 12, p: 5 },
-        { n: 'Золотая руда', a: 8, p: 12 },
-        { n: 'Уголь', a: 16, p: 6 },
-        { n: 'Древесный уголь', a: 16, p: 6 },
-        { n: 'Кремень', a: 8, p: 6 },
-        { n: 'Осколки аметиста', a: 8, p: 8 },
-        { n: 'Кварц', a: 16, p: 12 },
-        { n: 'Медные слитки', a: 8, p: 6 },
-        { n: 'Железные слитки', a: 4, p: 8 },
-        { n: 'Золотой слиток', a: 1, p: 16 },
-        { n: 'Лазурит', a: 8, p: 7 },
-        { n: 'Редстоун', a: 16, p: 7 },
-        { n: 'Изумруд', a: 1, p: 20 },
-        { n: 'Обсидиан', a: 4, p: 9 },
-        { n: 'Железный блок', a: 1, p: 14 },
-        { n: 'Золотой блок', a: 1, p: 22 },
-        { n: 'Кристалл аметиста', a: 2, p: 12 },
-        { n: 'Изумрудный блок', a: 1, p: 40 },
-        { n: 'Алмазный блок', a: 1, p: 90 },
-        { n: 'Медный блок', a: 4, p: 8 },
-        { n: 'Угольный блок', a: 1, p: 8 },
-        { n: 'Блок редстоуна', a: 1, p: 11 },
-        { n: 'Железные самородки', a: 16, p: 4 },
-        { n: 'Золотые самородки', a: 16, p: 4 },
-        { n: 'Аметистовый блок', a: 2, p: 11 },
-        { n: 'Плачущий обсидиан', a: 2, p: 11 },
-        { n: 'Древние обломки', a: 1, p: 35 },
-        { n: 'Незеритовый лом', a: 1, p: 40 },
-        { n: 'Алмаз', a: 1, p: 70 },
-        { n: 'Вагонетка', a: 1, p: 8 },
-        { n: 'Рельсы', a: 16, p: 6 },
-        { n: 'Энергорельсы', a: 8, p: 7 },
-        { n: 'Нажимные рельсы', a: 8, p: 6 },
-        { n: 'Активирующие рельсы', a: 8, p: 6 },
-        { n: 'Воронки', a: 1, p: 7 }
-      ]
-    },
-    {
-      key: 'herbs', title: 'Травы и ягоды', lore: 'Ягоды, травы и дары леса',
-      buy: [
-        { n: 'Сахарный тростник', a: 8, p: 6 },
-        { n: 'Яблоки', a: 4, p: 7 },
-        { n: 'Тыквы', a: 2, p: 6 },
-        { n: 'Ломтики арбуза', a: 6, p: 6 },
-        { n: 'Светящиеся ягоды', a: 4, p: 8 },
-        { n: 'Какао-бобы', a: 8, p: 6 },
-        { n: 'Коричневые грибы', a: 4, p: 6 },
-        { n: 'Красные грибы', a: 4, p: 6 },
-        { n: 'Сладкие ягоды', a: 4, p: 6 },
-        { n: 'Листья кувшинок', a: 4, p: 6 },
-        { n: 'Семена пшеницы', a: 8, p: 5 },
-        { n: 'Семена тыквы', a: 4, p: 5 },
-        { n: 'Семена арбуза', a: 4, p: 5 },
-        { n: 'Бамбук', a: 8, p: 6 },
-        { n: 'Кактусы', a: 4, p: 6 },
-        { n: 'Адские наросты', a: 4, p: 12 },
-        { n: 'Одуванчики', a: 4, p: 5 },
-        { n: 'Маки', a: 4, p: 5 },
-        { n: 'Декоративные луки', a: 4, p: 8 },
-        { n: 'Хавортии', a: 4, p: 8 },
-        { n: 'Васильки', a: 4, p: 8 },
-        { n: 'Ромашки', a: 4, p: 8 },
-        { n: 'Ландыши', a: 4, p: 9 },
-        { n: 'Красные тюльпаны', a: 4, p: 8 },
-        { n: 'Оранжевые тюльпаны', a: 4, p: 8 },
-        { n: 'Белые тюльпаны', a: 4, p: 8 },
-        { n: 'Розовые тюльпаны', a: 4, p: 8 },
-        { n: 'Подсолнухи', a: 2, p: 12 },
-        { n: 'Сирень', a: 2, p: 12 },
-        { n: 'Розовые кусты', a: 2, p: 12 },
-        { n: 'Пионы', a: 2, p: 12 },
-        { n: 'Факелоцветы', a: 2, p: 16 },
-        { n: 'Кувшинницы', a: 1, p: 22 },
-        { n: 'Спороцветы', a: 2, p: 18 },
-        { n: 'Багровые грибы', a: 4, p: 12 },
-        { n: 'Искажённые грибы', a: 4, p: 12 }
-      ],
-      sell: [
-        { n: 'Сладкие ягоды', a: 8, p: 5 },
-        { n: 'Светящиеся ягоды', a: 8, p: 8 },
-        { n: 'Паучьи глаза', a: 8, p: 12 },
-        { n: 'Яблоки', a: 8, p: 6 },
-        { n: 'Тыквы', a: 8, p: 6 },
-        { n: 'Сахарный тростник', a: 16, p: 6 },
-        { n: 'Листья кувшинок', a: 8, p: 6 },
-        { n: 'Коричневые грибы', a: 8, p: 5 },
-        { n: 'Красные грибы', a: 8, p: 5 },
-        { n: 'Какао-бобы', a: 8, p: 5 },
-        { n: 'Ломтики арбуза', a: 16, p: 5 },
-        { n: 'Семена пшеницы', a: 16, p: 4 },
-        { n: 'Бамбук', a: 16, p: 5 },
-        { n: 'Ламинария', a: 16, p: 5 },
-        { n: 'Кактусы', a: 8, p: 5 },
-        { n: 'Адские наросты', a: 8, p: 8 },
-        { n: 'Одуванчики', a: 8, p: 4 },
-        { n: 'Маки', a: 8, p: 4 },
-        { n: 'Декоративные луки', a: 8, p: 5 },
-        { n: 'Хавортии', a: 8, p: 5 },
-        { n: 'Васильки', a: 8, p: 5 },
-        { n: 'Ромашки', a: 8, p: 5 },
-        { n: 'Ландыши', a: 8, p: 6 },
-        { n: 'Красные тюльпаны', a: 8, p: 5 },
-        { n: 'Оранжевые тюльпаны', a: 8, p: 5 },
-        { n: 'Белые тюльпаны', a: 8, p: 5 },
-        { n: 'Розовые тюльпаны', a: 8, p: 5 },
-        { n: 'Подсолнухи', a: 4, p: 6 },
-        { n: 'Сирень', a: 4, p: 6 },
-        { n: 'Розовые кусты', a: 4, p: 6 },
-        { n: 'Пионы', a: 4, p: 6 },
-        { n: 'Факелоцветы', a: 4, p: 8 },
-        { n: 'Кувшинницы', a: 2, p: 10 },
-        { n: 'Спороцветы', a: 2, p: 8 },
-        { n: 'Багровые грибы', a: 8, p: 6 },
-        { n: 'Искажённые грибы', a: 8, p: 6 }
-      ]
-    },
-    {
-      key: 'redstone', title: 'Механизмы', lore: 'Редстоун и механизмы',
-      buy: [
-        { n: 'Редстоун', a: 6, p: 6 },
-        { n: 'Поршни', a: 2, p: 18 },
-        { n: 'Наблюдатели', a: 2, p: 36 },
-        { n: 'Повторители', a: 2, p: 15 },
-        { n: 'Компараторы', a: 2, p: 15 },
-        { n: 'Раздатчики', a: 2, p: 22 },
-        { n: 'Воронки', a: 1, p: 22 },
-        { n: 'Редстоун-факелы', a: 4, p: 6 },
-        { n: 'Редстоун-лампы', a: 2, p: 18 },
-        { n: 'Рычаги', a: 2, p: 6 },
-        { n: 'Крюки', a: 2, p: 6 },
-        { n: 'Датчики света', a: 1, p: 18 },
-        { n: 'Динамит', a: 2, p: 36 },
-        { n: 'Блоки слизи', a: 2, p: 18 },
-        { n: 'Нотные блоки', a: 2, p: 10 },
-        { n: 'Мишени', a: 2, p: 10 },
-        { n: 'Громоотводы', a: 2, p: 12 },
-        { n: 'Скалк-датчики', a: 1, p: 24 },
-        { n: 'Липкие поршни', a: 2, p: 24 },
-        { n: 'Выбрасыватели', a: 2, p: 18 },
-        { n: 'Блок редстоуна', a: 1, p: 20 },
-        { n: 'Железные люки', a: 4, p: 14 },
-        { n: 'Дубовые кнопки', a: 4, p: 6 },
-        { n: 'Каменные кнопки', a: 4, p: 6 },
-        { n: 'Каменные нажимные плиты', a: 4, p: 6 },
-        { n: 'Дубовые нажимные плиты', a: 4, p: 6 },
-        { n: 'Утяжелённые плиты', a: 2, p: 12 },
-        { n: 'Лёгкие утяжелённые плиты', a: 2, p: 12 },
-        { n: 'Калиброванные скалк-датчики', a: 1, p: 32 },
-        { n: 'Крафтеры', a: 1, p: 28 },
-        { n: 'Медные лампы', a: 2, p: 14 },
-        { n: 'Медовые блоки', a: 2, p: 18 },
-        { n: 'Железные двери', a: 2, p: 16 },
-        { n: 'Нажимные рельсы', a: 8, p: 16 },
-        { n: 'Энергорельсы', a: 8, p: 16 },
-        { n: 'Вагонетки с сундуком', a: 1, p: 20 }
-      ],
-      sell: [
-        { n: 'Редстоун', a: 16, p: 6 },
-        { n: 'Слизь', a: 8, p: 8 },
-        { n: 'Кварц', a: 16, p: 12 },
-        { n: 'Порох', a: 8, p: 7 },
-        { n: 'Светящаяся пыль', a: 8, p: 7 },
-        { n: 'Жемчуг Края', a: 1, p: 20 },
-        { n: 'Медные слитки', a: 8, p: 6 },
-        { n: 'Лазурит', a: 16, p: 7 },
-        { n: 'Осколки аметиста', a: 8, p: 8 },
-        { n: 'Уголь', a: 16, p: 6 },
-        { n: 'Железные слитки', a: 4, p: 7 },
-        { n: 'Золотой слиток', a: 1, p: 14 },
-        { n: 'Стержни ифрита', a: 2, p: 20 },
-        { n: 'Магмовая слизь', a: 2, p: 12 },
-        { n: 'Нотные блоки', a: 2, p: 5 },
-        { n: 'Мишени', a: 2, p: 5 },
-        { n: 'Громоотводы', a: 2, p: 6 },
-        { n: 'Медные блоки', a: 4, p: 9 },
-        { n: 'Липкие поршни', a: 2, p: 6 },
-        { n: 'Выбрасыватели', a: 2, p: 5 },
-        { n: 'Раздатчики', a: 2, p: 6 },
-        { n: 'Воронки', a: 1, p: 6 },
-        { n: 'Поршни', a: 2, p: 6 },
-        { n: 'Наблюдатели', a: 2, p: 8 },
-        { n: 'Повторители', a: 2, p: 5 },
-        { n: 'Компараторы', a: 2, p: 5 },
-        { n: 'Редстоун-лампы', a: 2, p: 6 },
-        { n: 'Редстоун-факелы', a: 4, p: 4 },
-        { n: 'Блок редстоуна', a: 1, p: 8 },
-        { n: 'Блоки слизи', a: 2, p: 8 },
-        { n: 'Медовые блоки', a: 2, p: 6 },
-        { n: 'Динамит', a: 2, p: 9 },
-        { n: 'Око Края', a: 1, p: 16 },
-        { n: 'Слёзы гаста', a: 2, p: 18 },
-        { n: 'Кристаллы аметиста', a: 2, p: 9 },
-        { n: 'Скалк', a: 8, p: 7 }
-      ]
-    },
-    {
-      key: 'jewel', title: 'Ювелирная', lore: 'Алмазы, золото и самоцветы',
-      buy: [
-        { n: 'Алмаз', a: 1, p: 120 },
-        { n: 'Золотые слитки', a: 4, p: 20 },
-        { n: 'Лазурит', a: 4, p: 8 },
-        { n: 'Кварц', a: 6, p: 12 },
-        { n: 'Осколки аметиста', a: 4, p: 9 },
-        { n: 'Часы', a: 1, p: 24 },
-        { n: 'Золотые яблоки', a: 1, p: 38 },
-        { n: 'Золотая морковь', a: 2, p: 12 },
-        { n: 'Компас', a: 1, p: 24 },
-        { n: 'Изумруды', a: 2, p: 30 },
-        { n: 'Золотые самородки', a: 8, p: 5 },
-        { n: 'Зачарованное золотое яблоко', a: 1, p: 150 },
-        { n: 'Картины', a: 2, p: 20 },
-        { n: 'Золотой блок', a: 1, p: 60 },
-        { n: 'Аметистовый блок', a: 2, p: 15 },
-        { n: 'Пузырьки опыта', a: 4, p: 12 },
-        { n: 'Золотой шлем', a: 1, p: 20 },
-        { n: 'Золотые ботинки', a: 1, p: 18 },
-        { n: 'Алмазный блок', a: 1, p: 260 },
-        { n: 'Изумрудный блок', a: 1, p: 70 },
-        { n: 'Золотой нагрудник', a: 1, p: 34 },
-        { n: 'Золотые поножи', a: 1, p: 28 },
-        { n: 'Золотой меч', a: 1, p: 28 },
-        { n: 'Золотая кирка', a: 1, p: 30 },
-        { n: 'Золотой топор', a: 1, p: 28 },
-        { n: 'Золотая лопата', a: 1, p: 26 },
-        { n: 'Золотая мотыга', a: 1, p: 26 },
-        { n: 'Золотая конская броня', a: 1, p: 42 },
-        { n: 'Светокамень', a: 2, p: 22 },
-        { n: 'Грибной свет', a: 2, p: 16 },
-        { n: 'Морские фонари', a: 2, p: 22 },
-        { n: 'Призмариновые кристаллы', a: 4, p: 14 },
-        { n: 'Призмариновые осколки', a: 4, p: 12 },
-        { n: 'Слёзы гаста', a: 2, p: 28 },
-        { n: 'Стержни ифрита', a: 1, p: 24 },
-        { n: 'Жемчуг Края', a: 2, p: 24 }
-      ],
-      sell: [
-        { n: 'Алмаз', a: 1, p: 70 },
-        { n: 'Золотые слитки', a: 4, p: 16 },
-        { n: 'Золотые самородки', a: 16, p: 5 },
-        { n: 'Лазурит', a: 16, p: 7 },
-        { n: 'Кварц', a: 16, p: 12 },
-        { n: 'Осколки аметиста', a: 8, p: 8 },
-        { n: 'Изумруды', a: 2, p: 24 },
-        { n: 'Золотые яблоки', a: 1, p: 18 },
-        { n: 'Золотая морковь', a: 4, p: 10 },
-        { n: 'Часы', a: 1, p: 14 },
-        { n: 'Компас', a: 1, p: 14 },
-        { n: 'Золотая руда', a: 8, p: 12 },
-        { n: 'Железные слитки', a: 4, p: 6 },
-        { n: 'Медные слитки', a: 8, p: 6 },
-        { n: 'Золотой блок', a: 1, p: 30 },
-        { n: 'Аметистовый блок', a: 2, p: 8 },
-        { n: 'Пузырьки опыта', a: 4, p: 6 },
-        { n: 'Золотой шлем', a: 1, p: 9 },
-        { n: 'Алмазный блок', a: 1, p: 200 },
-        { n: 'Изумрудный блок', a: 1, p: 55 },
-        { n: 'Золотой нагрудник', a: 1, p: 14 },
-        { n: 'Золотые поножи', a: 1, p: 12 },
-        { n: 'Золотой меч', a: 1, p: 12 },
-        { n: 'Золотая кирка', a: 1, p: 13 },
-        { n: 'Золотой топор', a: 1, p: 12 },
-        { n: 'Золотая лопата', a: 1, p: 10 },
-        { n: 'Золотая мотыга', a: 1, p: 10 },
-        { n: 'Золотая конская броня', a: 1, p: 18 },
-        { n: 'Светокамень', a: 2, p: 9 },
-        { n: 'Грибной свет', a: 2, p: 6 },
-        { n: 'Морские фонари', a: 2, p: 9 },
-        { n: 'Призмариновые кристаллы', a: 4, p: 8 },
-        { n: 'Призмариновые осколки', a: 4, p: 6 },
-        { n: 'Слёзы гаста', a: 2, p: 12 },
-        { n: 'Стержни ифрита', a: 1, p: 12 },
-        { n: 'Жемчуг Края', a: 2, p: 12 }
-      ]
-    },
-    {
-      key: 'build', title: 'Стройматериалы', lore: 'Блоки и стройматериалы',
-      buy: [
-        { n: 'Камень', a: 16, p: 8 },
-        { n: 'Каменный кирпич', a: 8, p: 12 },
-        { n: 'Стекло', a: 8, p: 12 },
-        { n: 'Кирпичи', a: 8, p: 12 },
-        { n: 'Терракота', a: 8, p: 8 },
-        { n: 'Дубовые заборы', a: 8, p: 6 },
-        { n: 'Строительные леса', a: 6, p: 8 },
-        { n: 'Гранит', a: 8, p: 6 },
-        { n: 'Андезит', a: 8, p: 6 },
-        { n: 'Диорит', a: 8, p: 6 },
-        { n: 'Гладкий камень', a: 8, p: 8 },
-        { n: 'Каменные плиты', a: 16, p: 6 },
-        { n: 'Дубовые ступени', a: 8, p: 6 },
-        { n: 'Дубовые плиты', a: 16, p: 6 },
-        { n: 'Грязевой кирпич', a: 8, p: 10 },
-        { n: 'Глубинносланцевый кирпич', a: 8, p: 10 },
-        { n: 'Бамбуковые блоки', a: 4, p: 10 },
-        { n: 'Блоки мха', a: 4, p: 10 },
-        { n: 'Булыжник', a: 32, p: 8 },
-        { n: 'Глубинносланец', a: 16, p: 8 },
-        { n: 'Туф', a: 16, p: 7 },
-        { n: 'Полированный гранит', a: 8, p: 9 },
-        { n: 'Полированный андезит', a: 8, p: 9 },
-        { n: 'Полированный диорит', a: 8, p: 9 },
-        { n: 'Трещиноватый каменный кирпич', a: 8, p: 11 },
-        { n: 'Резной каменный кирпич', a: 4, p: 12 },
-        { n: 'Гладкий песчаник', a: 8, p: 9 },
-        { n: 'Песчаник', a: 16, p: 8 },
-        { n: 'Красный песчаник', a: 16, p: 8 },
-        { n: 'Белое витражное стекло', a: 8, p: 12 },
-        { n: 'Стеклянные панели', a: 16, p: 6 },
-        { n: 'Белый бетон', a: 8, p: 14 },
-        { n: 'Серый бетон', a: 8, p: 14 },
-        { n: 'Призмарин', a: 4, p: 18 },
-        { n: 'Тёмный призмарин', a: 4, p: 20 },
-        { n: 'Незерский кирпич', a: 8, p: 12 }
-      ],
-      sell: [
-        { n: 'Булыжник', a: 32, p: 6 },
-        { n: 'Песок', a: 32, p: 6 },
-        { n: 'Глиняные шарики', a: 16, p: 6 },
-        { n: 'Гравий', a: 16, p: 6 },
-        { n: 'Глубинносланец', a: 32, p: 6 },
-        { n: 'Туф', a: 16, p: 6 },
-        { n: 'Диорит', a: 16, p: 6 },
-        { n: 'Гранит', a: 16, p: 6 },
-        { n: 'Андезит', a: 16, p: 6 },
-        { n: 'Камень', a: 16, p: 5 },
-        { n: 'Терракота', a: 16, p: 5 },
-        { n: 'Стекло', a: 8, p: 5 },
-        { n: 'Красный песок', a: 32, p: 6 },
-        { n: 'Песчаник', a: 16, p: 6 },
-        { n: 'Грязь', a: 16, p: 6 },
-        { n: 'Глубинносланцевый кирпич', a: 8, p: 5 },
-        { n: 'Бамбуковые блоки', a: 4, p: 5 },
-        { n: 'Блоки мха', a: 4, p: 5 },
-        { n: 'Глина', a: 8, p: 7 },
-        { n: 'Снежные блоки', a: 4, p: 5 },
-        { n: 'Лёд', a: 8, p: 5 },
-        { n: 'Плотный лёд', a: 2, p: 7 },
-        { n: 'Кальцит', a: 16, p: 5 },
-        { n: 'Блоки капельника', a: 8, p: 5 },
-        { n: 'Капельник', a: 8, p: 4 },
-        { n: 'Базальт', a: 16, p: 5 },
-        { n: 'Гладкий базальт', a: 16, p: 5 },
-        { n: 'Чернокамень', a: 16, p: 5 },
-        { n: 'Эндский камень', a: 16, p: 5 },
-        { n: 'Призмарин', a: 4, p: 5 },
-        { n: 'Незерак', a: 32, p: 5 },
-        { n: 'Песок душ', a: 16, p: 5 },
-        { n: 'Почва душ', a: 16, p: 5 },
-        { n: 'Белое витражное стекло', a: 8, p: 5 },
-        { n: 'Светокамень', a: 2, p: 6 },
-        { n: 'Кирпичи', a: 8, p: 5 }
-      ]
-    },
-    {
-      key: 'farm', title: 'Ферма', lore: 'Урожай и продукты',
-      buy: [
-        { n: 'Хлеб', a: 6, p: 7 },
-        { n: 'Печёная картошка', a: 8, p: 7 },
-        { n: 'Морковь', a: 8, p: 6 },
-        { n: 'Свёкла', a: 8, p: 6 },
-        { n: 'Яйца', a: 4, p: 6 },
-        { n: 'Сырая говядина', a: 4, p: 8 },
-        { n: 'Тюки сена', a: 2, p: 14 },
-        { n: 'Картофель', a: 8, p: 6 },
-        { n: 'Курица', a: 4, p: 8 },
-        { n: 'Печенье', a: 8, p: 5 },
-        { n: 'Торт', a: 1, p: 20 },
-        { n: 'Тыквенный пирог', a: 4, p: 8 },
-        { n: 'Сахар', a: 4, p: 5 },
-        { n: 'Яблоки', a: 4, p: 7 },
-        { n: 'Грибной суп', a: 2, p: 12 },
-        { n: 'Свекольный суп', a: 2, p: 12 },
-        { n: 'Ведро молока', a: 1, p: 10 },
-        { n: 'Сушёная ламинария', a: 8, p: 7 },
-        { n: 'Свинина', a: 4, p: 8 },
-        { n: 'Баранина', a: 4, p: 8 },
-        { n: 'Кролик', a: 4, p: 8 },
-        { n: 'Треска', a: 4, p: 8 },
-        { n: 'Лосось', a: 4, p: 8 },
-        { n: 'Стейк', a: 4, p: 12 },
-        { n: 'Жареная свинина', a: 4, p: 12 },
-        { n: 'Жареная курица', a: 4, p: 12 },
-        { n: 'Жареная баранина', a: 4, p: 12 },
-        { n: 'Жареная треска', a: 4, p: 10 },
-        { n: 'Жареный лосось', a: 4, p: 10 },
-        { n: 'Кроличий суп', a: 1, p: 14 },
-        { n: 'Сладкие ягоды', a: 4, p: 6 },
-        { n: 'Светящиеся ягоды', a: 4, p: 8 },
-        { n: 'Ломтики арбуза', a: 8, p: 6 },
-        { n: 'Тыквы', a: 4, p: 6 },
-        { n: 'Пшеница', a: 8, p: 6 },
-        { n: 'Медовые бутылки', a: 2, p: 10 }
-      ],
-      sell: [
-        { n: 'Пшеница', a: 20, p: 6 },
-        { n: 'Картофель', a: 20, p: 6 },
-        { n: 'Морковь', a: 20, p: 6 },
-        { n: 'Свёкла', a: 20, p: 6 },
-        { n: 'Яйца', a: 8, p: 6 },
-        { n: 'Говядина', a: 8, p: 6 },
-        { n: 'Курица', a: 8, p: 6 },
-        { n: 'Тыквы', a: 8, p: 6 },
-        { n: 'Ломтики арбуза', a: 16, p: 5 },
-        { n: 'Яблоки', a: 8, p: 6 },
-        { n: 'Сладкие ягоды', a: 8, p: 5 },
-        { n: 'Тюки сена', a: 2, p: 6 },
-        { n: 'Хлеб', a: 6, p: 4 },
-        { n: 'Сахарный тростник', a: 16, p: 5 },
-        { n: 'Свинина', a: 8, p: 6 },
-        { n: 'Баранина', a: 8, p: 6 },
-        { n: 'Кролик', a: 8, p: 6 },
-        { n: 'Сушёная ламинария', a: 8, p: 5 },
-        { n: 'Треска', a: 8, p: 5 },
-        { n: 'Лосось', a: 8, p: 5 },
-        { n: 'Какао-бобы', a: 8, p: 5 },
-        { n: 'Светящиеся ягоды', a: 8, p: 6 },
-        { n: 'Тыквенный пирог', a: 2, p: 6 },
-        { n: 'Печенье', a: 4, p: 4 },
-        { n: 'Торт', a: 1, p: 8 },
-        { n: 'Грибной суп', a: 1, p: 5 },
-        { n: 'Сахар', a: 8, p: 4 },
-        { n: 'Семена пшеницы', a: 16, p: 4 },
-        { n: 'Семена свёклы', a: 8, p: 4 },
-        { n: 'Семена тыквы', a: 8, p: 4 },
-        { n: 'Семена арбуза', a: 8, p: 4 },
-        { n: 'Медовые бутылки', a: 2, p: 6 },
-        { n: 'Пчелиные соты', a: 4, p: 5 },
-        { n: 'Ведро молока', a: 1, p: 5 },
-        { n: 'Иглобрюхи', a: 2, p: 6 },
-        { n: 'Морская трава', a: 8, p: 4 }
-      ]
-    }
-  ];
-
-  var ICONS = {
-    forest: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 5h-2.5l3.5 5h-3l3 5H7l3-5H7l3.5-5H8z"/><path d="M12 18v3"/></svg>',
-    books: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M17 7h2v13h-2"/></svg>',
-    mine: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l9-9"/><path d="M9 7c3-2 8-2 11 1-3-1-5 0-7 2"/><path d="M11 11l4 4"/></svg>',
-    herbs: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="3"/><circle cx="16" cy="8" r="3"/><path d="M10 14l5-5"/></svg>',
-    redstone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>',
-    jewel: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5"/></svg>',
-    build: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="6" rx="1"/><rect x="3" y="13" width="18" height="6" rx="1"/><path d="M9 5v6M15 13v6"/></svg>',
-    farm: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8"/><path d="M12 8c-2-2-4-2-6-1 1 2 3 3 6 3M12 8c2-2 4-2 6-1-1 2-3 3-6 3M12 13c-2-2-4-2-6-1 1 2 3 3 6 3M12 13c2-2 4-2 6-1 1 2-3 3-6 3"/></svg>'
-  };
-
-  /* ---------- copy address ---------- */
+    /* ---------- copy address ---------- */
   var copyBtn = document.getElementById('copy-address');
   var note = document.getElementById('copy-note');
 
@@ -2118,40 +1757,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     });
   }
 
-  /* ---------- market tabs ---------- */
-  var tabsBox = document.getElementById('shop-tabs');
-  var panel = document.getElementById('shop-panel');
-  var titleEl = document.getElementById('shop-title');
-  var loreEl = document.getElementById('shop-lore');
-  var buyEl = document.getElementById('shop-buy');
-  var sellEl = document.getElementById('shop-sell');
-  var tabs = [];
-
-  var badgeEl = document.getElementById('shop-badge');
-  var searchEl = document.getElementById('shop-search');
-  var filtersEl = document.getElementById('shop-filters');
-  var countEl = document.getElementById('market-count');
-  var shopCopyBtn = document.getElementById('shop-copy');
   var toastEl = document.getElementById('site-toast');
   var toastTimer = null;
-  var activeShopKey = '';
-  var marketMode = 'all';
-  var marketQuery = '';
-  var currentView = { title: '', buy: [], sell: [] };
-  var MARKET_MODES = [
-    { key: 'all', label: 'Все товары' },
-    { key: 'buy', label: 'Купить у лавки' },
-    { key: 'sell', label: 'Скупаем у тебя' },
-    { key: 'cheap', label: 'До $10' }
-  ];
-  var TOTAL_OFFERS = 0;
-  for (var si = 0; si < SHOPS.length; si++) TOTAL_OFFERS += SHOPS[si].buy.length + SHOPS[si].sell.length;
-
-  function normalize(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').trim(); }
-  function getShop(key) {
-    for (var i = 0; i < SHOPS.length; i++) { if (SHOPS[i].key === key) return SHOPS[i]; }
-    return null;
-  }
   function showSiteToast(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
@@ -2160,281 +1767,10 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-show'); }, 2600);
   }
   window.__W1_toast = showSiteToast;
-
-  function copyToClipboard(text, done) {
-    var p = null;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try { p = navigator.clipboard.writeText(text); } catch (e) { p = null; }
-    }
-    if (p && typeof p.then === 'function') {
-      p.then(function () { done(true); }, function () { done(fallbackCopy(text)); });
-    } else {
-      done(fallbackCopy(text));
-    }
-  }
-
-  function copyPosition(o, shopTitle, kind) {
-    var line = (shopTitle ? '[' + shopTitle + '] ' : '') + o.n + ' — $' + o.p + ' за ' + o.a + ' шт. (' + (kind === 'buy' ? 'покупка' : 'скупка') + ')';
-    copyToClipboard(line, function (ok) {
-      showSiteToast(ok ? 'Позиция скопирована: ' + o.n : 'Не удалось скопировать позицию');
-    });
-  }
-
-  function offerRow(o, shopTitle, kind) {
-    var li = document.createElement('li');
-    li.className = 'offer';
-    li.tabIndex = 0;
-    li.setAttribute('role', 'button');
-    li.setAttribute('title', 'Нажми, чтобы скопировать позицию');
-    var name = document.createElement('span');
-    name.className = 'offer__name';
-    name.textContent = o.n;
-    var amt = document.createElement('em');
-    amt.textContent = '×' + o.a;
-    name.appendChild(amt);
-    if (shopTitle) {
-      var sh = document.createElement('span');
-      sh.className = 'offer__shop';
-      sh.textContent = shopTitle;
-      name.appendChild(sh);
-    }
-    var price = document.createElement('span');
-    price.className = 'offer__price';
-    price.textContent = '$' + o.p;
-    li.appendChild(name);
-    li.appendChild(price);
-    li.addEventListener('click', function () { copyPosition(o, shopTitle, kind); });
-    li.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyPosition(o, shopTitle, kind); }
-    });
-    return li;
-  }
-
-  function renderOfferEntries(list, entries, kind, emptyText) {
-    list.textContent = '';
-    if (!entries.length) {
-      var empty = document.createElement('li');
-      empty.className = 'shop__empty';
-      empty.textContent = emptyText || 'Ничего не найдено';
-      list.appendChild(empty);
-      return;
-    }
-    entries.forEach(function (entry) { list.appendChild(offerRow(entry.o, entry.shopTitle, kind)); });
-  }
-
-  function updateModeButtons() {
-    if (!filtersEl) return;
-    var btns = filtersEl.querySelectorAll('.market-chip');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === marketMode ? 'true' : 'false');
-    }
-  }
-
-  function renderMarket() {
-    var q = normalize(marketQuery);
-    if (marketMode === 'all' && !q) {
-      var shop = getShop(activeShopKey) || SHOPS[0];
-      if (!shop) return;
-      titleEl.textContent = shop.title;
-      loreEl.textContent = shop.lore;
-      panel.setAttribute('aria-labelledby', 'tab-' + shop.key);
-      if (badgeEl) badgeEl.textContent = shop.buy.length + ' на покупку · ' + shop.sell.length + ' на скупку · 2 страницы';
-      currentView = {
-        title: shop.title,
-        buy: shop.buy.map(function (o) { return { o: o, shopTitle: '' }; }),
-        sell: shop.sell.map(function (o) { return { o: o, shopTitle: '' }; })
-      };
-      renderOfferEntries(buyEl, currentView.buy, 'buy', 'Нет позиций на покупку');
-      renderOfferEntries(sellEl, currentView.sell, 'sell', 'Нет позиций на скупку');
-      if (countEl) countEl.textContent = TOTAL_OFFERS + ' позиций · ' + SHOPS.length + ' лавок';
-      return;
-    }
-
-    var entriesBuy = [];
-    var entriesSell = [];
-    SHOPS.forEach(function (s) {
-      var shopHit = q && normalize(s.title).indexOf(q) !== -1;
-      s.buy.forEach(function (o) {
-        var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
-        if ((marketMode === 'all' || marketMode === 'buy' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) {
-          entriesBuy.push({ o: o, shopTitle: s.title });
-        }
-      });
-      s.sell.forEach(function (o) {
-        var nameHit = !q || normalize(o.n).indexOf(q) !== -1;
-        if ((marketMode === 'all' || marketMode === 'sell' || (marketMode === 'cheap' && o.p <= 10)) && (!q || shopHit || nameHit)) {
-          entriesSell.push({ o: o, shopTitle: s.title });
-        }
-      });
-    });
-
-    var modeLabel = '';
-    for (var mi = 0; mi < MARKET_MODES.length; mi++) { if (MARKET_MODES[mi].key === marketMode) modeLabel = MARKET_MODES[mi].label; }
-    var total = entriesBuy.length + entriesSell.length;
-    titleEl.textContent = q ? 'Поиск: «' + marketQuery.trim() + '»' : 'Фильтр: ' + modeLabel;
-    loreEl.textContent = q ? 'Ищем по всем ' + SHOPS.length + ' лавкам — и покупка, и скупка.' : 'Показаны позиции из всех лавок по фильтру «' + modeLabel + '».';
-    panel.setAttribute('aria-labelledby', 'shop-title');
-    if (badgeEl) badgeEl.textContent = 'Найдено позиций: ' + total;
-    currentView = { title: titleEl.textContent, buy: entriesBuy, sell: entriesSell };
-    renderOfferEntries(buyEl, entriesBuy, 'buy', 'По этому запросу покупать нечего');
-    renderOfferEntries(sellEl, entriesSell, 'sell', 'По этому запросу скупать нечего');
-    if (countEl) countEl.textContent = 'Найдено: ' + total;
-  }
-
-  function activateTab(key, doFocus) {
-    var shop = getShop(key);
-    if (!shop) return;
-    activeShopKey = key;
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('data-key') === key;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.setAttribute('tabindex', on ? '0' : '-1');
-      if (on && doFocus) t.focus();
-    });
-    renderMarket();
-  }
-
-  if (tabsBox) {
-    SHOPS.forEach(function (s) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'tab';
-      b.id = 'tab-' + s.key;
-      b.setAttribute('role', 'tab');
-      b.setAttribute('data-key', s.key);
-      b.setAttribute('aria-selected', 'false');
-      b.setAttribute('aria-controls', 'shop-panel');
-      b.setAttribute('tabindex', '-1');
-      var ico = document.createElement('span');
-      ico.className = 'ico';
-      ico.setAttribute('aria-hidden', 'true');
-      ico.innerHTML = ICONS[s.key] || '';
-      var label = document.createElement('span');
-      label.textContent = s.title;
-      b.appendChild(ico);
-      b.appendChild(label);
-      tabsBox.appendChild(b);
-      tabs.push(b);
-    });
-
-    function selectedIndex() {
-      for (var i = 0; i < tabs.length; i++) {
-        if (tabs[i].getAttribute('aria-selected') === 'true') return i;
-      }
-      return -1;
-    }
-
-    function navBaseIndex(e) {
-      var tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
-      if (tab) return tabs.indexOf(tab);
-      var active = document.activeElement;
-      if (active && active.getAttribute && active.getAttribute('role') === 'tab') return tabs.indexOf(active);
-      var sel = selectedIndex();
-      return sel < 0 ? 0 : sel;
-    }
-
-    function moveTab(base, absolute) {
-      var next = typeof absolute === 'number' ? absolute : (base + 1 + tabs.length) % tabs.length;
-      next = (next + tabs.length) % tabs.length;
-      activateTab(SHOPS[next].key, false);
-    }
-
-    /* Клик и стрелки обрабатываются на уровне документа: вкладки могут
-       переключаться и без фокуса на кнопке (программный клик, хоткеи). */
-    document.addEventListener('click', function (e) {
-      var target = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
-      if (!target || !tabsBox.contains(target)) return;
-      var key = target.getAttribute('data-key');
-      if (key) {
-        if (searchEl) searchEl.value = '';
-        marketQuery = '';
-        marketMode = 'all';
-        updateModeButtons();
-        activateTab(key, false);
-      }
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      var tab = e.target && e.target.closest ? e.target.closest('[role="tab"]') : null;
-      var active = document.activeElement;
-      var inTabs = tab || (active && active.getAttribute && active.getAttribute('role') === 'tab');
-      var isPageLevel = (e.target === document || e.target === document.body || e.target === document.documentElement);
-      if (!inTabs && !isPageLevel) return;
-      var base = navBaseIndex(e);
-      if (e.key === 'ArrowRight') { e.preventDefault(); moveTab(base); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); moveTab(base, base - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); moveTab(base, 0); }
-      else if (e.key === 'End') { e.preventDefault(); moveTab(base, tabs.length - 1); }
-    });
-
-    activateTab(SHOPS[0].key, false);
-  }
-
-  if (filtersEl) {
-    MARKET_MODES.forEach(function (m) {
-      var chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'market-chip';
-      chip.setAttribute('data-mode', m.key);
-      chip.setAttribute('aria-pressed', m.key === marketMode ? 'true' : 'false');
-      chip.textContent = m.label;
-      chip.addEventListener('click', function () {
-        marketMode = m.key;
-        updateModeButtons();
-        renderMarket();
-      });
-      filtersEl.appendChild(chip);
-    });
-  }
-
-  if (searchEl) {
-    searchEl.addEventListener('input', function () {
-      marketQuery = searchEl.value || '';
-      renderMarket();
-    });
-  }
-
-  if (shopCopyBtn) {
-    shopCopyBtn.addEventListener('click', function () {
-      var lines = [currentView.title + ' — торговый ряд W1NESWORLD', ''];
-      lines.push('КУПИТЬ У ЛАВКИ:');
-      if (currentView.buy.length) {
-        currentView.buy.forEach(function (e) { lines.push('• ' + (e.shopTitle ? '[' + e.shopTitle + '] ' : '') + e.o.n + ' ×' + e.o.a + ' — $' + e.o.p); });
-      } else {
-        lines.push('— нет позиций —');
-      }
-      lines.push('', 'СКУПАЕМ У ТЕБЯ:');
-      if (currentView.sell.length) {
-        currentView.sell.forEach(function (e) { lines.push('• ' + (e.shopTitle ? '[' + e.shopTitle + '] ' : '') + e.o.n + ' ×' + e.o.a + ' — $' + e.o.p); });
-      } else {
-        lines.push('— нет позиций —');
-      }
-      var oldLabel = shopCopyBtn.textContent;
-      copyToClipboard(lines.join('\n'), function (ok) {
-        showSiteToast(ok ? 'Прайс скопирован в буфер' : 'Не удалось скопировать прайс');
-        shopCopyBtn.textContent = ok ? 'Скопировано ✓' : 'Не вышло :(';
-        window.setTimeout(function () { shopCopyBtn.textContent = oldLabel; }, 2200);
-      });
-    });
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
-    if (!searchEl) return;
-    e.preventDefault();
-    searchEl.focus();
-    searchEl.select();
-  });
-
-  if (countEl) countEl.textContent = TOTAL_OFFERS + ' позиций · ' + SHOPS.length + ' лавок';
 })();
 </script>
 
-<button class="to-top" type="button" aria-label="Наверх">↑</button>
+<button class="to-top" id="to-top" type="button" aria-label="Вернуться наверх" title="Наверх"><span class="to-top__arrow" aria-hidden="true">↑</span><span>Наверх</span></button>
 
 <script>
 (function () {
@@ -2450,7 +1786,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     var max = Math.max(1, root.scrollHeight - window.innerHeight);
     if (bar) bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)).toFixed(4) + ')';
     if (header) header.classList.toggle('is-stuck', y > 8);
-    if (top) top.classList.toggle('show', y > 520);
+    if (top) top.classList.toggle('show', y > 300);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
@@ -2466,15 +1802,18 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (el) map.push({ a: a, el: el });
   });
-  if ('IntersectionObserver' in window && map.length) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        map.forEach(function (m) { m.a.classList.toggle('is-active', m.el === en.target); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    map.forEach(function (m) { spy.observe(m.el); });
+  function updateSpy() {
+    var line = window.innerHeight * 0.47;
+    var current = null;
+    for (var i = 0; i < map.length; i++) {
+      var r = map[i].el.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { current = map[i]; break; }
+    }
+    map.forEach(function (m) { m.a.classList.toggle('is-active', m === current); });
   }
+  window.addEventListener('scroll', updateSpy, { passive: true });
+  window.addEventListener('resize', updateSpy);
+  updateSpy();
 
   if (!reduce && 'IntersectionObserver' in window) {
     var sel = '.section .section__head, .rank, .svc, .feature, .step, .why li, .rules-card, .rules__banner, .warp, .shop, .tabs, .gallery .shot, .callout';
@@ -2612,6 +1951,10 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     box.classList.toggle('is-on', state === 'on');
     box.classList.toggle('is-off', state === 'off');
     txt.innerHTML = text;
+  }
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+    show('', 'Статус сервера виден на опубликованном сайте');
+    return;
   }
   function poll() {
     var ctl = null;
@@ -2809,6 +2152,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       { key: 'start', label: 'Старт', re: /зайти|офлайн|версия|лиценз|подключ/i },
       { key: 'order', label: 'Порядок', re: /правил|читы|бан|мут|pvp|приватиз|оскорб/i },
       { key: 'money', label: 'Экономика', re: /деньги|руд|заработать|баланс/i },
+      { key: 'world', label: 'Мир', re: /winter|wonderland|печеньк|дед мороз|сайдбар|npc|статичн/i },
       { key: 'donate', label: 'Донат', re: /донат|ранг|услуг|разбан|размут/i }
     ];
     var faqCat = 'all';
@@ -2862,6 +2206,280 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     }
     if (faqSearch) faqSearch.addEventListener('input', applyFaq);
     applyFaq();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  function toast(msg) {
+    if (typeof window.__W1_toast === 'function') window.__W1_toast(msg);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copyText(text, done) {
+    var p = null;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { p = navigator.clipboard.writeText(text); } catch (e) { p = null; }
+    }
+    if (p && typeof p.then === 'function') {
+      p.then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!el) return;
+    var text = el.getAttribute('data-copy') || '';
+    var old = el.textContent;
+    copyText(text, function (ok) {
+      toast(ok ? 'Скопировано: ' + text : 'Не удалось скопировать — выдели вручную: ' + text);
+      if (ok) {
+        el.textContent = 'Скопировано ✓';
+        window.setTimeout(function () { el.textContent = old; }, 1800);
+      }
+    });
+  });
+
+  /* ---------- снегопад ---------- */
+  var canvas = document.getElementById('snow-canvas');
+  var snowBtn = document.getElementById('snow-toggle');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var snowOn = true;
+  var flakes = [];
+  var snowW = 0, snowH = 0, snowDpr = 1, snowRaf = 0, snowLast = 0;
+
+  function snowResize() {
+    if (!ctx) return;
+    snowDpr = Math.min(2, window.devicePixelRatio || 1);
+    snowW = window.innerWidth;
+    snowH = window.innerHeight;
+    canvas.width = Math.round(snowW * snowDpr);
+    canvas.height = Math.round(snowH * snowDpr);
+    canvas.style.width = snowW + 'px';
+    canvas.style.height = snowH + 'px';
+    ctx.setTransform(snowDpr, 0, 0, snowDpr, 0, 0);
+  }
+  function snowSeed() {
+    flakes = [];
+    if (!snowW || !snowH) return;
+    var target = Math.max(90, Math.min(240, Math.round(snowW * snowH / 7000)));
+    for (var i = 0; i < target; i++) {
+      var depth = Math.random();
+      var big = depth > 0.86;
+      flakes.push({
+        x: Math.random() * (snowW + 40) - 20,
+        y: Math.random() * snowH,
+        r: big ? 2.0 + Math.random() * 1.4 : 0.7 + depth * 1.3,
+        s: big ? 1.7 + Math.random() * 1.2 : 0.75 + depth * 1.45,
+        drift: (Math.random() - 0.5) * 0.22,
+        sway: 0.06 + Math.random() * 0.2,
+        phase: Math.random() * Math.PI * 2,
+        alpha: big ? 0.45 + Math.random() * 0.3 : 0.28 + Math.random() * 0.42,
+        big: big
+      });
+    }
+  }
+  function drawFlake(f) {
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(240,250,255,' + f.alpha.toFixed(2) + ')';
+    if (f.big) {
+      ctx.shadowColor = 'rgba(190,230,255,.85)';
+      ctx.shadowBlur = 6;
+    }
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+    if (f.big) ctx.shadowBlur = 0;
+  }
+  function snowDraw(step, advance) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, snowW, snowH);
+    if (!snowOn) return;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      if (advance) {
+        var dt = Math.min(2.5, step || 1);
+        f.y += f.s * dt;
+        f.x += (Math.sin(f.phase) * f.sway + f.drift) * dt;
+        f.phase += 0.018 * dt;
+        if (f.y > snowH + 6) { f.y = -6; f.x = Math.random() * snowW; }
+        if (f.x < -12) f.x = snowW + 10;
+        else if (f.x > snowW + 12) f.x = -10;
+      }
+      drawFlake(f);
+    }
+  }
+  function snowLoop(now) {
+    snowRaf = 0;
+    if (!snowOn || !ctx) return;
+    var step = snowLast ? (now - snowLast) / 16.7 : 1;
+    snowLast = now;
+    snowDraw(step, true);
+    snowRaf = window.requestAnimationFrame(snowLoop);
+  }
+  function setSnow(on) {
+    snowOn = !!on;
+    if (snowBtn) {
+      snowBtn.setAttribute('aria-pressed', snowOn ? 'true' : 'false');
+      snowBtn.textContent = snowOn ? 'Снегопад: вкл' : 'Снегопад: выкл';
+    }
+    if (snowRaf) { window.cancelAnimationFrame(snowRaf); snowRaf = 0; }
+    if (snowOn) {
+      if (!flakes.length) snowSeed();
+      snowLast = 0;
+      snowDraw(1, false);
+      snowRaf = window.requestAnimationFrame(snowLoop);
+    } else if (ctx) {
+      ctx.clearRect(0, 0, snowW, snowH);
+    }
+  }
+  if (ctx) {
+    snowResize();
+    snowSeed();
+    setSnow(true);
+    if (snowBtn) snowBtn.addEventListener('click', function () { setSnow(!snowOn); });
+    window.addEventListener('resize', function () { snowResize(); snowSeed(); snowDraw(1, false); });
+  }
+
+  /* ---------- карта приключений ---------- */
+  var SPOTS = {
+    spawn: {
+      title: 'Спавн', coords: 'x 275.6 · y 89 · z 305.4', cmd: '/spawn',
+      text: 'Точка /spawn (275.57, 305.44) из Essentials spawn.yml. Сердце сервера и безопасная зона: PvP, ТНТ, огонь и криперы отключены.'
+    },
+    trade: {
+      title: 'Торговый ряд', coords: 'x 322.5 · y 84 · z 268.0', cmd: '/warp tradeholls',
+      text: 'Варп /warp tradeholls (322.52, 267.98) — 60 блоков на северо-восток от спавна. 8 лавок с NPC-торговцами и 576 позициями: по 36 на покупку и 36 на скупку в каждой.'
+    },
+    farm: {
+      title: 'Автошахта', coords: 'x 381.2 · y 84 · z 280.2', cmd: '/warp farmstone',
+      text: 'Варп /warp farmstone (381.18, 280.24) — 109 блоков от спавна. Сама яма MineRegen выделена на карте: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Руда возвращается через 10 секунд.'
+    },
+    mine: {
+      title: 'Яма MineRegen', coords: 'x 394.5 · y 69–83 · z 269.5', cmd: '/tp 394.5 84 269.5',
+      text: 'Яма MineRegen: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Порода заполняется после выработки, руды возвращаются через 10 секунд. Точка вылета наверх из скрипта — 394.5, 84, 269.5.'
+    },
+    jail: {
+      title: 'Тюрьма', coords: 'x 365.5 · y 84 · z 306.5', cmd: '/warp jail',
+      text: 'Варп /warp jail (365.5, 306.5) — 90 блоков на восток от спавна. Место для нарушителей правил.'
+    },
+    newyear: {
+      title: 'Новый год 2027', coords: 'x 370.2 · y 85 · z 369.9', cmd: '/warp newyear2027',
+      text: 'Варп /warp newyear2027 (370.25, 369.93) — 115 блоков от спавна, новогодняя зона рядом с Дедом Морозом и Печенькиным.'
+    },
+    ded: {
+      title: 'Дед Мороз', coords: 'x 388.5 · y 89 · z 371.5', cmd: '/tp 388.5 89 371.5',
+      text: 'NPC Дед Мороз (388.5, 89, 371.5) — 131 блок от спавна. Квесты «Шахтёр» и «Охотник» и мини-игры «Ёлка», «Снежки» и «Подарок». Стоит статично.'
+    },
+    cookies: {
+      title: 'Печенькин', coords: 'x 393.5 · y 90 · z 364.5', cmd: '/tp 393.5 90 364.5',
+      text: 'NPC Печенькин (393.5, 90, 364.5) — 132 блока от спавна. Пекарь: продаёт печенье дорого, скупает средне, даёт квесты.'
+    },
+    winter: {
+      title: 'Winter Wonderland', coords: 'x −39202 · y 64–171 · z 653', cmd: '/tp -39202 70 653',
+      text: 'Зимняя локация в 39 479 блоках к западу от спавна: X −39330…−39075, Z 575…732, Y 64–171; 256×158 блоков, 154 164 блока и 176 блок-энтити. Варп /warp novigod27 — на x −39291, z 621.'
+    }
+  };
+  var mapTitle = document.getElementById('map-title');
+  var mapText = document.getElementById('map-text');
+  var mapCoords = document.getElementById('map-coords');
+  var mapCmd = document.getElementById('map-cmd');
+  var mapCopy = document.getElementById('map-copy');
+  var spotButtons = Array.prototype.slice.call(document.querySelectorAll('[data-spot]'));
+  var currentSpot = '';
+
+  function selectSpot(key) {
+    var spot = SPOTS[key];
+    if (!spot) return;
+    currentSpot = key;
+    if (mapTitle) mapTitle.textContent = spot.title;
+    if (mapText) mapText.textContent = spot.text;
+    if (mapCoords) mapCoords.textContent = spot.coords;
+    if (mapCmd) mapCmd.textContent = spot.cmd;
+    if (mapCopy) {
+      mapCopy.setAttribute('data-copy', spot.cmd);
+      mapCopy.textContent = 'Скопировать команду';
+    }
+    spotButtons.forEach(function (btn) {
+      var active = btn.getAttribute('data-spot') === key;
+      btn.classList.toggle('is-active', active);
+      if (btn.classList.contains('map-pin')) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      else btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  spotButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { selectSpot(btn.getAttribute('data-spot')); });
+  });
+  if (spotButtons.length) selectSpot('spawn');
+
+  /* ---------- рулетка приключений ---------- */
+  var IDEAS = [
+    { t: 'Проверь торговый ряд: может, чего-то не хватает?', c: '/warp tradeholls' },
+    { t: 'Съезди на автошахту за рудой и сдай добычу скупщику.', c: '/warp farmstone' },
+    { t: 'Загляни в Winter Wonderland — там сейчас самая зимняя атмосфера.', c: '/tp -39202 70 653' },
+    { t: 'Попроси у Деда Мороза квест и сыграй в «Снежки».', c: '/tp 388 89 371' },
+    { t: 'Купи печеньку у Печенькина и поддержи пекаря.', c: '/tp 393 90 364' },
+    { t: 'Проверь свой баланс и загляни в /kit, если у тебя есть ранг.', c: '/balance' },
+    { t: 'Проверь сайдбар со статистикой: /sb.', c: '/sb' },
+    { t: 'Собери клан до 8 человек и позови друзей.', c: '/spawn' },
+    { t: 'Продай лишние ресурсы на торговом ряду.', c: '/warp tradeholls' }
+  ];
+  var rouletteBtn = document.getElementById('roulette-btn');
+  var rouletteResult = document.getElementById('roulette-result');
+  var rouletteCmd = document.getElementById('roulette-cmd');
+  var rouletteCopy = document.getElementById('roulette-copy');
+  var lastIdea = -1;
+  if (rouletteBtn && rouletteResult && rouletteCmd) {
+    rouletteBtn.addEventListener('click', function () {
+      var idx;
+      do { idx = Math.floor(Math.random() * IDEAS.length); } while (IDEAS.length > 1 && idx === lastIdea);
+      lastIdea = idx;
+      var idea = IDEAS[idx];
+      rouletteResult.textContent = idea.t;
+      rouletteResult.className = 'roulette-result is-rolled';
+      rouletteCmd.textContent = idea.c;
+      if (rouletteCopy) rouletteCopy.setAttribute('data-copy', idea.c);
+      toast('Идея: ' + idea.t);
+    });
+  }
+
+  /* ---------- печенька ---------- */
+  var cookieBtn = document.getElementById('cookie-btn');
+  var cookieCount = document.getElementById('cookie-count');
+  var cookieNote = document.getElementById('cookie-note');
+  var cookies = 0;
+  var COOKIE_NOTES = [
+    'Печенькин доволен!',
+    'Ещё одна — и точно хватит.',
+    'Печенье хрустит, настроение растёт.',
+    'Печенькин шепчет: «ещё одну».',
+    'Кажется, печеньки никогда не кончатся.'
+  ];
+  if (cookieBtn) {
+    cookieBtn.addEventListener('click', function () {
+      cookies += 1;
+      if (cookieCount) cookieCount.textContent = String(cookies);
+      if (cookieNote) cookieNote.textContent = COOKIE_NOTES[(cookies - 1) % COOKIE_NOTES.length];
+      cookieBtn.classList.add('is-pop');
+      window.setTimeout(function () { cookieBtn.classList.remove('is-pop'); }, 180);
+      if (cookies === 5 || cookies === 10) toast('Печенькин доволен: печенек испечено — ' + cookies + '!');
+    });
   }
 })();
 </script>
