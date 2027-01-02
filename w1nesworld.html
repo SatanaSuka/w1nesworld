@@ -179,6 +179,11 @@ h1{margin:0 0 14px;font:700 clamp(40px,7vw,84px)/1.02 var(--font);letter-spacing
 .live-status.is-on .live-status__dot{background:var(--green);box-shadow:0 0 12px var(--green)}
 .live-status.is-off .live-status__dot{background:#ff6f61;box-shadow:0 0 12px #ff6f61}
 .live-status b{color:#fff}
+.live-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 auto 14px}
+.live-row .live-status{margin:0}
+.live-counters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.live-counter{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:.86rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.live-counter b{color:#fff}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:4px}
 .stats{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:30px 0 0;padding:0}
 .stats li{min-width:132px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
@@ -602,7 +607,13 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
           <button class="btn btn--gold" id="copy-address" type="button" data-address="W1nesWorld.aternos.me:53389">Скопировать адрес</button>
         </div>
         <p class="copy-note" id="copy-note" aria-live="polite"></p>
-        <p class="live-status" id="live-status" aria-live="polite"><span class="live-status__dot" aria-hidden="true"></span><span class="live-status__text">Проверяем статус сервера…</span></p>
+        <div class="live-row">
+          <p class="live-status" id="live-status" aria-live="polite"><span class="live-status__dot" aria-hidden="true"></span><span class="live-status__text">Проверяем статус сервера…</span></p>
+          <div class="live-counters" aria-label="Живая статистика игроков">
+            <span class="live-counter">В онлайне: <b id="players-online">—</b></span>
+            <span class="live-counter">Уже играли: <b id="players-total">13</b></span>
+          </div>
+        </div>
 
         <div class="hero__cta">
           <a class="btn btn--primary" href="#connect">Как зайти на сервер</a>
@@ -1525,10 +1536,33 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
   var box = document.getElementById('live-status');
   if (!box || !window.fetch) return;
   var txt = box.querySelector('.live-status__text');
+  var onlineEl = document.getElementById('players-online');
+  var totalEl = document.getElementById('players-total');
+  var lastTotal = 13;
   function show(state, text) {
     box.classList.toggle('is-on', state === 'on');
     box.classList.toggle('is-off', state === 'off');
     txt.innerHTML = text;
+  }
+  function setOnline(n) {
+    if (onlineEl) onlineEl.textContent = String(n);
+  }
+  function setTotal(n) {
+    if (totalEl && typeof n === 'number' && !isNaN(n)) {
+      lastTotal = n;
+      totalEl.textContent = String(n);
+    }
+  }
+  function parseTotal(j) {
+    var texts = [];
+    if (j.version && j.version.name_clean) texts.push(j.version.name_clean);
+    if (j.version && j.version.name) texts.push(j.version.name);
+    if (j.motd && j.motd.clean) texts.push(j.motd.clean);
+    for (var i = 0; i < texts.length; i++) {
+      var m = /Играли:\s*(\d+)/i.exec(String(texts[i]));
+      if (m) return parseInt(m[1], 10);
+    }
+    return null;
   }
   if (location.protocol !== 'http:' && location.protocol !== 'https:') {
     show('', 'Статус сервера виден на опубликованном сайте');
@@ -1545,9 +1579,14 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
         if (!j || typeof j.online !== 'boolean') { show('', 'Статус сервера узнать не удалось'); return; }
         if (j.online) {
           var p = j.players || {};
-          var extra = (j.version && j.version.name_clean) ? ' · ' + j.version.name_clean : '';
-          show('on', 'Сервер онлайн · <b>' + (p.online || 0) + '</b>/' + (p.max || 20) + extra);
+          var online = p.online || 0;
+          setOnline(online);
+          var total = parseTotal(j);
+          if (total !== null) setTotal(total);
+          show('on', 'Сервер онлайн');
         } else {
+          setOnline(0);
+          setTotal(lastTotal);
           show('off', 'Сервер сейчас офлайн');
         }
       })
@@ -1557,7 +1596,7 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
       });
   }
   poll();
-  setInterval(poll, 60000);
+  setInterval(poll, 30000);
 })();
 </script>
 
