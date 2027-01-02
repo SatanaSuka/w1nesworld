@@ -1555,6 +1555,7 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
   }
   function parseTotal(j) {
     var texts = [];
+    if (j.server && j.server.name) texts.push(j.server.name);
     if (j.version && j.version.name_clean) texts.push(j.version.name_clean);
     if (j.version && j.version.name) texts.push(j.version.name);
     if (j.motd && j.motd.clean) texts.push(j.motd.clean);
@@ -1572,14 +1573,14 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
     var ctl = null;
     try { ctl = new AbortController(); } catch (e) {}
     var timer = setTimeout(function () { if (ctl) { try { ctl.abort(); } catch (e) {} } }, 8000);
-    fetch('https://api.mcstatus.io/v2/status/java/W1nesWorld.aternos.me', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    fetch('https://mcapi.us/server/status?ip=W1nesWorld.aternos.me&port=53389', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         clearTimeout(timer);
         if (!j || typeof j.online !== 'boolean') { show('', 'Статус сервера узнать не удалось'); return; }
         if (j.online) {
           var p = j.players || {};
-          var online = p.online || 0;
+          var online = (typeof p.now === 'number') ? p.now : ((typeof p.online === 'number') ? p.online : 0);
           setOnline(online);
           var total = parseTotal(j);
           if (total !== null) setTotal(total);
