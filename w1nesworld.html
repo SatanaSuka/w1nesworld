@@ -554,6 +554,21 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
 .warp .cmd{color:#2a1600;background:linear-gradient(135deg,#ffd76a,#ffb661);border-color:transparent}
 .site-footer{border-top-color:rgba(159,226,255,.2);background:linear-gradient(180deg,transparent,rgba(5,12,26,.72))}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* красивый hover донат-рангов */
+.rank{will-change:transform;isolation:isolate;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease,background .3s ease}
+.rank > *{position:relative;z-index:1}
+.rank::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.16) 46%,transparent 64%);transform:translateX(-125%);transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.rank:hover{transform:translateY(-8px) scale(1.025)!important;border-color:var(--rc,#ffd34d)!important;box-shadow:0 28px 58px -22px #000,0 0 46px -12px var(--rc,#ffd34d),inset 0 1px 0 rgba(255,255,255,.18)!important;z-index:2}
+.rank:hover::after{transform:translateX(125%)}
+.rank:hover::before{height:4px;box-shadow:0 0 16px var(--rc,#ffd34d);opacity:1}
+.rank__gem{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.rank:hover .rank__gem{transform:rotate(45deg) scale(1.22);box-shadow:inset 2px 2px 0 rgba(255,255,255,.45),inset -2px -2px 0 rgba(0,0,0,.35),0 0 22px var(--rc,#ffd34d),0 0 40px var(--rc,#ffd34d)}
+.rank__name{transition:letter-spacing .3s ease}
+.rank:hover .rank__name{letter-spacing:.055em}
+.rank__price{transition:text-shadow .3s ease,transform .3s ease}
+.rank:hover .rank__price{text-shadow:0 0 22px var(--rc,#ffd34d),0 0 10px rgba(255,215,106,.7);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.rank,.rank::after,.rank__gem,.rank__name,.rank__price{transition:none!important}.rank:hover{transform:none!important}}
 </style>
 </head>
 <body>
@@ -987,7 +1002,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">49 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>5</b></p>
         </article>
         <article class="rank" id="rank-premium" style="--rc:#ff8fe6">
           <div class="rank__top">
@@ -997,7 +1011,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">99 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>10</b></p>
         </article>
         <article class="rank" id="rank-deluxe" style="--rc:#5ae0e0">
           <div class="rank__top">
@@ -1007,7 +1020,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">199 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>12</b></p>
         </article>
         <article class="rank" id="rank-elite" style="--rc:#5c8dff">
           <div class="rank__top">
@@ -1017,7 +1029,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">349 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>15</b></p>
         </article>
         <article class="rank" id="rank-legend" style="--rc:#ffc04d">
           <div class="rank__top">
@@ -1027,7 +1038,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">599 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>20</b></p>
         </article>
         <article class="rank" id="rank-titan" style="--rc:#ff6f61">
           <div class="rank__top">
@@ -1037,7 +1047,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">899 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>25</b></p>
         </article>
         <article class="rank" id="rank-immortal" style="--rc:#b07cff">
           <div class="rank__top">
@@ -1047,7 +1056,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">1299 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>30</b></p>
         </article>
         <article class="rank" id="rank-mythic" style="--rc:#ffe94d">
           <div class="rank__top">
@@ -1057,7 +1065,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">1799 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>40</b></p>
         </article>
         <article class="rank" id="rank-celestial" style="--rc:#4fd6ff">
           <div class="rank__top">
@@ -1067,7 +1074,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">2499 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>∞</b></p>
         </article>
         <article class="rank" id="rank-w1ner" style="--rc:#ffd34d">
           <div class="rank__top">
@@ -1077,7 +1083,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
               <p class="rank__price">3999 ₽</p>
             </div>
           </div>
-          <p class="rank__meta">Домов: <b>∞</b></p>
         </article>
       </div>
 
