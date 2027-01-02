@@ -362,7 +362,6 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 @keyframes bgSceneFloat3{0%{transform:translate3d(0,0,0) scale(.96)}100%{transform:translate3d(5vw,-6vh,0) scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.bg-scene__aurora i{animation:none}}
 
-
 /* блюр у текстовых плашек */
 .step,.feature,.why li,.rules-card,.warp,.panel,.rank,.svc{background:linear-gradient(165deg,rgba(26,33,53,.80) 0%,rgba(17,22,34,.84) 60%,rgba(13,17,27,.90) 100%);-webkit-backdrop-filter:blur(7px) saturate(1.12);backdrop-filter:blur(7px) saturate(1.12)}
 .addr,.stats li,.callout,.tab,.faq details,.chips li{-webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1)}
@@ -530,7 +529,6 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
   <div class="bg-scene__vignette"></div>
 </div>
 
-
 <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -645,7 +643,6 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       </ul>
     </div>
   </section>
-
 
   <section class="section section--winter" id="winter">
     <div class="wrap">
@@ -1635,124 +1632,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     </div>
   </section>
 
-
-  <section class="section" id="map">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="section__eyebrow">навигатор</p>
-        <h2>Карта спавна</h2>
-        <p class="section__sub">Точная карта окрестностей спавна: масштаб 3,6 px на блок, сетка 20 блоков, север сверху. Точки стоят по реальным координатам из конфигов сервера (варпы Essentials, NPC, яма MineRegen). Нажми на точку или на подпись под картой — покажу координаты, расстояние от спавна, описание и дам скопировать команду телепорта.</p>
-      </div>
-      <div class="map-layout">
-        <div>
-          <div class="map-board" id="map-board" role="group" aria-label="Точная карта спавна">
-            <svg class="map-svg" id="spawn-map" viewBox="0 0 720 680" role="img" aria-label="Точная карта спавна W1nesWorld: масштаб 3,6 пикселя на блок, сетка 20 блоков, север сверху">
-          <defs><clipPath id="map-clip"><rect x="56" y="24" width="648" height="612"/></clipPath></defs>
-          <rect x="56" y="24" width="648" height="612" fill="#0d1b2e"/>
-          <g>
-          <line x1="56.0" y1="24" x2="56.0" y2="636" stroke="rgba(143,220,255,.5)" stroke-width="1.5"/>
-          <line x1="128.0" y1="24" x2="128.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="200.0" y1="24" x2="200.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="272.0" y1="24" x2="272.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="344.0" y1="24" x2="344.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="416.0" y1="24" x2="416.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="488.0" y1="24" x2="488.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="560.0" y1="24" x2="560.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="632.0" y1="24" x2="632.0" y2="636" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="704.0" y1="24" x2="704.0" y2="636" stroke="rgba(143,220,255,.5)" stroke-width="1.5"/>
-          <line x1="56" y1="24.0" x2="704" y2="24.0" stroke="rgba(143,220,255,.5)" stroke-width="1.5"/>
-          <line x1="56" y1="96.0" x2="704" y2="96.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="56" y1="168.0" x2="704" y2="168.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="56" y1="240.0" x2="704" y2="240.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="56" y1="312.0" x2="704" y2="312.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="56" y1="384.0" x2="704" y2="384.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="56" y1="456.0" x2="704" y2="456.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="56" y1="528.0" x2="704" y2="528.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          <line x1="56" y1="600.0" x2="704" y2="600.0" stroke="rgba(143,220,255,.12)" stroke-width="1"/>
-          </g>
-          <g clip-path="url(#map-clip)">
-            <circle class="map-svg__ring" cx="184.0" cy="295.6" r="90"/>
-            <circle class="map-svg__ring" cx="184.0" cy="295.6" r="180"/>
-          </g>
-          <g>
-            <rect class="map-svg__mine" data-spot="mine" x="588.8" y="142.8" width="43.2" height="43.2"><title>Яма MineRegen: X 388–400, Z 263–275, Y 69–83</title></rect>
-            <text class="map-svg__label" x="584" y="162" text-anchor="end">яма MineRegen</text>
-            <text class="map-svg__label" x="495" y="532" text-anchor="end">newyear2027</text>
-          </g>
-          <g>
-        <text x="56.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">240</text>
-        <text x="200.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">280</text>
-        <text x="344.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">320</text>
-        <text x="488.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">360</text>
-        <text x="632.0" y="656" text-anchor="middle" fill="#8ea3bd" font-size="13">400</text>
-        <text x="48" y="24.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">230</text>
-        <text x="48" y="168.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">270</text>
-        <text x="48" y="312.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">310</text>
-        <text x="48" y="456.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">350</text>
-        <text x="48" y="600.0" text-anchor="end" dominant-baseline="middle" fill="#8ea3bd" font-size="13">390</text>
-          </g>
-          <text x="56" y="16" fill="#9fe8ff" font-size="13">сетка 20 блоков · 1 клетка = 20 бл.</text>
-          <text x="704" y="16" text-anchor="end" fill="#9fe8ff" font-size="13">север ↑</text>
-          <g>
-            <line x1="686" y1="68" x2="686" y2="42" stroke="#9fe8ff" stroke-width="1.6"/>
-            <polygon points="686,34 681,47 691,47" fill="#9fe8ff"/>
-            <text x="686" y="84" text-anchor="middle" fill="#9fe8ff" font-size="14">N</text>
-          </g>
-          <g>
-            <line x1="590" y1="620" x2="662" y2="620" stroke="#9fe8ff" stroke-width="2"/>
-            <line x1="590" y1="614" x2="590" y2="626" stroke="#9fe8ff" stroke-width="2"/>
-            <line x1="662" y1="614" x2="662" y2="626" stroke="#9fe8ff" stroke-width="2"/>
-            <text x="626" y="608" text-anchor="middle" fill="#9fe8ff" font-size="13">20 блоков</text>
-          </g>
-          <text x="704" y="672" text-anchor="end" fill="#8ea3bd" font-size="13">X → (восток)</text>
-        </svg>
-            <button class="map-pin" type="button" data-spot="spawn" style="left:25.56%;top:43.47%" aria-label="Спавн" aria-pressed="true" title="Спавн (275.6, 89, 305.4)">Сп</button>
-            <button class="map-pin" type="button" data-spot="trade" style="left:49.04%;top:23.63%" aria-label="Торговый ряд" title="Торговый ряд (322.5, 84, 268.0)">Тр</button>
-            <button class="map-pin" type="button" data-spot="farm" style="left:78.37%;top:30.13%" aria-label="Автошахта" title="Автошахта (381.2, 84, 280.2)">Шх</button>
-            <button class="map-pin" type="button" data-spot="jail" style="left:70.53%;top:44.03%" aria-label="Тюрьма" title="Тюрьма (365.5, 84, 306.5)">Тю</button>
-            <button class="map-pin map-pin--mine" type="button" data-spot="mine" style="left:84.78%;top:24.18%" aria-label="Яма MineRegen" title="Яма MineRegen (394, 69–83, 269)">ЯМ</button>
-            <button class="map-pin" type="button" data-spot="newyear" style="left:72.90%;top:77.61%" aria-label="Новый год 2027" title="Новый год 2027 (370.2, 85, 369.9)">НГ</button>
-            <button class="map-pin" type="button" data-spot="ded" style="left:82.03%;top:78.44%" aria-label="Дед Мороз" title="Дед Мороз (388.5, 89, 371.5)">ДМ</button>
-            <button class="map-pin" type="button" data-spot="cookies" style="left:84.53%;top:74.74%" aria-label="Печенькин" title="Печенькин (393.5, 90, 364.5)">ПК</button>
-          </div>
-          <p class="map-offmap"><button class="map-far-btn" type="button" data-spot="winter" aria-label="Winter Wonderland — далеко на западе">← Winter Wonderland · 39 479 блоков на запад (вне масштаба)</button></p>
-          <div class="map-legend" id="map-legend" role="group" aria-label="Точки на карте">
-            <button type="button" data-spot="spawn" class="is-active">Спавн</button>
-            <button type="button" data-spot="trade">Торговый ряд</button>
-            <button type="button" data-spot="farm">Автошахта</button>
-            <button type="button" data-spot="jail">Тюрьма</button>
-            <button type="button" data-spot="mine">Яма MineRegen</button>
-            <button type="button" data-spot="newyear">Новый год 2027</button>
-            <button type="button" data-spot="ded">Дед Мороз</button>
-            <button type="button" data-spot="cookies">Печенькин</button>
-            <button type="button" data-spot="winter">Winter Wonderland</button>
-          </div>
-        </div>
-        <div class="map-side">
-          <article class="map-info" id="map-info" aria-live="polite">
-            <p class="section__eyebrow">точка на карте</p>
-            <h3 id="map-title">Спавн</h3>
-            <p id="map-text">Сердце сервера и безопасная зона: тут отключены PvP, ТНТ, огонь и криперы.</p>
-            <p class="map-coords" id="map-coords">x 275.6 · y 89 · z 305.4</p>
-            <div class="map-cmd-row">
-              <code class="mono" id="map-cmd">/spawn</code>
-              <button class="btn btn--sm" id="map-copy" type="button" data-copy="/spawn">Скопировать команду</button>
-            </div>
-          </article>
-          <article class="roulette">
-            <p class="section__eyebrow">рулетка приключений</p>
-            <h3>Не знаешь, чем заняться?</h3>
-            <p class="roulette-result" id="roulette-result" aria-live="polite">Нажми «Крутить» — подскажу идею для вечера на сервере.</p>
-            <div class="map-cmd-row">
-              <code class="mono" id="roulette-cmd">/spawn</code>
-              <button class="btn btn--sm" id="roulette-copy" type="button" data-copy="/spawn">Скопировать</button>
-            </div>
-            <button class="btn btn--gold btn--sm" id="roulette-btn" type="button">Крутить</button>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
+  
 
   <section class="section" id="faq">
     <div class="wrap">
@@ -2500,108 +2380,6 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     setSnow(true);
     if (snowBtn) snowBtn.addEventListener('click', function () { setSnow(!snowOn); });
     window.addEventListener('resize', function () { snowResize(); snowSeed(); snowDraw(1, false); });
-  }
-
-  /* ---------- карта приключений ---------- */
-  var SPOTS = {
-    spawn: {
-      title: 'Спавн', coords: 'x 275.6 · y 89 · z 305.4', cmd: '/spawn',
-      text: 'Точка /spawn (275.57, 305.44) из Essentials spawn.yml. Сердце сервера и безопасная зона: PvP, ТНТ, огонь и криперы отключены.'
-    },
-    trade: {
-      title: 'Торговый ряд', coords: 'x 322.5 · y 84 · z 268.0', cmd: '/warp tradeholls',
-      text: 'Варп /warp tradeholls (322.52, 267.98) — 60 блоков на северо-восток от спавна. 8 лавок с NPC-торговцами и 576 позициями: по 36 на покупку и 36 на скупку в каждой.'
-    },
-    farm: {
-      title: 'Автошахта', coords: 'x 381.2 · y 84 · z 280.2', cmd: '/warp farmstone',
-      text: 'Варп /warp farmstone (381.18, 280.24) — 109 блоков от спавна. Сама яма MineRegen выделена на карте: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). В яме можно ломать породу и руду до самого низа; обновление раз в 20 минут, после полной выработки руды таймер перезапускается на 20 минут.'
-    },
-    mine: {
-      title: 'Яма MineRegen', coords: 'x 394.5 · y 69–83 · z 269.5', cmd: '/tp 394.5 84 269.5',
-      text: 'Яма MineRegen: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Порода и руды возвращаются раз в 20 минут; после полной выработки руды таймер перезапускается на 20 минут. Точка вылета наверх из скрипта — 394.5, 84, 269.5.'
-    },
-    jail: {
-      title: 'Тюрьма', coords: 'x 365.5 · y 84 · z 306.5', cmd: '/warp jail',
-      text: 'Варп /warp jail (365.5, 306.5) — 90 блоков на восток от спавна. Место для нарушителей правил.'
-    },
-    newyear: {
-      title: 'Новый год 2027', coords: 'x 370.2 · y 85 · z 369.9', cmd: '/warp newyear2027',
-      text: 'Варп /warp newyear2027 (370.25, 369.93) — 115 блоков от спавна, новогодняя зона рядом с Дедом Морозом и Печенькиным.'
-    },
-    ded: {
-      title: 'Дед Мороз', coords: 'x 388.5 · y 89 · z 371.5', cmd: '/tp 388.5 89 371.5',
-      text: 'NPC Дед Мороз (388.5, 89, 371.5) — 131 блок от спавна. Квесты «Шахтёр» и «Охотник» и мини-игры «Ёлка», «Снежки» и «Подарок». Стоит статично.'
-    },
-    cookies: {
-      title: 'Печенькин', coords: 'x 393.5 · y 90 · z 364.5', cmd: '/tp 393.5 90 364.5',
-      text: 'NPC Печенькин (393.5, 90, 364.5) — 132 блока от спавна. Пекарь: продаёт печенье дорого, скупает средне, даёт квесты.'
-    },
-    winter: {
-      title: 'Winter Wonderland', coords: 'x −39202 · y 64–171 · z 653', cmd: '/tp -39202 70 653',
-      text: 'Зимняя локация в 39 479 блоках к западу от спавна: X −39330…−39075, Z 575…732, Y 64–171; 256×158 блоков, 154 164 блока и 176 блок-энтити. Варп /warp novigod27 — на x −39291, z 621.'
-    }
-  };
-  var mapTitle = document.getElementById('map-title');
-  var mapText = document.getElementById('map-text');
-  var mapCoords = document.getElementById('map-coords');
-  var mapCmd = document.getElementById('map-cmd');
-  var mapCopy = document.getElementById('map-copy');
-  var spotButtons = Array.prototype.slice.call(document.querySelectorAll('[data-spot]'));
-  var currentSpot = '';
-
-  function selectSpot(key) {
-    var spot = SPOTS[key];
-    if (!spot) return;
-    currentSpot = key;
-    if (mapTitle) mapTitle.textContent = spot.title;
-    if (mapText) mapText.textContent = spot.text;
-    if (mapCoords) mapCoords.textContent = spot.coords;
-    if (mapCmd) mapCmd.textContent = spot.cmd;
-    if (mapCopy) {
-      mapCopy.setAttribute('data-copy', spot.cmd);
-      mapCopy.textContent = 'Скопировать команду';
-    }
-    spotButtons.forEach(function (btn) {
-      var active = btn.getAttribute('data-spot') === key;
-      btn.classList.toggle('is-active', active);
-      if (btn.classList.contains('map-pin')) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      else btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-  }
-  spotButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () { selectSpot(btn.getAttribute('data-spot')); });
-  });
-  if (spotButtons.length) selectSpot('spawn');
-
-  /* ---------- рулетка приключений ---------- */
-  var IDEAS = [
-    { t: 'Проверь торговый ряд: может, чего-то не хватает?', c: '/warp tradeholls' },
-    { t: 'Съезди на автошахту за рудой и сдай добычу скупщику.', c: '/warp farmstone' },
-    { t: 'Загляни в Winter Wonderland — там сейчас самая зимняя атмосфера.', c: '/tp -39202 70 653' },
-    { t: 'Попроси у Деда Мороза квест и сыграй в «Снежки».', c: '/tp 388 89 371' },
-    { t: 'Купи печеньку у Печенькина и поддержи пекаря.', c: '/tp 393 90 364' },
-    { t: 'Проверь свой баланс и загляни в /kit, если у тебя есть ранг.', c: '/balance' },
-    { t: 'Проверь сайдбар со статистикой: /sb.', c: '/sb' },
-    { t: 'Собери клан до 8 человек и позови друзей.', c: '/spawn' },
-    { t: 'Продай лишние ресурсы на торговом ряду.', c: '/warp tradeholls' }
-  ];
-  var rouletteBtn = document.getElementById('roulette-btn');
-  var rouletteResult = document.getElementById('roulette-result');
-  var rouletteCmd = document.getElementById('roulette-cmd');
-  var rouletteCopy = document.getElementById('roulette-copy');
-  var lastIdea = -1;
-  if (rouletteBtn && rouletteResult && rouletteCmd) {
-    rouletteBtn.addEventListener('click', function () {
-      var idx;
-      do { idx = Math.floor(Math.random() * IDEAS.length); } while (IDEAS.length > 1 && idx === lastIdea);
-      lastIdea = idx;
-      var idea = IDEAS[idx];
-      rouletteResult.textContent = idea.t;
-      rouletteResult.className = 'roulette-result is-rolled';
-      rouletteCmd.textContent = idea.c;
-      if (rouletteCopy) rouletteCopy.setAttribute('data-copy', idea.c);
-      toast('Идея: ' + idea.t);
-    });
   }
 
   /* ---------- печенька ---------- */
