@@ -1548,7 +1548,7 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
           var extra = (j.version && j.version.name_clean) ? ' · ' + j.version.name_clean : '';
           show('on', 'Сервер онлайн · <b>' + (p.online || 0) + '</b>/' + (p.max || 20) + extra);
         } else {
-          show('off', 'Сервер сейчас офлайн — запусти его в панели Aternos');
+          show('off', 'Сервер сейчас офлайн');
         }
       })
       .catch(function () {
