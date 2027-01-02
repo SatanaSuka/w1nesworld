@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>W1NESWORLD — уютный сервер Minecraft, где тебе рады</title>
 <meta name="description" content="W1nesWorld: дружелюбный сервер Minecraft Java 1.21.11 — строй, рыбачь, собирай клан, торгуй на торговом ряду. Без читеров. Адрес: W1nesWorld.aternos.me:53389.">
-<meta name="theme-color" content="#1d1f27">
+<meta name="theme-color" content="#060d1c">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -519,6 +519,36 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 .rank-table td:last-child{min-width:330px;color:#dce6f4}
 @media (max-width:640px){.rank-table-block h3{font-size:1rem}.rank-table{min-width:760px;font-size:.82rem}.rank-table th,.rank-table td{padding:9px 10px}.rank-table td:last-child{min-width:280px}}
 
+/* ===== ЗИМНЯЯ НОВОГОДНЯЯ ТЕМА (с нотками старого вида) ===== */
+:root{--bg:#060d1c;--bg2:#0a162b;--panel:#0e1b31;--panel2:#122540;--line:rgba(170,220,255,.18);--ink:#f4f8ff;--muted:#a7bbd5;--gold:#ffd76a;--gold2:#ffb85a;--green:#7ef0b0;--red:#ff8274;--aqua:#8eeaff}
+html{scrollbar-color:#ffd76a #071120}
+body{background-color:#060d1c;background-image:radial-gradient(1000px 600px at 50% -10%,rgba(142,234,255,.18),transparent 62%),radial-gradient(760px 520px at 100% 16%,rgba(255,130,116,.11),transparent 62%),radial-gradient(760px 520px at 0% 70%,rgba(255,215,106,.10),transparent 62%),linear-gradient(180deg,#0b1b34 0%,#071023 42%,#050a16 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.58;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.95) 0 1.2px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.75) 0 1px,transparent 1.8px),radial-gradient(circle at 45% 85%,rgba(255,255,255,.8) 0 1.4px,transparent 2.2px),radial-gradient(circle at 85% 20%,rgba(255,255,255,.7) 0 1px,transparent 1.8px);background-size:180px 180px,240px 240px,300px 300px,220px 220px;animation:winterSnowFall 26s linear infinite}
+@keyframes winterSnowFall{from{background-position:0 0,40px 0,80px 0,120px 0}to{background-position:180px 900px,40px 960px,80px 1200px,120px 880px}}
+.ny-strip{position:relative;z-index:51;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 14px;font:600 .82rem/1.3 var(--font);letter-spacing:.04em;color:#fff7dc;text-align:center;background:linear-gradient(90deg,#3a1220 0%,#1b2850 35%,#123d4d 65%,#3a1220 100%);border-bottom:1px solid rgba(255,215,106,.35);box-shadow:0 4px 20px -8px rgba(142,234,255,.4)}
+.ny-strip b{color:var(--gold);font-weight:800}
+.site-header{background:rgba(6,13,28,.80);border-bottom-color:rgba(170,220,255,.18)}
+.site-header::after,.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:9px;pointer-events:none;background:radial-gradient(circle,#ffd76a 0 2px,transparent 2.6px) 0 0/26px 9px repeat-x,radial-gradient(circle,#ff8274 0 2px,transparent 2.6px) 13px 3px/26px 9px repeat-x,radial-gradient(circle,#8eeaff 0 2px,transparent 2.6px) 6px 5px/26px 9px repeat-x;opacity:.75;filter:drop-shadow(0 0 5px rgba(255,215,106,.7))}
+.section__eyebrow::before,.eyebrow::before{content:"❄ ";color:#9fe8ff;text-shadow:0 0 10px rgba(142,234,255,.8)}
+.hero h1{background:linear-gradient(90deg,#9fe8ff 0%,#ffffff 28%,#ffd76a 65%,#ff9a8a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+.btn--gold,.btn--primary{background:linear-gradient(135deg,#ffe58f,#ffc861 45%,#ff9d7a);color:#2b1600;border-color:rgba(255,255,255,.25);box-shadow:0 10px 26px -10px rgba(255,157,122,.7)}
+.btn--gold:hover,.btn--primary:hover{box-shadow:0 14px 30px -10px rgba(255,157,122,.9)}
+.news__item,.feature,.why li,.warp,.rank,.svc,.step,.faq details,.winter-card,.winter-facts li,.winter-tp,.rq,.callout,.rules-card,.panel{position:relative;background:linear-gradient(90deg,rgba(255,215,106,.9),rgba(142,234,255,.72),rgba(255,130,116,.78)) top left/100% 3px no-repeat,linear-gradient(155deg,rgba(18,37,64,.96) 0%,rgba(10,22,43,.97) 56%,rgba(6,13,27,.98) 100%)!important;border-color:rgba(159,226,255,.22)!important;box-shadow:0 18px 42px -24px #000,0 0 28px -18px rgba(142,234,255,.48),inset 0 1px 0 rgba(255,255,255,.09)!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.news__item:hover,.feature:hover,.why li:hover,.warp:hover,.rank:hover,.svc:hover,.step:hover,.faq details:hover,.winter-card:hover,.winter-facts li:hover,.winter-tp:hover,.rq:hover,.callout:hover,.rules-card:hover,.panel:hover{transform:translateY(-3px);border-color:rgba(255,215,106,.48)!important;box-shadow:0 24px 48px -22px #000,0 0 38px -14px rgba(255,215,106,.38),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.rank{background:linear-gradient(90deg,var(--rc,#ffd76a),rgba(255,255,255,.45)) top left/100% 4px no-repeat,linear-gradient(155deg,rgba(18,37,64,.97),rgba(7,15,30,.98))!important}
+.rank__price{color:var(--gold);font-weight:800;text-shadow:0 0 18px rgba(255,215,106,.35)}
+.rank__gem,.brand__mark{box-shadow:0 0 18px rgba(255,215,106,.7),0 0 30px rgba(142,234,255,.35)}
+.rules__banner{background:linear-gradient(90deg,rgba(255,130,116,.85),rgba(255,215,106,.9),rgba(142,234,255,.62)) top left/100% 3px no-repeat,linear-gradient(120deg,rgba(45,18,32,.94),rgba(12,25,48,.98))!important;border-color:rgba(255,130,116,.32)!important;box-shadow:0 22px 48px -24px #000,0 0 34px -18px rgba(255,130,116,.42),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.shot{border:2px solid rgba(159,226,255,.28);border-radius:18px;box-shadow:0 18px 42px -22px #000,0 0 32px -18px rgba(142,234,255,.5);transition:border-color .22s,box-shadow .22s,transform .22s}
+.shot:hover{border-color:rgba(255,215,106,.58);box-shadow:0 24px 48px -20px #000,0 0 38px -12px rgba(255,215,106,.36);transform:translateY(-3px)}
+.shot figcaption{background:rgba(5,13,28,.84);border-color:rgba(159,226,255,.28);color:#f6fbff}
+.shot__badge{background:linear-gradient(135deg,#ffe58f,#ffb661 50%,#ff8f7e);color:#2a1500;box-shadow:0 8px 18px -8px rgba(255,143,126,.8)}
+.feature__ico{background:linear-gradient(135deg,rgba(142,234,255,.2),rgba(255,215,106,.16));border-color:rgba(159,226,255,.45);color:#d5f4ff;box-shadow:0 0 20px -6px rgba(142,234,255,.7)}
+.news__tag{background:linear-gradient(135deg,#ffd76a,#ff9d7a);color:#2a1600;box-shadow:0 4px 14px -6px rgba(255,157,122,.8)}
+.why li::before{background:linear-gradient(135deg,#ffd76a,#ff9d7a);color:#2a1600;box-shadow:0 0 14px -4px rgba(255,157,122,.75)}
+.warp .cmd{color:#2a1600;background:linear-gradient(135deg,#ffd76a,#ffb661);border-color:transparent}
+.site-footer{border-top-color:rgba(159,226,255,.2);background:linear-gradient(180deg,transparent,rgba(5,12,26,.72))}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 </head>
 <body>
@@ -532,6 +562,8 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
 
 <div class="scroll-progress" aria-hidden="true"></div>
+
+<div class="ny-strip" role="note">❄ <b>С Новым 2027 годом!</b> Зимняя сказка на W1NESWORLD ❄</div>
 
 <header class="site-header">
   <div class="wrap site-header__in">
@@ -591,16 +623,16 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 
       <div class="collage" aria-label="Атмосфера сервера">
         <figure class="shot shot--main">
-          <img src="img/spawn.jpg" width="1100" height="621" alt="Площадь спавна W1nesWorld: фонтан, дома и цветы в пиксельном стиле Minecraft">
+          <img src="img/spawn.jpg" width="1100" height="621" alt="Заснеженная площадь спавна W1nesWorld: замерзший фонтан, новогодняя ёлка и зимние дома в стиле Minecraft">
           <span class="shot__badge">Тут тебе рады!</span>
           <figcaption>Спавн — сердце сервера</figcaption>
         </figure>
         <figure class="shot">
-          <img src="img/welcome.jpg" width="1100" height="621" alt="Уютная деревня на закате в стиле Minecraft">
+          <img src="img/welcome.jpg" width="1100" height="621" alt="Уютная заснеженная деревня W1nesWorld зимним вечером в стиле Minecraft">
           <figcaption>Уютные вечера</figcaption>
         </figure>
         <figure class="shot">
-          <img src="img/friends.jpg" width="1100" height="621" alt="Два игрока машут друг другу на деревенской тропинке">
+          <img src="img/friends.jpg" width="1100" height="621" alt="Два игрока в зимних шапках машут друг другу на заснеженной тропинке">
           <figcaption>Знакомься и дружи</figcaption>
         </figure>
       </div>
@@ -755,7 +787,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           </ul>
         </div>
         <figure class="shot" style="aspect-ratio:16/10">
-          <img src="img/fishing.jpg" width="1100" height="476" alt="Игроки ловят рыбу на закате у озера в стиле Minecraft">
+          <img src="img/fishing.jpg" width="1100" height="476" alt="Игроки ловят рыбу на заснеженном озере в зимнем стиле Minecraft">
           <figcaption>Закат, удочка, тишина — идеальный вечер</figcaption>
         </figure>
       </div>
@@ -766,19 +798,19 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       </div>
       <div class="gallery" aria-label="Галерея">
         <figure class="shot">
-          <img src="img/mine.jpg" width="1100" height="621" alt="Подземная шахта с рудой и факелами в стиле Minecraft">
+          <img src="img/mine.jpg" width="1100" height="621" alt="Зимняя шахта с рудой, инеем, факелами и гирляндами в стиле Minecraft">
           <figcaption>Шахты, руда и приключения</figcaption>
         </figure>
         <figure class="shot">
-          <img src="img/base.jpg" width="1100" height="733" alt="Уютный деревянный дом с фермой и водопадом в стиле Minecraft">
+          <img src="img/base.jpg" width="1100" height="733" alt="Уютный деревянный дом на заснеженной ферме с новогодней ёлкой в стиле Minecraft">
           <figcaption>Домашняя база и фермы</figcaption>
         </figure>
         <figure class="shot">
-          <img src="img/clan.jpg" width="1100" height="621" alt="Отряд игроков с баннером клана на фоне замка">
+          <img src="img/clan.jpg" width="1100" height="621" alt="Отряд игроков с баннером клана на фоне заснеженного замка">
           <figcaption>Кланы и общие цели</figcaption>
         </figure>
         <figure class="shot">
-          <img src="img/market.jpg" width="1100" height="733" alt="Ночная торговая улица с лавками и фонарями">
+          <img src="img/market.jpg" width="1100" height="733" alt="Заснеженная ночная торговая улица с лавками, фонарями и гирляндами">
           <figcaption>Торговый ряд с NPC-лавками</figcaption>
         </figure>
       </div>
@@ -858,7 +890,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
 
       <div class="rules__banner">
         <div class="rules__banner-media">
-          <img src="img/nocheat.jpg" width="1100" height="1100" alt="Тёмный вход в шахту, перекрытый решёткой, в стиле Minecraft">
+          <img src="img/nocheat.jpg" width="1100" height="1100" alt="Заснеженный вход в шахту, перекрытый решёткой, в стиле Minecraft">
         </div>
         <div class="rules__banner-copy">
           <h3>Читерам здесь не место</h3>
