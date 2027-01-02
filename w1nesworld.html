@@ -804,12 +804,12 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
         <article class="feature">
           <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" /><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5" /></svg></div>
           <h3>Своя экономика</h3>
-          <p>EssentialsX: доллары на балансе, <code class="mono">/balance</code>, 8 лавок с NPC на торговом ряду и Скупщик руды у автошахты. Деньги — за ресурсы, а не за донат.</p>
+          <p>EssentialsX: доллары на балансе, <code class="mono">/balance</code>, 8 лавок с NPC на торговом ряду, Скупщик руды у автошахты и фишки казино. Деньги — за ресурсы, а не за донат.</p>
         </article>
         <article class="feature">
           <div class="feature__ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 5-7 13L5 8z" /><path d="M5 8h14M12 3v18" /></svg></div>
           <h3>Варпы и сервисы</h3>
-          <p><code class="mono">/warp</code> в одну команду: торговый ряд, автошахта и тюрьма. <code class="mono">/sit</code> — посидеть где угодно, скин от SkinsRestorer, сайдбар с балансом и статой. Вход — даже без лицензии.</p>
+          <p><code class="mono">/warp</code> в одну команду: торговый ряд, автошахта, тюрьма, казино, новогодние локации и Энд. <code class="mono">/sit</code> — посидеть где угодно, скин от SkinsRestorer, сайдбар с балансом и статой. Вход — даже без лицензии.</p>
         </article>
       </div>
     </div>
@@ -827,7 +827,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
         <li><span><b>Читерам здесь не место</b>X-ray, макросы, автокликеры и багоюзы — сразу бан. Играем честно, поэтому победы и постройки чего-то стоят.</span></li>
         <li><span><b>8 живых NPC-лавок</b>На настоящей торговой улице, со скинами и меню на ПКМ. Не табличка «в разработке», а готовый рынок: 576 позиций — по 36 на покупку и 36 на скупку в каждой из 8 лавок.</span></li>
         <li><span><b>Скупка чего угодно</b>Брёвна, руда, урожай, стройматериалы, дроп мобов — всё куда-то продаётся. Заработок честный: накопил ресурсов — получил деньги.</span></li>
-        <li><span><b>Автошахта</b>Варп <code class="mono">/warp farmstone</code> ведёт к шахте-ферме: выработал — через 10 секунд порода и руды возвращаются заново. Рядом стоит Скупщик руды, так что добычу можно сразу превратить в деньги.</span></li>
+        <li><span><b>Автошахта</b>Варп <code class="mono">/warp farmstone</code> ведёт к шахте-ферме: копай породу и руды до самого низа, а яма обновляется раз в 20 минут (после полной выработки таймер перезапускается). Рядом стоит Скупщик руды, так что добычу можно сразу превратить в деньги.</span></li>
         <li><span><b>Кланы до 8 человек</b>Свой тег, союзники и враги. Плюс приваты GriefPrevention, чтобы общий дом не разнесли.</span></li>
         <li><span><b>Заходи без лицензии</b>online-mode выключен: подключайся любым клиентом Java Edition 1.21.11, а с других версий — через ViaVersion.</span></li>
         <li><span><b>Безопасно у спавна</b>PvP, ТНТ, огонь и криперы у спавна отключены — торговый ряд и центр города никто не снесёт.</span></li>
@@ -1474,7 +1474,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
       <div class="section__head">
         <p class="section__eyebrow">телепорты</p>
         <h2>Куда ведут варпы</h2>
-        <p class="section__sub">Три рабочие точки — введи команду в чат и окажешься на месте. Полный список напоминает <code class="mono">/warps</code>.</p>
+        <p class="section__sub">Семь рабочих точек — введи команду в чат и окажешься на месте. Полный список напоминает <code class="mono">/warps</code>.</p>
       </div>
       <div class="warps">
         <article class="warp card">
@@ -1487,7 +1487,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
         <article class="warp card">
           <code class="cmd">/warp farmstone</code>
           <h3>Автошахта</h3>
-          <p>Шахта-ферма: руды и порода восстанавливаются через 10 секунд после выработки. Рядом стоит Скупщик руды — можно сразу продать добычу.</p>
+          <p>Шахта-ферма: порода и руды восстанавливаются раз в 20 минут; если руда выработана раньше, таймер перезапускается на 20 минут. Ломать можно любые блоки в яме. Рядом стоит Скупщик руды — можно сразу продать добычу.</p>
           <span class="warp__coords">x 381 · y 84 · z 280</span>
           <button class="btn btn--sm" type="button" data-copy="/warp farmstone" style="align-self:flex-start">Скопировать команду</button>
         </article>
@@ -1497,6 +1497,34 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
           <p>Тюрьма для нарушителей правил. Обычному игроку тут делать нечего: заходи лучше на торговый ряд или на автошахту.</p>
           <span class="warp__coords">x 365 · y 84 · z 306</span>
           <button class="btn btn--sm" type="button" data-copy="/warp jail" style="align-self:flex-start">Скопировать команду</button>
+        </article>
+        <article class="warp card">
+          <code class="cmd">/warp Casino</code>
+          <h3>Казино и бар</h3>
+          <p>Казино с игровыми автоматами и фишками, бармен с меню напитков. Фишки продаёт кассир, а выигрыши можно обменять обратно.</p>
+          <span class="warp__coords">x 18092875 · y 65 · z −3808705</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp Casino" style="align-self:flex-start">Скопировать команду</button>
+        </article>
+        <article class="warp card">
+          <code class="cmd">/warp newyear2027</code>
+          <h3>Новый год 2027</h3>
+          <p>Новогодняя зона рядом с Дедом Морозом и Печенькиным: квесты, печенье и зимнее настроение.</p>
+          <span class="warp__coords">x 370 · y 85 · z 370</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp newyear2027" style="align-self:flex-start">Скопировать команду</button>
+        </article>
+        <article class="warp card">
+          <code class="cmd">/warp novigod27</code>
+          <h3>Winter Wonderland</h3>
+          <p>Большая зимняя локация в 39 479 блоках к западу от спавна: постройки, атмосфера и новогодние активности.</p>
+          <span class="warp__coords">x −39291 · y 70 · z 621</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp novigod27" style="align-self:flex-start">Скопировать команду</button>
+        </article>
+        <article class="warp card">
+          <code class="cmd">/warp end</code>
+          <h3>Энд</h3>
+          <p>Отдельное измерение Энда: эндер-перлы, шалкеры и дракон.</p>
+          <span class="warp__coords">x 14 · y 58 · z −80</span>
+          <button class="btn btn--sm" type="button" data-copy="/warp end" style="align-self:flex-start">Скопировать команду</button>
         </article>
       </div>
     </div>
@@ -1663,7 +1691,7 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
         </details>
         <details>
           <summary>Где добыть руду?</summary>
-          <p>На автошахте (<code class="mono">/warp farmstone</code>): копай породу и руды, а когда яма выработается, она за 10 секунд восстановится заново. Рядом стоит Скупщик руды, так что добычу можно сразу превратить в деньги.</p>
+          <p>На автошахте (<code class="mono">/warp farmstone</code>): копай породу и руды до самого низа — ломать в яме можно любые блоки. Яма обновляется раз в 20 минут; если руда выработана раньше, таймер перезапускается на 20 минут. Рядом стоит Скупщик руды, так что добычу можно сразу превратить в деньги.</p>
         </details>
         <details>
           <summary>Можно ли приватизировать участок?</summary>
@@ -2381,11 +2409,11 @@ details p{margin:0;padding:0 18px 16px;color:#c2cbda;font-size:.96rem}
     },
     farm: {
       title: 'Автошахта', coords: 'x 381.2 · y 84 · z 280.2', cmd: '/warp farmstone',
-      text: 'Варп /warp farmstone (381.18, 280.24) — 109 блоков от спавна. Сама яма MineRegen выделена на карте: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Руда возвращается через 10 секунд.'
+      text: 'Варп /warp farmstone (381.18, 280.24) — 109 блоков от спавна. Сама яма MineRegen выделена на карте: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). В яме можно ломать породу и руду до самого низа; обновление раз в 20 минут, после полной выработки руды таймер перезапускается на 20 минут.'
     },
     mine: {
       title: 'Яма MineRegen', coords: 'x 394.5 · y 69–83 · z 269.5', cmd: '/tp 394.5 84 269.5',
-      text: 'Яма MineRegen: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Порода заполняется после выработки, руды возвращаются через 10 секунд. Точка вылета наверх из скрипта — 394.5, 84, 269.5.'
+      text: 'Яма MineRegen: X 388–400, Z 263–275, Y 69–83 (13×13 блоков). Порода и руды возвращаются раз в 20 минут; после полной выработки руды таймер перезапускается на 20 минут. Точка вылета наверх из скрипта — 394.5, 84, 269.5.'
     },
     jail: {
       title: 'Тюрьма', coords: 'x 365.5 · y 84 · z 306.5', cmd: '/warp jail',
