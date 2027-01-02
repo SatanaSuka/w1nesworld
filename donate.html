@@ -254,7 +254,6 @@ html{scrollbar-color:#5b4a1a #0a0c13}
 @keyframes bgSceneFloat3{0%{transform:translate3d(0,0,0) scale(.96)}100%{transform:translate3d(5vw,-6vh,0) scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.bg-scene__aurora i{animation:none}}
 
-
 /* блюр у текстовых плашек */
 .card,.svc,.step{background:linear-gradient(165deg,rgba(26,33,53,.80) 0%,rgba(17,22,34,.84) 60%,rgba(13,17,27,.90) 100%);-webkit-backdrop-filter:blur(7px) saturate(1.12);backdrop-filter:blur(7px) saturate(1.12)}
 .hero__stats li,.faq details,.note,.chip{-webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1)}
@@ -282,7 +281,6 @@ html{scrollbar-color:#5b4a1a #0a0c13}
   <canvas class="bg-scene__canvas" id="bg-scene-canvas"></canvas>
   <div class="bg-scene__vignette"></div>
 </div>
-
 
 <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -315,7 +313,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
     <div class="wrap hero__in">
       <p class="eyebrow">покупки · донат-магазин · minecraft-сервер W1nesWorld</p>
       <h1>Прокачай аккаунт<br><span class="grad">W1NESWORLD</span></h1>
-      <p class="hero__sub">10 привилегий и услуги разбана и размута — всё в одном месте. Каждый следующий ранг включает всё, что есть у младших: команды, наборы <code>/kit</code>, лимит домов и приятные бонусы.</p>
+      <p class="hero__sub">10 привилегий и услуги разбана и размута — всё в одном месте. Каждый следующий ранг включает всё, что есть у младших. Оплата через DonatePay.</p>
       <div class="hero__cta">
         <a class="btn btn--gold btn--lg" href="#ranks">Выбрать привилегию</a>
         <a class="btn btn--ghost btn--lg" href="https://new.donatepay.ru/donate/1549678" target="_blank" rel="noopener">Оплатить через DonatePay</a>
@@ -336,7 +334,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
       <div class="sec-head">
         <p class="eyebrow">привилегии</p>
         <h2>Привилегии W1NESWORLD</h2>
-        <p>Чем выше ранг — тем больше команд и возможностей. Привилегии суммируются: высокий ранг включает всё, что есть у младших. Нажми «Что входит», чтобы посмотреть полный список команд и содержимое набора.</p>
+        <p>Чем выше ранг — тем больше возможностей. Привилегии суммируются: высокий ранг включает всё, что есть у младших. Выбери подходящий ранг и оплати через DonatePay.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Фильтр привилегий по цене">
@@ -356,16 +354,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#1</span>
           </div>
-          <p class="card__meta">Домов: <b>5</b> · кит <code>/kit vip</code> раз в 6 часов</p>
-          <ul class="card__list">
-          <li>/hat, /enderchest, /workbench</li>
-          <li>/repair и /repair armor, /tpahere, /nick</li>
-          <li>/clear, /ext, /ignore, /realname</li>
-                    <li>АФК без кика, /sethome на кровати</li>
-          <li>/msg и /pay сразу нескольким</li>
-<li>Кит /kit vip, 5 домов</li>
-          </ul>
-          <button class="card__more" type="button" data-open="vip">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>5</b></p>
         </article>
         <article class="card" id="rank-premium" data-id="premium" data-price="99" style="--rc:#ff8fe6">
           <div class="card__top">
@@ -376,16 +365,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#2</span>
           </div>
-          <p class="card__meta">Домов: <b>10</b> · кит <code>/kit premium</code> раз в 12 часов</p>
-          <ul class="card__list">
-          <li>/fly, /heal, /feed без задержки</li>
-          <li>/repair all, /tptoggle, /book, /depth</li>
-                    <li>/more, /exp give — стак и опыт</li>
-          <li>/repair для зачарованных, /book — автор и название</li>
-          <li>/pay офлайн-игрокам</li>
-<li>Кит /kit premium, 10 домов</li>
-          </ul>
-          <button class="card__more" type="button" data-open="premium">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>10</b></p>
         </article>
         <article class="card" id="rank-deluxe" data-id="deluxe" data-price="199" style="--rc:#5ae0e0">
           <div class="card__top">
@@ -396,18 +376,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#3</span>
           </div>
-          <p class="card__meta">Домов: <b>12</b> · кит <code>/kit deluxe</code> раз в 12 часов</p>
-          <ul class="card__list">
-          <li>/anvil, /condense, /disposal</li>
-          <li>/near, /whois, /seen, /ptime</li>
-          <li>/invsee, /recipe, /getpos</li>
-          <li>Форматирование чата, ЛС, ников и табличек</li>
-                    <li>/gc — инфо сервера, /thunder — гроза</li>
-          <li>Телепорт на ходу, /near и /ext для других</li>
-          <li>/seen подробнее</li>
-<li>Кит /kit deluxe, 12 домов</li>
-          </ul>
-          <button class="card__more" type="button" data-open="deluxe">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>12</b></p>
         </article>
         <article class="card" id="rank-elite" data-id="elite" data-price="349" style="--rc:#5c8dff">
           <div class="card__top">
@@ -418,18 +387,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#4</span>
           </div>
-          <p class="card__meta">Домов: <b>15</b> · кит <code>/kit elite</code> раз в 18 часов</p>
-          <ul class="card__list">
-          <li>/speed, /jump, /top, /bottom</li>
-          <li>/back (и к месту смерти), /pweather</li>
-          <li>/day, /night, /sun, /rain, /grindstone</li>
-          <li>/editsign и hex-цвета на табличках</li>
-                    <li>/remove (зачистка мобов), /co i — кто сломал блок</li>
-          <li>/exp give другу и /exp set себе</li>
-<li>Кит /kit elite, 15 домов</li>
-          <li>/gm 0–3 — смена режима игры</li>
-          </ul>
-          <button class="card__more" type="button" data-open="elite">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>15</b></p>
         </article>
         <article class="card" id="rank-legend" data-id="legend" data-price="599" style="--rc:#ffc04d">
           <div class="card__top">
@@ -440,19 +398,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#5</span>
           </div>
-          <p class="card__meta">Домов: <b>20</b> · кит <code>/kit legend</code> раз в 18 часов</p>
-          <ul class="card__list">
-          <li>/skull &lt;ник&gt;, /kittycannon, /beezooka</li>
-          <li>/firework — фейерверки, /tpr — телепорт</li>
-          <li>/broadcast, /stonecutter, /kit plus</li>
-          <li>Опыт сохраняется при смерти</li>
-                    <li>/spawnmob &lt;моб&gt; — призвать моба</li>
-          <li>Команды без кулдаунов</li>
-          <li>/spawnmob стаками</li>
-<li>Кит /kit legend, 20 домов</li>
-          <li>/gm 0–3 — смена режима игры</li>
-          </ul>
-          <button class="card__more" type="button" data-open="legend">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>20</b></p>
         </article>
         <article class="card" id="rank-titan" data-id="titan" data-price="899" style="--rc:#ff6f61">
           <div class="card__top">
@@ -463,18 +409,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#6</span>
           </div>
-          <p class="card__meta">Домов: <b>25</b> · кит <code>/kit titan</code> раз в сутки</p>
-          <ul class="card__list">
-          <li>/lightning — молния</li>
-          <li>Hex-цвета в чате, ЛС, нике и табличках</li>
-          <li>Заход на заполненный сервер</li>
-          <li>/smithingtable, /loom</li>
-                    <li>/tppos — телепорт по координатам, /co l</li>
-          <li>/itemname с hex-цветами, /lightning &lt;ник&gt;</li>
-<li>Кит /kit titan, 25 домов</li>
-          <li>/gm 0–3 — смена режима игры</li>
-          </ul>
-          <button class="card__more" type="button" data-open="titan">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>25</b></p>
         </article>
         <article class="card" id="rank-immortal" data-id="immortal" data-price="1299" style="--rc:#b07cff">
           <div class="card__top">
@@ -485,17 +420,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#7</span>
           </div>
-          <p class="card__meta">Домов: <b>30</b> · кит <code>/kit immortal</code> раз в сутки</p>
-          <ul class="card__list">
-          <li>Инвентарь сохраняется при смерти</li>
-          <li>/tree и /bigtree — деревья</li>
-          <li>/tpauto, /cartographytable, /itemname</li>
-                    <li>/enchant — зачаровать предмет в руке</li>
-          <li>/kit и /exp set для других игроков</li>
-<li>Кит /kit immortal, 30 домов</li>
-          <li>/gm 0–3 — смена режима игры</li>
-          </ul>
-          <button class="card__more" type="button" data-open="immortal">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>30</b></p>
         </article>
         <article class="card" id="rank-mythic" data-id="mythic" data-price="1799" style="--rc:#ffe94d">
           <div class="card__top">
@@ -506,17 +431,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#8</span>
           </div>
-          <p class="card__meta">Домов: <b>40</b> · кит <code>/kit mythic</code> раз в сутки</p>
-          <ul class="card__list">
-          <li>/fireball — 13 видов снарядов</li>
-          <li>Магический (мерцающий) текст везде</li>
-          <li>/potion, /itemlore, магическое имя предмета</li>
-                    <li>/burn и /ice — поджечь и заморозить</li>
-          <li>/editsign — магический текст на табличках</li>
-<li>Кит /kit mythic, 40 домов</li>
-          <li>/gm 0–3 — смена режима игры</li>
-          </ul>
-          <button class="card__more" type="button" data-open="mythic">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>40</b></p>
         </article>
         <article class="card" id="rank-celestial" data-id="celestial" data-price="2499" style="--rc:#4fd6ff">
           <div class="card__top">
@@ -527,22 +442,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#9</span>
           </div>
-          <p class="card__meta">Домов: <b>∞</b> · кит <code>/kit celestial</code> раз в сутки</p>
-          <ul class="card__list">
-          <li>/god — режим бога</li>
-          <li>/heal &lt;ник&gt; и /feed &lt;ник&gt; другим игрокам</li>
-          <li>/kit pluspro — мега-набор</li>
-          <li>/enderchest &lt;ник&gt;, /speed &lt;ник&gt;</li>
-                    <li>/vanish — невидимка, /socialspy</li>
-          <li>/fly, /god, /nick, /ptime &lt;ник&gt; — для других</li>
-          <li>Полный /invsee (с бронёй) и скрытые игроки в /list</li>
-          <li>Мгновенные телепорты и дома без лимита</li>
-          <li>/vanish — видеть своих и подбирать лут</li>
-          <li>/tptoggle и /tpauto для других</li>
-<li>Кит /kit celestial, безлимитные дома</li>
-          <li>/gm 0–3 — смена режима игры</li>
-          </ul>
-          <button class="card__more" type="button" data-open="celestial">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>∞</b></p>
         </article>
         <article class="card" id="rank-w1ner" data-id="w1ner" data-price="3999" style="--rc:#ffd34d">
           <div class="card__top">
@@ -553,112 +453,10 @@ html{scrollbar-color:#5b4a1a #0a0c13}
             </div>
             <span class="card__tier">#10</span>
           </div>
-          <p class="card__meta">Домов: <b>∞</b> · кит <code>/kit w1ner</code> раз в сутки</p>
-          <ul class="card__list">
-          <li>/tpaall — позвать всех к себе</li>
-          <li>/spawner &lt;моб&gt; — перепрошить спавнер</li>
-          <li>/fireball ... ride — полёт на фаерболе</li>
-          <li>/tp и /tphere, /speed до 10</li>
-                    <li>/gm creative|spectator|survival — смена режима</li>
-          <li>/vanish, /socialspy, /tppos, /tpo, /tpall</li>
-          <li>/spawnmob, /remove, /nuke, /lightning, /burn, /ice</li>
-          <li>/give, /item, /enchant, /exp — предметы и опыт</li>
-          <li>/sudo, /powertool, /unlimited, /world</li>
-<li>Кит /kit w1ner, безлимитные дома</li>
-          </ul>
-          <button class="card__more" type="button" data-open="w1ner">Что входит <span aria-hidden="true">→</span></button>
+          <p class="card__meta">Домов: <b>∞</b></p>
         </article>
       </div>
 
-      <div class="rank-table-block" aria-label="Сравнительная таблица рангов">
-        <h3>Сравнительная таблица рангов</h3>
-        <p class="rank-table-note">Привилегии суммируются: каждый следующий ранг включает всё, что есть у младших. В таблице — что добавляет именно этот ранг. У всех рангов есть свой регион WorldGuard (до 30 000 блоков, до 7 регионов); /gm 0–3 открывается с ELITE, //copy и //paste — с LEGEND.</p>
-        <div class="rank-table-wrap" role="region" aria-label="Сравнение возможностей донат-рангов" tabindex="0">
-          <table class="rank-table">
-            <thead>
-              <tr>
-                <th scope="col">Ранг</th>
-                <th scope="col">Цена</th>
-                <th scope="col">Домов</th>
-                <th scope="col">Кит</th>
-                <th scope="col">Что открывает именно этот ранг</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="--rc:#67e067">
-                <th scope="row">VIP</th>
-                <td class="rt-price">49 ₽</td>
-                <td>5</td>
-                <td><code>/kit vip</code><br><small>раз в 6 часов</small></td>
-                <td>/hat, /enderchest, /workbench, /repair и /repair armor, /tpahere, /nick, /clear, /ext, /ignore, /realname, цветной чат и ЛС, /msg и /pay нескольким, АФК без кика; регион WorldGuard</td>
-              </tr>
-              <tr style="--rc:#ff8fe6">
-                <th scope="row">PREMIUM</th>
-                <td class="rt-price">99 ₽</td>
-                <td>10</td>
-                <td><code>/kit premium</code><br><small>раз в 12 часов</small></td>
-                <td>/fly, /heal, /feed без задержки, /repair all, /tptoggle, /book (автор/название), /depth, /more, /exp give, /pay офлайн-игрокам</td>
-              </tr>
-              <tr style="--rc:#5ae0e0">
-                <th scope="row">DELUXE</th>
-                <td class="rt-price">199 ₽</td>
-                <td>12</td>
-                <td><code>/kit deluxe</code><br><small>раз в 12 часов</small></td>
-                <td>/anvil, /condense, /disposal, /near, /whois, /seen, /ptime, /invsee, /recipe, /getpos, форматирование чата и табличек, /gc, /thunder, телепорт на ходу, /ext &lt;ник&gt;, расширенный /seen</td>
-              </tr>
-              <tr style="--rc:#5c8dff">
-                <th scope="row">ELITE</th>
-                <td class="rt-price">349 ₽</td>
-                <td>15</td>
-                <td><code>/kit elite</code><br><small>раз в 18 часов</small></td>
-                <td>/speed, /jump, /top, /bottom, /back, /pweather, /day, /night, /sun, /rain, /grindstone, /editsign + hex-цвета, /remove mobs, /co i, /exp give &lt;ник&gt;, /exp set, /gm 0–3</td>
-              </tr>
-              <tr style="--rc:#ffc04d">
-                <th scope="row">LEGEND</th>
-                <td class="rt-price">599 ₽</td>
-                <td>20</td>
-                <td><code>/kit legend</code><br><small>раз в 18 часов</small></td>
-                <td>/skull, /kittycannon, /beezooka, /firework, /tpr, /broadcast, /kit plus, /stonecutter, /spawnmob (и стаками), опыт при смерти, команды без кулдаунов, //copy и //paste</td>
-              </tr>
-              <tr style="--rc:#ff6f61">
-                <th scope="row">TITAN</th>
-                <td class="rt-price">899 ₽</td>
-                <td>25</td>
-                <td><code>/kit titan</code><br><small>раз в сутки</small></td>
-                <td>/lightning, /smithingtable, /loom, /tppos, /co l, /itemname, hex-цвета везде, заход на заполненный сервер; //copy и //paste</td>
-              </tr>
-              <tr style="--rc:#b07cff">
-                <th scope="row">IMMORTAL</th>
-                <td class="rt-price">1299 ₽</td>
-                <td>30</td>
-                <td><code>/kit immortal</code><br><small>раз в сутки</small></td>
-                <td>инвентарь при смерти, /tree и /bigtree, /tpauto, /cartographytable, /itemname, /enchant, /kit &lt;кит&gt; &lt;ник&gt;, /exp set &lt;ник&gt;; //copy и //paste</td>
-              </tr>
-              <tr style="--rc:#ffe94d">
-                <th scope="row">MYTHIC</th>
-                <td class="rt-price">1799 ₽</td>
-                <td>40</td>
-                <td><code>/kit mythic</code><br><small>раз в сутки</small></td>
-                <td>/fireball (типы снарядов), /potion, /itemlore, магический текст, магическое имя предмета, /burn, /ice, магический /editsign; //copy и //paste</td>
-              </tr>
-              <tr style="--rc:#4fd6ff">
-                <th scope="row">CELESTIAL</th>
-                <td class="rt-price">2499 ₽</td>
-                <td>∞</td>
-                <td><code>/kit celestial</code><br><small>раз в сутки</small></td>
-                <td>/god, /heal &lt;ник&gt;, /feed &lt;ник&gt;, /kit pluspro, /enderchest &lt;ник&gt;, /speed &lt;ник&gt;, /vanish, /socialspy, команды для других (/fly, /god, /nick, /ptime, /pweather, /back), полный /invsee, скрытые игроки в /list, мгновенные телепорты, дома без лимита</td>
-              </tr>
-              <tr style="--rc:#ffd34d">
-                <th scope="row">W1NER</th>
-                <td class="rt-price">3999 ₽</td>
-                <td>∞</td>
-                <td><code>/kit w1ner</code><br><small>раз в сутки</small></td>
-                <td>/tpaall, /spawner &lt;моб&gt;, /fireball ... ride, /speed до 10, /tp /tphere, /tppos, /tpo /tpohere /tpoffline /tpall, /kill, /break /antioch /nuke, /sudo, /give /item, /world, /powertool, /unlimited, /invsee с редактированием, /gc</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -707,7 +505,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
         <li class="step">
           <span class="step__n">01</span>
           <h3>Выбери ранг или услугу</h3>
-          <p>Посмотри, что входит в привилегию, и сколько она стоит. Все цены указаны в рублях.</p>
+          <p>Выбери ранг или услугу. Все цены указаны в рублях.</p>
         </li>
         <li class="step">
           <span class="step__n">02</span>
@@ -717,7 +515,7 @@ html{scrollbar-color:#5b4a1a #0a0c13}
         <li class="step">
           <span class="step__n">03</span>
           <h3>Играй с новыми возможностями</h3>
-          <p>Админ <b>LilImGoneSweg</b> видит донат в DonatePay и выдаёт ранг. В игре всё меню открывается командой <code>/donate</code>. Если что-то не пришло — напиши ему.</p>
+          <p>Админ <b>LilImGoneSweg</b> видит донат в DonatePay и выдаёт ранг. Если что-то не пришло — напиши ему.</p>
         </li>
       </ol>
       <p class="how-cta"><a class="btn btn--gold btn--lg" href="https://new.donatepay.ru/donate/1549678" target="_blank" rel="noopener">Перейти к оплате — DonatePay</a></p>
@@ -734,21 +532,12 @@ html{scrollbar-color:#5b4a1a #0a0c13}
       <div class="faq">
         <details>
           <summary>Чем отличаются ранги и суммируются ли они?</summary>
-          <p>Чем выше ранг — тем больше команд, возможностей и содержимого в наборе <code>/kit</code>. Привилегии суммируются: например, W1NER включает всё, что есть у CELESTIAL, MYTHIC, IMMORTAL и так далее до VIP.</p>
+          <p>Чем выше ранг — тем больше возможностей. Привилегии суммируются: например, W1NER включает всё, что есть у CELESTIAL, MYTHIC, IMMORTAL и так далее до VIP.</p>
         </details>
         <details>
           <summary>Как купить ранг?</summary>
           <p>Нажми «Оплатить» на карточке ранга — откроется DonatePay (карта или СБП). Впиши сумму ранга и в поле сообщения вставь шаблон заказа со своим ником. После проверки платежа админ выдаст ранг.</p>
-        </details>
-        <details>
-          <summary>Где посмотреть команды и наборы рангов?</summary>
-          <p>На этой странице — нажми «Что входит» на карточке ранга. А ещё в игре можно открыть меню командой <code>/donate</code>: там описания всех рангов и их команд.</p>
-        </details>
-        <details>
-          <summary>Что такое /kit и как часто его можно брать?</summary>
-          <p>Это набор предметов и снаряжения для твоего ранга. У каждого ранга свой набор и своя задержка: от «раз в 6 часов» у VIP до «раз в сутки» у топовых рангов. У LEGEND и выше есть дополнительные наборы <code>/kit plus</code> и <code>/kit pluspro</code>.</p>
-        </details>
-        <details>
+        </details><details>
           <summary>Как работают услуги «Разбан» и «Размут»?</summary>
           <p>«Разбан» — 349 ₽ — снимает бан, выданный модерацией. «Размут» — 119 ₽ — снимает запрет на чат. Действуют на текущее активное наказание; после оплаты админ снимает его.</p>
         </details>
@@ -765,47 +554,9 @@ html{scrollbar-color:#5b4a1a #0a0c13}
   </div>
 </footer>
 
-<dialog class="modal" id="rankModal" aria-labelledby="modalName">
-  <div class="modal__head">
-    <span class="gem" aria-hidden="true"></span>
-    <div>
-      <h3 class="modal__name" id="modalName"></h3>
-      <p class="modal__price" id="modalPrice"></p>
-    </div>
-    <button class="modal__x" type="button" id="modalClose" aria-label="Закрыть">✕</button>
-  </div>
-  <div class="modal__body">
-    <p class="modal__meta" id="modalMeta"></p>
-    <p class="modal__lead" id="modalFrom"></p>
-    <ul class="modal__items" id="modalItems"></ul>
-    <p class="modal__kit" id="modalKit"></p>
-    <p class="modal__hint">Хочешь этот ранг? Оплати через DonatePay — кнопка ниже скопирует шаблон заказа. Впиши сумму ранга и вставь шаблон в поле сообщения, заменив <b>(мой ник)</b> на свой ник. После проверки платежа админ выдаст ранг.</p>
-    <a class="btn btn--gold modal__pay" id="modalPay" href="https://new.donatepay.ru/donate/1549678" target="_blank" rel="noopener" data-pay="">Оплатить через DonatePay</a>
-  </div>
-</dialog>
-
 <script>
-const RANKS = {"vip":{"name":"VIP","color":"#67e067","price":49,"homes":5,"kit":"vip","delayText":"раз в 6 часов","kitSummary":"Алмазный меч и кирка (Острота II, Эфф. II, Удача I); Полный алмазный сет (Защита II, Прочность II); 8 золотых яблок, 32 стейка","from":null,"items":[{"n":"/kit vip","l":["Набор VIP-ранга &8• &fраз в 6 часов","• &fАлмазный меч и кирка (Острота II, Прочность II)","• &fПолный алмазный сет (Защита II, Прочность II)","• &f8 золотых яблок, 32 стейка"]},{"n":"/hat","l":["Надеть любой предмет на голову"]},{"n":"/enderchest","l":["Походный эндер-сундук — открывается где угодно"]},{"n":"/workbench","l":["Верстак в любом месте"]},{"n":"/repair и /repair armor","l":["Починить предмет в руке","или всю надетую броню"]},{"n":"/tpahere","l":["Позвать игрока телепортироваться к тебе"]},{"n":"/nick","l":["Сменить себе ник: &f/nick <ник>","Ник можно красить цветами"]},{"n":"Цветной чат и ЛС","l":["Цветные сообщения в общем чате","и в личных сообщениях (&f/msg&7)"]},{"n":"/clear","l":["Очистить инвентарь: &f/clear"]},{"n":"/ext","l":["Потушить себя: &f/ext"]},{"n":"/ignore <ник>","l":["Игнорировать игрока: &f/ignore <ник>"]},{"n":"/realname","l":["Узнать настоящий ник по префиксу:","/realname <ник>"]},{"n":"5 домов","l":["Лимит личных домов: &f5","/sethome <название> &7и &f/home <название>"]},{"n":"/afk без кика","l":["Можно стоять в АФК сколько угодно —","сервер не выкидывает за неактивность"]},{"n":"/sethome на кровати","l":["Правый клик по кровати днём —","сразу обновляет точку дома"]},{"n":"/msg нескольким","l":["Отправить личное сообщение","сразу нескольким игрокам"]},{"n":"/pay нескольким","l":["Перевести деньги сразу нескольким игрокам"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]}]},"premium":{"name":"PREMIUM","color":"#ff8fe6","price":99,"homes":10,"kit":"premium","delayText":"раз в 12 часов","kitSummary":"Незеритовый меч (Острота IV, Прочность III); Незеритовая кирка (Эфф. III, Удача II, Прочность III); Полный незеритовый сет (Защита III, Прочность III); Элитры, 32 ракеты, 16 золотых яблок, тотем","from":"VIP","items":[{"n":"/kit premium","l":["Набор PREMIUM-ранга &8• &fраз в 12 часов","• &fНезеритовый меч (Острота IV, Прочность III)","• &fНезеритовая кирка (Эфф. III, Удача II, Прочность III)","• &fПолный незеритовый сет (Защита III, Прочность III)","• &fЭлитры, 32 ракеты, 16 золотых яблок, тотем"]},{"n":"/fly","l":["Полёт в любое время: &f/fly"]},{"n":"/heal","l":["Мгновенно вылечиться: &f/heal","Без 60-секундной задержки"]},{"n":"/feed","l":["Утолить голод: &f/feed","Без 60-секундной задержки"]},{"n":"/repair all","l":["Починить все предметы в инвентаре"]},{"n":"/tptoggle","l":["Запретить телепортации к себе: &f/tptoggle"]},{"n":"/book","l":["Редактировать книги: &f/book"]},{"n":"/depth","l":["Узнать глубину под ногами: &f/depth"]},{"n":"10 домов","l":["Лимит личных домов: &f10"]},{"n":"/more","l":["Заполнить стак в руке до максимума: /more"]},{"n":"/exp give","l":["Выдать себе опыт: /exp give <сколько>"]},{"n":"/repair — зачарованные","l":["/repair и /repair all чинят","даже зачарованные предметы"]},{"n":"/book — автор и название","l":["Сменить автора книги: /book author <имя>","Сменить название: /book title <текст>"]},{"n":"/pay офлайн-игрокам","l":["Перевести деньги тому, кто не в сети"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]}]},"deluxe":{"name":"DELUXE","color":"#5ae0e0","price":199,"homes":12,"kit":"deluxe","delayText":"раз в 12 часов","kitSummary":"Меч (Острота IV, Прочность III, Добыча II); Кирка и топор (Прочность III); Полный сет (Защита IV, Прочность III); Элитры, 48 ракет, 24 золотых яблока; 2 тотема, 16 бутылочек опыта","from":"PREMIUM","items":[{"n":"/kit deluxe","l":["Набор DELUXE-ранга &8• &fраз в 12 часов","• &fМеч (Острота IV, Прочность III, Добыча II)","• &fКирка и топор (Прочность III)","• &fПолный сет (Защита IV, Прочность III)","• &fЭлитры, 48 ракет, 24 золотых яблока","• &f2 тотема, 16 бутылочек опыта"]},{"n":"/anvil","l":["Наковальня в любом месте"]},{"n":"/condense","l":["Сжимать предметы в блоки: &f/condense"]},{"n":"/disposal","l":["Походная мусорка: &f/disposal"]},{"n":"/near","l":["Список игроков рядом: &f/near"]},{"n":"/whois","l":["Информация об игроке: &f/whois <ник>"]},{"n":"/seen","l":["Когда игрок был онлайн: &f/seen <ник>"]},{"n":"/ptime","l":["Личное время суток (только для тебя):","/ptime day &7или &f/ptime night"]},{"n":"Форматирование текста","l":["Жирный, курсив, подчёркивание","в чате, ЛС и нике"]},{"n":"Цветные таблички","l":["Цветной и форматированный текст","на табличках, которые ты ставишь"]},{"n":"/invsee <ник>","l":["Посмотреть инвентарь игрока: &f/invsee <ник>"]},{"n":"/recipe <предмет>","l":["Узнать рецепт крафта: &f/recipe <предмет>"]},{"n":"/getpos","l":["Узнать свои координаты: &f/getpos"]},{"n":"12 домов","l":["Лимит личных домов: &f12"]},{"n":"/gc","l":["ТПС, память и аптайм сервера: /gc"]},{"n":"/thunder","l":["Включить или выключить грозу: /thunder true|false"]},{"n":"Телепорт на ходу","l":["Во время задержки телепорта можно двигаться —","телепорт не отменится"]},{"n":"/near <ник>","l":["Показать, кто рядом с другим игроком"]},{"n":"/ext <ник>","l":["Потушить другого игрока"]},{"n":"/seen — расширенно","l":["Больше информации об игроке в /seen"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]}]},"elite":{"name":"ELITE","color":"#5c8dff","price":349,"homes":15,"kit":"elite","delayText":"раз в 18 часов","kitSummary":"Меч (Острота V, Добыча III, Огненный аспект II); Кирка (Эфф. V, Удача III), топор и лопата; Сет с Защитой IV, Дыханием III, Перьями IV; Элитры, 64 ракеты, 32 золотых яблока; 2 тотема, 32 бутылочки опыта","from":"DELUXE","items":[{"n":"/kit elite","l":["Набор ELITE-ранга &8• &fраз в 18 часов","• &fМеч (Острота V, Добыча III, Огненный аспект II)","• &fКирка (Эфф. V, Удача III), топор и лопата","• &fСет с Защитой IV, Дыханием III, Перьями IV","• &fЭлитры, 64 ракеты, 32 золотых яблока","• &f2 тотема, 32 бутылочки опыта"]},{"n":"/speed","l":["Скорость ходьбы и полёта: &f/speed <1-5>"]},{"n":"/jump","l":["Прыжок на блок, куда смотришь: &f/jump"]},{"n":"/top","l":["Телепорт на самую верхнюю точку: &f/top"]},{"n":"/bottom","l":["Телепорт на самую нижнюю точку: &f/bottom"]},{"n":"/back","l":["Вернуться туда, где был до телепорта","Работает и после смерти: &f/back"]},{"n":"/pweather","l":["Личная погода (солнце или гроза)","только для тебя: &f/pweather sun &7или &fstorm"]},{"n":"/editsign + hex-цвета","l":["Редактировать таблички: &f/editsign","Поддержка hex-цветов на табличках"]},{"n":"/day и /night","l":["Сменить время суток: &f/day &7и &f/night"]},{"n":"/sun и /rain","l":["Сменить погоду: &f/sun &7и &f/rain"]},{"n":"/grindstone","l":["Точильный камень в любом месте: &f/grindstone"]},{"n":"15 домов","l":["Лимит личных домов: &f15"]},{"n":"/remove","l":["Убрать мобов или дроп вокруг: /remove mobs","Алиас /butcher"]},{"n":"/co inspect","l":["CoreProtect: узнать, кто сломал блок","/co i — осмотреть блок"]},{"n":"/exp give <ник> <сколько>","l":["Выдать опыт другому игроку"]},{"n":"/exp set <уровень>","l":["Выставить себе уровень опыта: /exp set 30"]},{"n":"/gamemode (/gm) 0–3","l":["Сменить режим игры: /gm 0–3","0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]}]},"legend":{"name":"LEGEND","color":"#ffc04d","price":599,"homes":20,"kit":"legend","delayText":"раз в 18 часов","kitSummary":"Меч (Острота V, Добыча III, Починка); Лук (Сила V, Удар II, Пламя, Бесконечность); Кирка, топор, лопата (Шелковое касание); Сет и элитры с Починкой, 64 ракеты; 48 золотых яблок, 4 зачарованных, 3 тотема; 48 бутылочек опыта","from":"ELITE","items":[{"n":"/kit legend","l":["Набор LEGEND-ранга &8• &fраз в 18 часов","• &fМеч (Острота V, Добыча III, Починка)","• &fЛук (Сила V, Удар II, Пламя, Бесконечность)","• &fКирка, топор, лопата (Шелковое касание)","• &fСет и элитры с Починкой, 64 ракеты","• &f48 золотых яблок, 4 зачарованных, 3 тотема, 48 опыта"]},{"n":"/skull <ник>","l":["Получить голову любого игрока"]},{"n":"/kittycannon","l":["Выстрелить взрывающимся котёнком"]},{"n":"/beezooka","l":["Выстрелить взрывной пчелой"]},{"n":"/firework","l":["Запуск и настройка фейерверков:","/firework fire 3","/firework power 3"]},{"n":"Опыт при смерти","l":["Уровни и опыт не теряются после смерти"]},{"n":"/tpr","l":["Случайный телепорт в дикие земли: &f/tpr"]},{"n":"/broadcast <текст>","l":["Объявление всему серверу: &f/broadcast <текст>"]},{"n":"/kit plus","l":["Дополнительный набор &8• &fраз в 6 часов:","• &f32 стейка, 8 золотых яблок, 32 ракеты, 8 опыта"]},{"n":"/stonecutter","l":["Камнерез в любом месте: &f/stonecutter"]},{"n":"20 домов","l":["Лимит личных домов: &f20"]},{"n":"/spawnmob <моб>","l":["Призвать моба: /spawnmob zombie 3"]},{"n":"Команды без кулдаунов","l":["Задержки команд обходятся:","/tpa, /home, /back и другие"]},{"n":"/spawnmob стаками","l":["Призывать мобов стаками (пачкой)"]},{"n":"/gamemode (/gm) 0–3","l":["Сменить режим игры: /gm 0–3","0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]},{"n":"//copy и //paste","l":["Копирование и вставка построек:","//copy — скопировать выделение в буфер","//paste — вставить буфер в мир","Работает только в своём регионе"]}]},"titan":{"name":"TITAN","color":"#ff6f61","price":899,"homes":25,"kit":"titan","delayText":"раз в сутки","kitSummary":"Меч, лук, арбалет и трезубец с максимумом чар; Кирка, топор, лопата — всё с Починкой; Полный сет и элитры с Починкой; 64 ракеты, 48 золотых яблок, 6 зачарованных; 3 тотема, 64 бутылочки опыта","from":"LEGEND","items":[{"n":"/kit titan","l":["Набор TITAN-ранга &8• &fраз в сутки","• &fМеч, лук, арбалет и трезубец с максимумом чар","• &fКирка, топор, лопата — всё с Починкой","• &fПолный сет и элитры с Починкой","• &f64 ракеты, 48 золотых яблок, 6 зачарованных","• &f3 тотема, 64 бутылочки опыта"]},{"n":"/lightning","l":["Молния бьёт туда, куда ты смотришь","(до 600 блоков): &f/lightning"]},{"n":"Hex-цвета везде","l":["Любые цвета в чате, ЛС, нике","и на табличках"]},{"n":"Заход на заполненный сервер","l":["Можно зайти, даже если сервер заполнен"]},{"n":"/smithingtable","l":["Стол кузнеца в любом месте: &f/smithingtable"]},{"n":"/loom","l":["Ткацкий станок в любом месте: &f/loom"]},{"n":"25 домов","l":["Лимит личных домов: &f25"]},{"n":"/tppos <x> <y> <z>","l":["Телепорт по координатам: /tppos 100 70 -200"]},{"n":"/co lookup","l":["CoreProtect: история блоков и действий: /co l"]},{"n":"/itemname — hex-цвета","l":["Переименовать предмет с hex-цветами:","/itemname <название>"]},{"n":"/lightning <ник>","l":["Ударить молнией в другого игрока: /lightning <ник>"]},{"n":"/gamemode (/gm) 0–3","l":["Сменить режим игры: /gm 0–3","0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]},{"n":"//copy и //paste","l":["Копирование и вставка построек:","//copy — скопировать выделение в буфер","//paste — вставить буфер в мир","Работает только в своём регионе"]}]},"immortal":{"name":"IMMORTAL","color":"#b07cff","price":1299,"homes":30,"kit":"immortal","delayText":"раз в сутки","kitSummary":"Всё оружие и инструменты Титана с Починкой; Броня и элитры с Починкой; 64 ракеты, 64 золотых яблока, 8 зачарованных; 4 тотема, 64 опыта, 16 алмазов","from":"TITAN","items":[{"n":"/kit immortal","l":["Набор IMMORTAL-ранга &8• &fраз в сутки","• &fВсё оружие и инструменты Титана с Починкой","• &fБроня и элитры с Починкой","• &f64 ракеты, 64 золотых яблока, 8 зачарованных","• &f4 тотема, 64 опыта, 16 алмазов"]},{"n":"Инвентарь при смерти","l":["Все вещи остаются с тобой после смерти"]},{"n":"/tree и /bigtree","l":["Вырастить дерево там, куда смотришь:","/tree birch&7, &f/tree redwood&7, &f/tree jungle","/bigtree tree&7, &f/bigtree darkoak"]},{"n":"/tpauto","l":["Автоматически принимать телепорты к себе:","/tpauto"]},{"n":"/cartographytable","l":["Стол картографа в любом месте: &f/cartographytable"]},{"n":"/itemname <название>","l":["Переименовать предмет в руке:","/itemname <название>","Имя можно красить цветами"]},{"n":"30 домов","l":["Лимит личных домов: &f30"]},{"n":"/enchant <зачар> [уровень]","l":["Зачаровать предмет в руке: /enchant sharpness 5","Любые уровни разрешены"]},{"n":"/kit <кит> <ник>","l":["Выдать свой кит другому игроку:","/kit immortal <ник>"]},{"n":"/exp set <ник> <уровень>","l":["Выставить уровень опыта другому игроку"]},{"n":"/gamemode (/gm) 0–3","l":["Сменить режим игры: /gm 0–3","0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]},{"n":"//copy и //paste","l":["Копирование и вставка построек:","//copy — скопировать выделение в буфер","//paste — вставить буфер в мир","Работает только в своём регионе"]}]},"mythic":{"name":"MYTHIC","color":"#ffe94d","price":1799,"homes":40,"kit":"mythic","delayText":"раз в сутки","kitSummary":"Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 64 ракеты, 64 золотых яблока, 10 зачарованных; 4 тотема, 64 опыта, 24 алмаза, 2 незеритовых слитка","from":"IMMORTAL","items":[{"n":"/kit mythic","l":["Набор MYTHIC-ранга &8• &fраз в сутки","• &fЛегендарный сет оружия и инструментов","• &fБроня и элитры с Починкой","• &f64 ракеты, 64 золотых яблока, 10 зачарованных","• &f4 тотема, 64 опыта, 24 алмаза, 2 незеритовых слитка"]},{"n":"/fireball","l":["Снаряды из рук: фаербол, малый, большой,","стрела, череп, яйцо, снежок, зелья,","трезубец, дракон, винд-заряд и др.:","/fireball <тип>"]},{"n":"Магический текст","l":["Мерцающий (обфусцированный) текст","в чате, ЛС, нике и на табличках"]},{"n":"/potion","l":["Наложить на себя зелье-эффект:","/potion effect:speed power:1 duration:60"]},{"n":"/itemlore","l":["Добавить описание предмету в руке:","/itemlore add <текст>","/itemlore set <строка> <текст>","/itemlore clear"]},{"n":"Магическое имя предмета","l":["Переименовать предмет мерцающим","(обфусцированным) текстом: &f/itemname <название>"]},{"n":"40 домов","l":["Лимит личных домов: &f40"]},{"n":"/burn <ник> <сек>","l":["Поджечь игрока: /burn <ник> 5"]},{"n":"/ice <ник>","l":["Заморозить игрока: /ice <ник>"]},{"n":"/editsign — магические коды","l":["Магический (мерцающий) текст при правке табличек:","/editsign set <строка> <текст>"]},{"n":"/gamemode (/gm) 0–3","l":["Сменить режим игры: /gm 0–3","0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]},{"n":"//copy и //paste","l":["Копирование и вставка построек:","//copy — скопировать выделение в буфер","//paste — вставить буфер в мир","Работает только в своём регионе"]}]},"celestial":{"name":"CELESTIAL","color":"#4fd6ff","price":2499,"homes":"∞","kit":"celestial","delayText":"раз в сутки","kitSummary":"Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 128 ракет, 64 золотых яблока, 12 зачарованных; 5 тотемов, 64 опыта, 32 алмаза, 3 слитка; 1 звезда Нижнего мира","from":"MYTHIC","items":[{"n":"/kit celestial","l":["Набор CELESTIAL-ранга &8• &fраз в сутки","• &fЛегендарный сет оружия и инструментов","• &fБроня и элитры с Починкой","• &f128 ракет, 64 золотых яблока, 12 зачарованных","• &f5 тотемов, 64 опыта, 32 алмаза, 3 слитка","• &f1 звезда Нижнего мира"]},{"n":"/god","l":["Режим бога: &f/god","Ты неуязвим, пока режим включён"]},{"n":"/heal <ник>","l":["Вылечить другого игрока: &f/heal <ник>"]},{"n":"/feed <ник>","l":["Накормить другого игрока: &f/feed <ник>"]},{"n":"/kit pluspro","l":["Мега-набор &8• &fраз в 12 часов:","• &f16 золотых яблок, 2 зачарованных, 64 ракеты","• &f16 опыта, тотем, 8 алмазов"]},{"n":"/enderchest <ник>","l":["Заглянуть в эндер-сундук игрока: &f/enderchest <ник>"]},{"n":"/speed <ник> <1-5>","l":["Разогнать другого игрока: &f/speed <ник> 3"]},{"n":"Дома без лимита","l":["Лимит домов снят — ставь сколько хочешь"]},{"n":"/vanish","l":["Стать невидимым для игроков: /vanish"]},{"n":"/fly, /god, /nick, /ptime, /pweather, /back <ник>","l":["Команды для других игроков:","/fly <ник>, /god <ник>, /nick <ник>","/ptime <ник>, /pweather <ник>, /back <ник>"]},{"n":"/socialspy","l":["Читать чужие личные сообщения: /socialspy"]},{"n":"/invsee — броня","l":["Видеть броню в инвентаре игрока: /invsee <ник>"]},{"n":"Скрытые игроки в /list","l":["Видеть игроков в ванише: /list"]},{"n":"Телепорты без ожидания","l":["Без задержки: /tpa, /home, /back и другие"]},{"n":"Дома без лимита","l":["Лимит домов снят — ставь сколько хочешь"]},{"n":"/vanish — видеть своих","l":["Видишь других игроков в ванише","и можешь подбирать лут в невидимости"]},{"n":"/tptoggle и /tpauto <ник>","l":["Переключать запросы телепорта и авто-приём ТП","другим игрокам"]},{"n":"/gamemode (/gm) 0–3","l":["Сменить режим игры: /gm 0–3","0 — выживание, 1 — творческий, 2 — приключение, 3 — наблюдатель"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]},{"n":"//copy и //paste","l":["Копирование и вставка построек:","//copy — скопировать выделение в буфер","//paste — вставить буфер в мир","Работает только в своём регионе"]}]},"w1ner":{"name":"W1NER","color":"#ffd34d","price":3999,"homes":"∞","kit":"w1ner","delayText":"раз в сутки","kitSummary":"Легендарный сет оружия и инструментов; Броня и элитры с Починкой; 128 ракет, 64 золотых яблока, 16 зачарованных; 5 тотемов, 64 опыта, 48 алмазов; 5 незеритовых слитков и 2 звезды Нижнего мира","from":"CELESTIAL","items":[{"n":"/kit w1ner","l":["Набор W1NER-ранга &8• &fраз в сутки","• &fЛегендарный сет оружия и инструментов","• &fБроня и элитры с Починкой","• &f128 ракет, 64 золотых яблока, 16 зачарованных","• &f5 тотемов, 64 опыта, 48 алмазов","• &f5 незеритовых слитков и 2 звезды Нижнего мира"]},{"n":"/tpaall","l":["Отправить запрос телепорта к себе","всем игрокам онлайн: &f/tpaall"]},{"n":"/spawner <моб>","l":["Посмотри на спавнер и смени моба:","/spawner zombie&7, &f/spawner blaze&7..."]},{"n":"/fireball ... ride","l":["Кататься на своём фаерболе:","/fireball fireball 1 ride"]},{"n":"/speed до 10","l":["Скорость без серверных ограничений:","/speed 10"]},{"n":"/tp и /tphere","l":["Телепорт к игроку и игрока к себе:","/tp <ник> &7и &f/tphere <ник>"]},{"n":"Дома без лимита","l":["Лимит домов снят — ставь сколько хочешь"]},{"n":"/gamemode (/gm)","l":["Сменить режим: /gm creative|survival|spectator|adventure"]},{"n":"/tppos <x> <y> <z>","l":["Телепорт по координатам: /tppos 100 70 -200"]},{"n":"/tpo, /tpohere, /tpoffline, /tpall","l":["Телепорт-оверайды: /tpo <ник>, /tpohere <ник>","/tpoffline <ник>, /tpall"]},{"n":"/kill <ник>","l":["Убить игрока: /kill <ник>"]},{"n":"/break, /antioch, /nuke","l":["Сломать блок: /break","TNT из рук: /antioch","Бомбардировка: /nuke <ник>"]},{"n":"/sudo <ник> <команда>","l":["Заставить игрока выполнить команду: /sudo <ник> <команда>"]},{"n":"/give и /item","l":["Выдать предмет: /give <ник> <предмет> <кол-во>","/item <предмет> — в свой инвентарь"]},{"n":"/world <мир>","l":["Сменить мир: /world <мир>"]},{"n":"/powertool","l":["Привязать команду к предмету: /powertool <команда>"]},{"n":"/unlimited","l":["Бесконечные предметы: /unlimited <предмет>"]},{"n":"/invsee — редактирование","l":["Менять предметы в инвентаре игрока: /invsee <ник>"]},{"n":"Телепорты без задержки","l":["Мгновенный телепорт: /tppos, /tp"]},{"n":"/gc","l":["ТПС, память и аптайм сервера: /gc"]},{"n":"Регион и территория","l":["Свой регион WorldGuard — всем донатам:","//wand — топор выделения","//pos1 и //pos2 — углы территории","/rg claim <название> — создать регион","//set <блок> — только внутри своего региона","/rg flag, /rg addmember, /rg remove — управление регионом","Лимит: 30 000 блоков на регион, до 7 регионов"]},{"n":"//copy и //paste","l":["Копирование и вставка построек:","//copy — скопировать выделение в буфер","//paste — вставить буфер в мир","Работает только в своём регионе"]}]}};
+const RANKS = {"vip":{"name":"VIP","price":49},"premium":{"name":"PREMIUM","price":99},"deluxe":{"name":"DELUXE","price":199},"elite":{"name":"ELITE","price":349},"legend":{"name":"LEGEND","price":599},"titan":{"name":"TITAN","price":899},"immortal":{"name":"IMMORTAL","price":1299},"mythic":{"name":"MYTHIC","price":1799},"celestial":{"name":"CELESTIAL","price":2499},"w1ner":{"name":"W1NER","price":3999}};
 (function(){
-  const modal = document.getElementById('rankModal');
-  const escH = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  function openRank(id){
-    const r = RANKS[id];
-    if (!r) return;
-    modal.style.setProperty('--rc', r.color);
-    document.getElementById('modalName').textContent = r.name;
-    document.getElementById('modalPrice').textContent = r.price + ' ₽';
-    document.getElementById('modalMeta').innerHTML = 'Домов: <b>' + r.homes + '</b> · кит <code>/kit ' + escH(r.kit) + '</code> ' + escH(r.delayText);
-    document.getElementById('modalFrom').textContent = r.from ? ('Включает всё из ранга ' + r.from + ' и ниже. Новое в этом ранге:') : 'Стартовый донат-ранг. Вот что он даёт:';
-    document.getElementById('modalItems').innerHTML = r.items.map(it => '<li><b>' + escH(it.n) + '</b>' + (it.l.length ? '<span>' + it.l.map(escH).join('<br>') + '</span>' : '') + '</li>').join('');
-    document.getElementById('modalKit').innerHTML = '<b>Набор /kit ' + escH(r.kit) + '</b> (' + escH(r.delayText) + '): ' + escH(r.kitSummary) + '.';
-    document.getElementById('modalPay').dataset.pay = r.name + ' · ' + r.price + ' ₽';
-    if (typeof modal.showModal === 'function') modal.showModal();
-  }
-  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openRank(b.dataset.open)));
-  document.getElementById('modalClose').addEventListener('click', () => modal.close());
-  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
-
   const chips = [...document.querySelectorAll('.chip')];
   const cards = [...document.querySelectorAll('.card')];
   chips.forEach(ch => ch.addEventListener('click', () => {
@@ -821,8 +572,7 @@ const RANKS = {"vip":{"name":"VIP","color":"#67e067","price":49,"homes":5,"kit":
   const PAY_URL = 'https://new.donatepay.ru/donate/1549678';
   cards.forEach(card => {
     const r = RANKS[card.dataset.id];
-    const more = card.querySelector('.card__more');
-    if (!r || !more) return;
+    if (!r) return;
     const pay = document.createElement('a');
     pay.className = 'btn btn--gold btn--sm';
     pay.href = PAY_URL;
@@ -832,9 +582,8 @@ const RANKS = {"vip":{"name":"VIP","color":"#67e067","price":49,"homes":5,"kit":
     pay.textContent = 'Оплатить';
     const wrap = document.createElement('div');
     wrap.className = 'card__actions';
-    more.parentNode.insertBefore(wrap, more);
-    wrap.appendChild(more);
     wrap.appendChild(pay);
+    card.appendChild(wrap);
   });
 
   function copyOrder(text) {
