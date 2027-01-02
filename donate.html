@@ -302,6 +302,7 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
 .faq summary{color:#f4f8ff}
 .ftr{border-top-color:rgba(159,226,255,.2);background:linear-gradient(180deg,transparent,rgba(5,12,26,.72))}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+.card{cursor:pointer}
 </style>
 </head>
 <body>
@@ -368,7 +369,7 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
       <div class="sec-head">
         <p class="eyebrow">привилегии</p>
         <h2>Привилегии W1NESWORLD</h2>
-        <p>Чем выше ранг — тем больше возможностей. Привилегии суммируются: высокий ранг включает всё, что есть у младших. Выбери подходящий ранг и оплати через DonatePay.</p>
+        <p>Чем выше ранг — тем больше возможностей. Привилегии суммируются: высокий ранг включает всё, что есть у младших. Нажми на карточку ранга — покажем команды и что они делают.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Фильтр привилегий по цене">
@@ -388,7 +389,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#1</span>
           </div>
-          <p class="card__meta">Домов: <b>5</b></p>
         </article>
         <article class="card" id="rank-premium" data-id="premium" data-price="99" style="--rc:#ff8fe6">
           <div class="card__top">
@@ -399,7 +399,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#2</span>
           </div>
-          <p class="card__meta">Домов: <b>10</b></p>
         </article>
         <article class="card" id="rank-deluxe" data-id="deluxe" data-price="199" style="--rc:#5ae0e0">
           <div class="card__top">
@@ -410,7 +409,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#3</span>
           </div>
-          <p class="card__meta">Домов: <b>12</b></p>
         </article>
         <article class="card" id="rank-elite" data-id="elite" data-price="349" style="--rc:#5c8dff">
           <div class="card__top">
@@ -421,7 +419,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#4</span>
           </div>
-          <p class="card__meta">Домов: <b>15</b></p>
         </article>
         <article class="card" id="rank-legend" data-id="legend" data-price="599" style="--rc:#ffc04d">
           <div class="card__top">
@@ -432,7 +429,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#5</span>
           </div>
-          <p class="card__meta">Домов: <b>20</b></p>
         </article>
         <article class="card" id="rank-titan" data-id="titan" data-price="899" style="--rc:#ff6f61">
           <div class="card__top">
@@ -443,7 +439,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#6</span>
           </div>
-          <p class="card__meta">Домов: <b>25</b></p>
         </article>
         <article class="card" id="rank-immortal" data-id="immortal" data-price="1299" style="--rc:#b07cff">
           <div class="card__top">
@@ -454,7 +449,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#7</span>
           </div>
-          <p class="card__meta">Домов: <b>30</b></p>
         </article>
         <article class="card" id="rank-mythic" data-id="mythic" data-price="1799" style="--rc:#ffe94d">
           <div class="card__top">
@@ -465,7 +459,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#8</span>
           </div>
-          <p class="card__meta">Домов: <b>40</b></p>
         </article>
         <article class="card" id="rank-celestial" data-id="celestial" data-price="2499" style="--rc:#4fd6ff">
           <div class="card__top">
@@ -476,7 +469,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#9</span>
           </div>
-          <p class="card__meta">Домов: <b>∞</b></p>
         </article>
         <article class="card" id="rank-w1ner" data-id="w1ner" data-price="3999" style="--rc:#ffd34d">
           <div class="card__top">
@@ -487,7 +479,6 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
             </div>
             <span class="card__tier">#10</span>
           </div>
-          <p class="card__meta">Домов: <b>∞</b></p>
         </article>
       </div>
 
@@ -588,9 +579,46 @@ body::before{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opa
   </div>
 </footer>
 
+<dialog class="modal" id="rankModal" aria-labelledby="modalName">
+  <div class="modal__head">
+    <span class="gem" aria-hidden="true"></span>
+    <div>
+      <h3 class="modal__name" id="modalName"></h3>
+      <p class="modal__price" id="modalPrice"></p>
+    </div>
+    <button class="modal__x" type="button" id="modalClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="modal__body">
+    <p class="modal__meta" id="modalMeta"></p>
+    <p class="modal__lead" id="modalFrom"></p>
+    <ul class="modal__items" id="modalItems"></ul>
+    <p class="modal__hint">Хочешь этот ранг? Нажми «Оплатить через DonatePay» — сумма и шаблон заказа подставятся автоматически. Вставь шаблон в поле «Сообщение» и замени <b>(мой ник)</b> на свой ник. После проверки платежа админ выдаст ранг.</p>
+    <a class="btn btn--gold modal__pay" id="modalPay" href="https://new.donatepay.ru/donate/1549678" target="_blank" rel="noopener" data-pay="">Оплатить через DonatePay</a>
+  </div>
+</dialog>
+
 <script>
-const RANKS = {"vip":{"name":"VIP","price":49},"premium":{"name":"PREMIUM","price":99},"deluxe":{"name":"DELUXE","price":199},"elite":{"name":"ELITE","price":349},"legend":{"name":"LEGEND","price":599},"titan":{"name":"TITAN","price":899},"immortal":{"name":"IMMORTAL","price":1299},"mythic":{"name":"MYTHIC","price":1799},"celestial":{"name":"CELESTIAL","price":2499},"w1ner":{"name":"W1NER","price":3999}};
+const RANKS = {"vip":{"name":"VIP","color":"#67e067","price":49,"homes":5,"kit":"vip","delayText":"раз в 6 часов","from":null,"items":[{"n":"/kit vip","l":["Выдать набор предметов ранга VIP (раз в 6 часов)"]},{"n":"/hat","l":["Надеть любой предмет на голову"]},{"n":"/enderchest","l":["Походный эндер-сундук — открывается где угодно"]},{"n":"/workbench","l":["Верстак в любом месте"]},{"n":"/repair и /repair armor","l":["Починить предмет в руке или всю надетую броню"]},{"n":"/tpahere","l":["Позвать игрока телепортироваться к тебе"]},{"n":"/nick","l":["Сменить себе ник: /nick <ник> Ник можно красить цветами"]},{"n":"Цветной чат и ЛС","l":["Цветные сообщения в общем чате и в личных сообщениях (/msg)"]},{"n":"/clear","l":["Очистить инвентарь: /clear"]},{"n":"/ext","l":["Потушить себя: /ext"]},{"n":"/ignore <ник>","l":["Игнорировать игрока: /ignore <ник>"]},{"n":"/realname","l":["Узнать настоящий ник по префиксу: /realname <ник>"]},{"n":"5 домов","l":["Лимит личных домов: 5 /sethome <название> и /home <название>"]},{"n":"/afk без кика","l":["Можно стоять в АФК сколько угодно — сервер не выкидывает за неактивность"]},{"n":"/sethome на кровати","l":["Правый клик по кровати днём — сразу обновляет точку дома"]},{"n":"/msg нескольким","l":["Отправить личное сообщение сразу нескольким игрокам"]},{"n":"/pay нескольким","l":["Перевести деньги сразу нескольким игрокам"]}]},"premium":{"name":"PREMIUM","color":"#ff8fe6","price":99,"homes":10,"kit":"premium","delayText":"раз в 12 часов","from":"VIP","items":[{"n":"/kit premium","l":["Выдать набор предметов ранга PREMIUM (раз в 12 часов)"]},{"n":"/fly","l":["Полёт в любое время: /fly"]},{"n":"/heal","l":["Мгновенно вылечиться: /heal Без 60-секундной задержки"]},{"n":"/feed","l":["Утолить голод: /feed Без 60-секундной задержки"]},{"n":"/repair all","l":["Починить все предметы в инвентаре"]},{"n":"/tptoggle","l":["Запретить телепортации к себе: /tptoggle"]},{"n":"/book","l":["Редактировать книги: /book"]},{"n":"/depth","l":["Узнать глубину под ногами: /depth"]},{"n":"10 домов","l":["Лимит личных домов: 10"]},{"n":"/more","l":["Заполнить стак в руке до максимума: /more"]},{"n":"/exp give","l":["Выдать себе опыт: /exp give <сколько>"]},{"n":"/repair — зачарованные","l":["/repair и /repair all чинят даже зачарованные предметы"]},{"n":"/book — автор и название","l":["Сменить автора книги: /book author <имя> Сменить название: /book title <текст>"]},{"n":"/pay офлайн-игрокам","l":["Перевести деньги тому, кто не в сети"]}]},"deluxe":{"name":"DELUXE","color":"#5ae0e0","price":199,"homes":12,"kit":"deluxe","delayText":"раз в 12 часов","from":"PREMIUM","items":[{"n":"/kit deluxe","l":["Выдать набор предметов ранга DELUXE (раз в 12 часов)"]},{"n":"/anvil","l":["Наковальня в любом месте"]},{"n":"/condense","l":["Сжимать предметы в блоки: /condense"]},{"n":"/disposal","l":["Походная мусорка: /disposal"]},{"n":"/near","l":["Список игроков рядом: /near"]},{"n":"/whois","l":["Информация об игроке: /whois <ник>"]},{"n":"/seen","l":["Когда игрок был онлайн: /seen <ник>"]},{"n":"/ptime","l":["Личное время суток (только для тебя): /ptime day или /ptime night"]},{"n":"Форматирование текста","l":["Жирный, курсив, подчёркивание в чате, ЛС и нике"]},{"n":"Цветные таблички","l":["Цветной и форматированный текст на табличках, которые ты ставишь"]},{"n":"/invsee <ник>","l":["Посмотреть инвентарь игрока: /invsee <ник>"]},{"n":"/recipe <предмет>","l":["Узнать рецепт крафта: /recipe <предмет>"]},{"n":"/getpos","l":["Узнать свои координаты: /getpos"]},{"n":"12 домов","l":["Лимит личных домов: 12"]},{"n":"/gc","l":["ТПС, память и аптайм сервера: /gc"]},{"n":"/thunder","l":["Включить или выключить грозу: /thunder true|false"]},{"n":"Телепорт на ходу","l":["Во время задержки телепорта можно двигаться — телепорт не отменится"]},{"n":"/near <ник>","l":["Показать, кто рядом с другим игроком"]},{"n":"/ext <ник>","l":["Потушить другого игрока"]},{"n":"/seen — расширенно","l":["Больше информации об игроке в /seen"]}]},"elite":{"name":"ELITE","color":"#5c8dff","price":349,"homes":15,"kit":"elite","delayText":"раз в 18 часов","from":"DELUXE","items":[{"n":"/kit elite","l":["Выдать набор предметов ранга ELITE (раз в 18 часов)"]},{"n":"/speed","l":["Скорость ходьбы и полёта: /speed <1-5>"]},{"n":"/jump","l":["Прыжок на блок, куда смотришь: /jump"]},{"n":"/top","l":["Телепорт на самую верхнюю точку: /top"]},{"n":"/bottom","l":["Телепорт на самую нижнюю точку: /bottom"]},{"n":"/back","l":["Вернуться туда, где был до телепорта Работает и после смерти: /back"]},{"n":"/pweather","l":["Личная погода (солнце или гроза) только для тебя: /pweather sun или storm"]},{"n":"/editsign + hex-цвета","l":["Редактировать таблички: /editsign Поддержка hex-цветов на табличках"]},{"n":"/day и /night","l":["Сменить время суток: /day и /night"]},{"n":"/sun и /rain","l":["Сменить погоду: /sun и /rain"]},{"n":"/grindstone","l":["Точильный камень в любом месте: /grindstone"]},{"n":"15 домов","l":["Лимит личных домов: 15"]},{"n":"/remove","l":["Убрать мобов или дроп вокруг: /remove mobs Алиас /butcher"]},{"n":"/co inspect","l":["CoreProtect: узнать, кто сломал блок /co i — осмотреть блок"]},{"n":"/exp give <ник> <сколько>","l":["Выдать опыт другому игроку"]},{"n":"/exp set <уровень>","l":["Выставить себе уровень опыта: /exp set 30"]}]},"legend":{"name":"LEGEND","color":"#ffc04d","price":599,"homes":20,"kit":"legend","delayText":"раз в 18 часов","from":"ELITE","items":[{"n":"/kit legend","l":["Выдать набор предметов ранга LEGEND (раз в 18 часов)"]},{"n":"/skull <ник>","l":["Получить голову любого игрока"]},{"n":"/kittycannon","l":["Выстрелить взрывающимся котёнком"]},{"n":"/beezooka","l":["Выстрелить взрывной пчелой"]},{"n":"/firework","l":["Запуск и настройка фейерверков: /firework fire 3 /firework power 3"]},{"n":"Опыт при смерти","l":["Уровни и опыт не теряются после смерти"]},{"n":"/tpr","l":["Случайный телепорт в дикие земли: /tpr"]},{"n":"/broadcast <текст>","l":["Объявление всему серверу: /broadcast <текст>"]},{"n":"/kit plus","l":["Дополнительный набор предметов (раз в 6 часов)"]},{"n":"/stonecutter","l":["Камнерез в любом месте: /stonecutter"]},{"n":"20 домов","l":["Лимит личных домов: 20"]},{"n":"/spawnmob <моб>","l":["Призвать моба: /spawnmob zombie 3"]},{"n":"Команды без кулдаунов","l":["Задержки команд обходятся: /tpa, /home, /back и другие"]},{"n":"/spawnmob стаками","l":["Призывать мобов стаками (пачкой)"]}]},"titan":{"name":"TITAN","color":"#ff6f61","price":899,"homes":25,"kit":"titan","delayText":"раз в сутки","from":"LEGEND","items":[{"n":"/kit titan","l":["Выдать набор предметов ранга TITAN (раз в сутки)"]},{"n":"/lightning","l":["Молния бьёт туда, куда ты смотришь (до 600 блоков): /lightning"]},{"n":"Hex-цвета везде","l":["Любые цвета в чате, ЛС, нике и на табличках"]},{"n":"Заход на заполненный сервер","l":["Можно зайти, даже если сервер заполнен"]},{"n":"/smithingtable","l":["Стол кузнеца в любом месте: /smithingtable"]},{"n":"/loom","l":["Ткацкий станок в любом месте: /loom"]},{"n":"25 домов","l":["Лимит личных домов: 25"]},{"n":"/tppos <x> <y> <z>","l":["Телепорт по координатам: /tppos 100 70 -200"]},{"n":"/co lookup","l":["CoreProtect: история блоков и действий: /co l"]},{"n":"/itemname — hex-цвета","l":["Переименовать предмет с hex-цветами: /itemname <название>"]},{"n":"/lightning <ник>","l":["Ударить молнией в другого игрока: /lightning <ник>"]}]},"immortal":{"name":"IMMORTAL","color":"#b07cff","price":1299,"homes":30,"kit":"immortal","delayText":"раз в сутки","from":"TITAN","items":[{"n":"/kit immortal","l":["Выдать набор предметов ранга IMMORTAL (раз в сутки)"]},{"n":"Инвентарь при смерти","l":["Все вещи остаются с тобой после смерти"]},{"n":"/tree и /bigtree","l":["Вырастить дерево там, куда смотришь: /tree birch, /tree redwood, /tree jungle /bigtree tree, /bigtree darkoak"]},{"n":"/tpauto","l":["Автоматически принимать телепорты к себе: /tpauto"]},{"n":"/cartographytable","l":["Стол картографа в любом месте: /cartographytable"]},{"n":"/itemname <название>","l":["Переименовать предмет в руке: /itemname <название> Имя можно красить цветами"]},{"n":"30 домов","l":["Лимит личных домов: 30"]},{"n":"/enchant <зачар> [уровень]","l":["Зачаровать предмет в руке: /enchant sharpness 5 Любые уровни разрешены"]},{"n":"/kit <кит> <ник>","l":["Дополнительный набор предметов"]},{"n":"/exp set <ник> <уровень>","l":["Выставить уровень опыта другому игроку"]}]},"mythic":{"name":"MYTHIC","color":"#ffe94d","price":1799,"homes":40,"kit":"mythic","delayText":"раз в сутки","from":"IMMORTAL","items":[{"n":"/kit mythic","l":["Выдать набор предметов ранга MYTHIC (раз в сутки)"]},{"n":"/fireball","l":["Снаряды из рук: фаербол, малый, большой, стрела, череп, яйцо, снежок, зелья, трезубец, дракон, винд-заряд и др.: /fireball <тип>"]},{"n":"Магический текст","l":["Мерцающий (обфусцированный) текст в чате, ЛС, нике и на табличках"]},{"n":"/potion","l":["Наложить на себя зелье-эффект: /potion effect:speed power:1 duration:60"]},{"n":"/itemlore","l":["Добавить описание предмету в руке: /itemlore add <текст> /itemlore set <строка> <текст> /itemlore clear"]},{"n":"Магическое имя предмета","l":["Переименовать предмет мерцающим (обфусцированным) текстом: /itemname <название>"]},{"n":"40 домов","l":["Лимит личных домов: 40"]},{"n":"/burn <ник> <сек>","l":["Поджечь игрока: /burn <ник> 5"]},{"n":"/ice <ник>","l":["Заморозить игрока: /ice <ник>"]},{"n":"/editsign — магические коды","l":["Магический (мерцающий) текст при правке табличек: /editsign set <строка> <текст>"]}]},"celestial":{"name":"CELESTIAL","color":"#4fd6ff","price":2499,"homes":"∞","kit":"celestial","delayText":"раз в сутки","from":"MYTHIC","items":[{"n":"/kit celestial","l":["Выдать набор предметов ранга CELESTIAL (раз в сутки)"]},{"n":"/god","l":["Режим бога: /god Ты неуязвим, пока режим включён"]},{"n":"/heal <ник>","l":["Вылечить другого игрока: /heal <ник>"]},{"n":"/feed <ник>","l":["Накормить другого игрока: /feed <ник>"]},{"n":"/kit pluspro","l":["Мега-набор предметов (раз в 12 часов)"]},{"n":"/enderchest <ник>","l":["Заглянуть в эндер-сундук игрока: /enderchest <ник>"]},{"n":"/speed <ник> <1-5>","l":["Разогнать другого игрока: /speed <ник> 3"]},{"n":"Дома без лимита","l":["Лимит домов снят — ставь сколько хочешь"]},{"n":"/vanish","l":["Стать невидимым для игроков: /vanish"]},{"n":"/fly, /god, /nick, /ptime, /pweather, /back <ник>","l":["Команды для других игроков: /fly <ник>, /god <ник>, /nick <ник> /ptime <ник>, /pweather <ник>, /back <ник>"]},{"n":"/socialspy","l":["Читать чужие личные сообщения: /socialspy"]},{"n":"/invsee — броня","l":["Видеть броню в инвентаре игрока: /invsee <ник>"]},{"n":"Скрытые игроки в /list","l":["Видеть игроков в ванише: /list"]},{"n":"Телепорты без ожидания","l":["Без задержки: /tpa, /home, /back и другие"]},{"n":"/vanish — видеть своих","l":["Видишь других игроков в ванише и можешь подбирать лут в невидимости"]},{"n":"/tptoggle и /tpauto <ник>","l":["Переключать запросы телепорта и авто-приём ТП другим игрокам"]}]},"w1ner":{"name":"W1NER","color":"#ffd34d","price":3999,"homes":"∞","kit":"w1ner","delayText":"раз в сутки","from":"CELESTIAL","items":[{"n":"/kit w1ner","l":["Выдать набор предметов ранга W1NER (раз в сутки)"]},{"n":"/tpaall","l":["Отправить запрос телепорта к себе всем игрокам онлайн: /tpaall"]},{"n":"/spawner <моб>","l":["Посмотри на спавнер и смени моба: /spawner zombie, /spawner blaze..."]},{"n":"/fireball ... ride","l":["Кататься на своём фаерболе: /fireball fireball 1 ride"]},{"n":"/speed до 10","l":["Скорость без серверных ограничений: /speed 10"]},{"n":"/tp и /tphere","l":["Телепорт к игроку и игрока к себе: /tp <ник> и /tphere <ник>"]},{"n":"Дома без лимита","l":["Лимит домов снят — ставь сколько хочешь"]},{"n":"/gamemode (/gm)","l":["Сменить режим: /gm creative|survival|spectator|adventure"]},{"n":"/tppos <x> <y> <z>","l":["Телепорт по координатам: /tppos 100 70 -200"]},{"n":"/tpo, /tpohere, /tpoffline, /tpall","l":["Телепорт-оверайды: /tpo <ник>, /tpohere <ник> /tpoffline <ник>, /tpall"]},{"n":"/kill <ник>","l":["Убить игрока: /kill <ник>"]},{"n":"/break, /antioch, /nuke","l":["Сломать блок: /break TNT из рук: /antioch Бомбардировка: /nuke <ник>"]},{"n":"/sudo <ник> <команда>","l":["Заставить игрока выполнить команду: /sudo <ник> <команда>"]},{"n":"/give и /item","l":["Выдать предмет: /give <ник> <предмет> <кол-во> /item <предмет> — в свой инвентарь"]},{"n":"/world <мир>","l":["Сменить мир: /world <мир>"]},{"n":"/powertool","l":["Привязать команду к предмету: /powertool <команда>"]},{"n":"/unlimited","l":["Бесконечные предметы: /unlimited <предмет>"]},{"n":"/invsee — редактирование","l":["Менять предметы в инвентаре игрока: /invsee <ник>"]},{"n":"Телепорты без задержки","l":["Мгновенный телепорт: /tppos, /tp"]},{"n":"/gc","l":["ТПС, память и аптайм сервера: /gc"]}]}};
 (function(){
+  const modal = document.getElementById('rankModal');
+  const escH = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function openRank(id){
+    const r = RANKS[id];
+    if (!r || !modal) return;
+    modal.style.setProperty('--rc', r.color);
+    document.getElementById('modalName').textContent = r.name;
+    document.getElementById('modalPrice').textContent = r.price + ' ₽';
+    document.getElementById('modalMeta').innerHTML = 'Домов: <b>' + escH(r.homes) + '</b> · кит <code>/kit ' + escH(r.kit) + '</code> ' + escH(r.delayText);
+    document.getElementById('modalFrom').textContent = r.from ? ('Включает всё из ранга ' + r.from + ' и ниже. Новое в этом ранге:') : 'Стартовый донат-ранг. Вот что он даёт:';
+    document.getElementById('modalItems').innerHTML = r.items.map(it => '<li><b>' + escH(it.n) + '</b>' + (it.l && it.l.length ? '<span>' + it.l.map(escH).join('<br>') + '</span>' : '') + '</li>').join('');
+    const pay = document.getElementById('modalPay');
+    if (pay) pay.dataset.pay = r.name + ' · ' + r.price + ' ₽';
+    if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
+  }
+  if (modal) {
+    document.getElementById('modalClose').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+  }
   const chips = [...document.querySelectorAll('.chip')];
   const cards = [...document.querySelectorAll('.card')];
   chips.forEach(ch => ch.addEventListener('click', () => {
@@ -618,6 +646,16 @@ const RANKS = {"vip":{"name":"VIP","price":49},"premium":{"name":"PREMIUM","pric
     wrap.className = 'card__actions';
     wrap.appendChild(pay);
     card.appendChild(wrap);
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Команды ранга ' + r.name);
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      openRank(card.dataset.id);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRank(card.dataset.id); }
+    });
   });
 
   function copyOrder(text) {
