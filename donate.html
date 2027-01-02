@@ -258,6 +258,21 @@ html{scrollbar-color:#5b4a1a #0a0c13}
 /* блюр у текстовых плашек */
 .card,.svc,.step{background:linear-gradient(165deg,rgba(26,33,53,.80) 0%,rgba(17,22,34,.84) 60%,rgba(13,17,27,.90) 100%);-webkit-backdrop-filter:blur(7px) saturate(1.12);backdrop-filter:blur(7px) saturate(1.12)}
 .hero__stats li,.faq details,.note,.chip{-webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1)}
+.rank-table-block{margin:26px 0 8px}
+.rank-table-block h3{margin:0 0 6px;font-size:1.1rem;color:#fff}
+.rank-table-note{margin:0 0 12px;color:var(--muted);font-size:.88rem;line-height:1.55}
+.rank-table-wrap{overflow-x:auto;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(13,17,27,.72);-webkit-overflow-scrolling:touch}
+.rank-table{width:100%;min-width:860px;border-collapse:collapse;font-size:.86rem;line-height:1.45}
+.rank-table th,.rank-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.07)}
+.rank-table thead th{background:rgba(255,255,255,.05);color:#cfd9e8;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.rank-table tbody tr:last-child th,.rank-table tbody tr:last-child td{border-bottom:none}
+.rank-table tbody th{white-space:nowrap;border-left:3px solid var(--rc,#ffd34d);color:#fff;font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:.8rem}
+.rank-table td:nth-child(2),.rank-table td:nth-child(3),.rank-table td:nth-child(4){white-space:nowrap}
+.rank-table .rt-price{color:#ffd34d;font-weight:700}
+.rank-table code{font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:.8rem;color:#fff}
+.rank-table small{color:#9fb0c7}
+.rank-table td:last-child{min-width:330px;color:#dce6f4}
+@media (max-width:640px){.rank-table-block h3{font-size:1rem}.rank-table{min-width:760px;font-size:.82rem}.rank-table th,.rank-table td{padding:9px 10px}.rank-table td:last-child{min-width:280px}}
 </style>
 </head>
 <body>
@@ -553,6 +568,96 @@ html{scrollbar-color:#5b4a1a #0a0c13}
           </ul>
           <button class="card__more" type="button" data-open="w1ner">Что входит <span aria-hidden="true">→</span></button>
         </article>
+      </div>
+
+      <div class="rank-table-block" aria-label="Сравнительная таблица рангов">
+        <h3>Сравнительная таблица рангов</h3>
+        <p class="rank-table-note">Привилегии суммируются: каждый следующий ранг включает всё, что есть у младших. В таблице — что добавляет именно этот ранг. У всех рангов есть свой регион WorldGuard (до 30 000 блоков, до 7 регионов); /gm 0–3 открывается с ELITE, //copy и //paste — с LEGEND.</p>
+        <div class="rank-table-wrap" role="region" aria-label="Сравнение возможностей донат-рангов" tabindex="0">
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th scope="col">Ранг</th>
+                <th scope="col">Цена</th>
+                <th scope="col">Домов</th>
+                <th scope="col">Кит</th>
+                <th scope="col">Что открывает именно этот ранг</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="--rc:#67e067">
+                <th scope="row">VIP</th>
+                <td class="rt-price">49 ₽</td>
+                <td>5</td>
+                <td><code>/kit vip</code><br><small>раз в 6 часов</small></td>
+                <td>/hat, /enderchest, /workbench, /repair и /repair armor, /tpahere, /nick, /clear, /ext, /ignore, /realname, цветной чат и ЛС, /msg и /pay нескольким, АФК без кика; регион WorldGuard</td>
+              </tr>
+              <tr style="--rc:#ff8fe6">
+                <th scope="row">PREMIUM</th>
+                <td class="rt-price">99 ₽</td>
+                <td>10</td>
+                <td><code>/kit premium</code><br><small>раз в 12 часов</small></td>
+                <td>/fly, /heal, /feed без задержки, /repair all, /tptoggle, /book (автор/название), /depth, /more, /exp give, /pay офлайн-игрокам</td>
+              </tr>
+              <tr style="--rc:#5ae0e0">
+                <th scope="row">DELUXE</th>
+                <td class="rt-price">199 ₽</td>
+                <td>12</td>
+                <td><code>/kit deluxe</code><br><small>раз в 12 часов</small></td>
+                <td>/anvil, /condense, /disposal, /near, /whois, /seen, /ptime, /invsee, /recipe, /getpos, форматирование чата и табличек, /gc, /thunder, телепорт на ходу, /ext &lt;ник&gt;, расширенный /seen</td>
+              </tr>
+              <tr style="--rc:#5c8dff">
+                <th scope="row">ELITE</th>
+                <td class="rt-price">349 ₽</td>
+                <td>15</td>
+                <td><code>/kit elite</code><br><small>раз в 18 часов</small></td>
+                <td>/speed, /jump, /top, /bottom, /back, /pweather, /day, /night, /sun, /rain, /grindstone, /editsign + hex-цвета, /remove mobs, /co i, /exp give &lt;ник&gt;, /exp set, /gm 0–3</td>
+              </tr>
+              <tr style="--rc:#ffc04d">
+                <th scope="row">LEGEND</th>
+                <td class="rt-price">599 ₽</td>
+                <td>20</td>
+                <td><code>/kit legend</code><br><small>раз в 18 часов</small></td>
+                <td>/skull, /kittycannon, /beezooka, /firework, /tpr, /broadcast, /kit plus, /stonecutter, /spawnmob (и стаками), опыт при смерти, команды без кулдаунов, //copy и //paste</td>
+              </tr>
+              <tr style="--rc:#ff6f61">
+                <th scope="row">TITAN</th>
+                <td class="rt-price">899 ₽</td>
+                <td>25</td>
+                <td><code>/kit titan</code><br><small>раз в сутки</small></td>
+                <td>/lightning, /smithingtable, /loom, /tppos, /co l, /itemname, hex-цвета везде, заход на заполненный сервер; //copy и //paste</td>
+              </tr>
+              <tr style="--rc:#b07cff">
+                <th scope="row">IMMORTAL</th>
+                <td class="rt-price">1299 ₽</td>
+                <td>30</td>
+                <td><code>/kit immortal</code><br><small>раз в сутки</small></td>
+                <td>инвентарь при смерти, /tree и /bigtree, /tpauto, /cartographytable, /itemname, /enchant, /kit &lt;кит&gt; &lt;ник&gt;, /exp set &lt;ник&gt;; //copy и //paste</td>
+              </tr>
+              <tr style="--rc:#ffe94d">
+                <th scope="row">MYTHIC</th>
+                <td class="rt-price">1799 ₽</td>
+                <td>40</td>
+                <td><code>/kit mythic</code><br><small>раз в сутки</small></td>
+                <td>/fireball (типы снарядов), /potion, /itemlore, магический текст, магическое имя предмета, /burn, /ice, магический /editsign; //copy и //paste</td>
+              </tr>
+              <tr style="--rc:#4fd6ff">
+                <th scope="row">CELESTIAL</th>
+                <td class="rt-price">2499 ₽</td>
+                <td>∞</td>
+                <td><code>/kit celestial</code><br><small>раз в сутки</small></td>
+                <td>/god, /heal &lt;ник&gt;, /feed &lt;ник&gt;, /kit pluspro, /enderchest &lt;ник&gt;, /speed &lt;ник&gt;, /vanish, /socialspy, команды для других (/fly, /god, /nick, /ptime, /pweather, /back), полный /invsee, скрытые игроки в /list, мгновенные телепорты, дома без лимита</td>
+              </tr>
+              <tr style="--rc:#ffd34d">
+                <th scope="row">W1NER</th>
+                <td class="rt-price">3999 ₽</td>
+                <td>∞</td>
+                <td><code>/kit w1ner</code><br><small>раз в сутки</small></td>
+                <td>/tpaall, /spawner &lt;моб&gt;, /fireball ... ride, /speed до 10, /tp /tphere, /tppos, /tpo /tpohere /tpoffline /tpall, /kill, /break /antioch /nuke, /sudo, /give /item, /world, /powertool, /unlimited, /invsee с редактированием, /gc</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
